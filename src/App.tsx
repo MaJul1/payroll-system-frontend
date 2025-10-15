@@ -1,9 +1,10 @@
-import LoginForm from "./components/LoginForm/LoginForm";
+import Sidebar from "./components/Sidebar";
+import LoginForm from "./pages/Login";
 
 function App() {
   return (
     <>
-      <LoginForm></LoginForm>
+      <Sidebar></Sidebar>
     </>
   );
 }

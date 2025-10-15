@@ -1,7 +1,7 @@
 import { useState } from "react";
-import TextBox from "./TextBox";
-import Button from "./Button";
-import "./LoginForm.css";
+import TextBox from "../components/TextBox";
+import Button from "../components/Button";
+import "./Login.css";
 
 function LoginForm() {
   const [username, setUsername] = useState("");
@@ -38,7 +38,7 @@ function LoginForm() {
         </div>
         <div className="d-flex">
           <div className="me-1">
-            <Button name="Submit" color="primary" type="submit"></Button>
+            <Button name="Login" color="primary" type="submit"></Button>
           </div>
           <div>
             <Button name="Register" color="primary" type="button"></Button>
