@@ -3,10 +3,14 @@ import "./NavigationItem.css";
 
 interface Props {
   active?: boolean;
+  name: string;
+  icon: string;
+  onClick?: () => void;
 }
 
 const NavigationItem = (props: Props) => {
   let activeClassName = "text-body-emphasis";
+  let iconName = "me-2 bi bi-" + props.icon; 
 
   if (props.active) {
     activeClassName = "text-white bg-primary";
@@ -14,14 +18,14 @@ const NavigationItem = (props: Props) => {
 
   return (
     <>
-      <a
+      <a onClick={props.onClick}
         className={
-          "navigationItem d-flex align-items-center pt-1 pb-1 ps-2 rounded text-decoration-none " +
+          "navigationItem d-flex align-items-center pt-1 pb-1 ps-2 rounded text-decoration-none mb-1 " +
           activeClassName
         }
       >
-        <i className="bi bi-speedometer2 me-2"></i>
-        <p className="m-0">Dashboard</p>
+        <i className={iconName}></i>
+        <p className="m-0">{props.name}</p>
       </a>
     </>
   );
