@@ -1,10 +1,9 @@
-import Typography from '@mui/material/Typography'
+import LoginForm from "./components/LoginForm/LoginForm";
+
 function App() {
   return (
     <>
-      <Typography variant="h3" color="green">
-        Hello World
-      </Typography>
+      <LoginForm></LoginForm>
     </>
   );
 }
