@@ -3,7 +3,7 @@ import Sidebar from "./components/Sidebar/Sidebar";
 function App() {
   return (
     <>
-      <Sidebar></Sidebar>
+      <Sidebar active={'dashboard'}></Sidebar>
     </>
   );
 }

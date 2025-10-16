@@ -1,7 +1,12 @@
 import NavigationItem from "./NavigationItem";
 import "./Sidebar.css";
+type activeNavItem = 'dashboard' | 'ledger' | 'bonus' | 'deductions' | 'account';
 
-const Sidebar = () => {
+interface Props {
+  active: activeNavItem
+};
+
+const Sidebar = (props : Props) => {
   return (
     <>
       <div className="sidebar bg-body-secondary p-3 ">
@@ -11,11 +16,11 @@ const Sidebar = () => {
         </div>
         <hr />
         <div>
-          <NavigationItem name="Dashboard" icon="speedometer2" active></NavigationItem>
-          <NavigationItem name="Ledger" icon="table"></NavigationItem>
-          <NavigationItem name="Bonus" icon="cash"></NavigationItem>
-          <NavigationItem name="Deductions" icon="coin"></NavigationItem>
-          <NavigationItem name="Account" icon="person"></NavigationItem>
+          <NavigationItem name="Dashboard" icon="speedometer2" active={props.active === "dashboard"}></NavigationItem>
+          <NavigationItem name="Ledger" icon="table" active={props.active === "ledger"}></NavigationItem>
+          <NavigationItem name="Bonus" icon="cash" active={props.active === "bonus"}></NavigationItem>
+          <NavigationItem name="Deductions" icon="coin" active={props.active === "deductions"}></NavigationItem>
+          <NavigationItem name="Account" icon="person" active={props.active === "account"}></NavigationItem>
         </div>
       </div>
     </>
