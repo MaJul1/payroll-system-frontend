@@ -1,7 +1,7 @@
 import { useState } from "react";
 import NavigationItem from "./NavigationItem";
 import "./Sidebar.css";
-import { Link } from "react-router-dom";
+
 type activeNavItem = 'dashboard' | 'ledger' | 'bonus' | 'deductions' | 'account';
 
 const Sidebar = () => {
