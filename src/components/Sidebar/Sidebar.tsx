@@ -1,31 +1,54 @@
 import { useState } from "react";
 import NavigationItem from "./NavigationItem";
 import "./Sidebar.css";
+import { useLocation, useNavigate } from "react-router-dom";
 
-type activeNavItem = 'dashboard' | 'ledger' | 'bonus' | 'deductions' | 'account';
+type activeNavItem =
+  | "dashboard"
+  | "ledger"
+  | "bonus"
+  | "deductions"
+  | "account";
+
+const activeDic: Partial<Record<string, activeNavItem>> = { 
+  "/": "dashboard", 
+  "/ledger": "ledger",
+  "/deductions": "deductions",
+  "/bonus": "bonus",
+  "/account": "account"
+};
 
 const Sidebar = () => {
-  const [activeNav, setActiveNav] = useState<activeNavItem>('dashboard');
+
+  const location = useLocation();
+  const initialActive = activeDic[location.pathname] ?? "dashboard";
+  const [activeNav, setActiveNav] = useState<activeNavItem>(initialActive);
+  const navigate = useNavigate();
 
   const dashboardNavItemClicked = () => {
-    setActiveNav('dashboard');
-  }
+    setActiveNav("dashboard");
+    navigate("/");
+  };
 
   const ledgerNavItemClicked = () => {
-    setActiveNav('ledger');
-  }
+    setActiveNav("ledger");
+    navigate("/ledger");
+  };
 
   const bonusNavItemClicked = () => {
-    setActiveNav('bonus');
-  }
+    setActiveNav("bonus");
+    navigate("/bonus");
+  };
 
   const deductionsNavItemClicked = () => {
-    setActiveNav('deductions');
-  }
+    setActiveNav("deductions");
+    navigate("/deductions");
+  };
 
   const accountNavItemClicked = () => {
-    setActiveNav('account');
-  }
+    setActiveNav("account");
+    navigate("/account");
+  };
 
   return (
     <>
@@ -36,11 +59,36 @@ const Sidebar = () => {
         </div>
         <hr />
         <div>
-          <NavigationItem name="Dashboard" icon="speedometer2" active={activeNav === "dashboard"} onClick={dashboardNavItemClicked}></NavigationItem>
-          <NavigationItem name="Ledger" icon="table" active={activeNav === "ledger"} onClick={ledgerNavItemClicked}></NavigationItem>
-          <NavigationItem name="Bonus" icon="cash" active={activeNav === "bonus"} onClick={bonusNavItemClicked}></NavigationItem>
-          <NavigationItem name="Deductions" icon="coin" active={activeNav === "deductions"} onClick={deductionsNavItemClicked}></NavigationItem>
-          <NavigationItem name="Account" icon="person" active={activeNav === "account"} onClick={accountNavItemClicked}></NavigationItem>
+          <NavigationItem
+            name="Dashboard"
+            icon="speedometer2"
+            active={activeNav === "dashboard"}
+            onClick={dashboardNavItemClicked}
+          ></NavigationItem>
+          <NavigationItem
+            name="Ledger"
+            icon="table"
+            active={activeNav === "ledger"}
+            onClick={ledgerNavItemClicked}
+          ></NavigationItem>
+          <NavigationItem
+            name="Bonus"
+            icon="cash"
+            active={activeNav === "bonus"}
+            onClick={bonusNavItemClicked}
+          ></NavigationItem>
+          <NavigationItem
+            name="Deductions"
+            icon="coin"
+            active={activeNav === "deductions"}
+            onClick={deductionsNavItemClicked}
+          ></NavigationItem>
+          <NavigationItem
+            name="Account"
+            icon="person"
+            active={activeNav === "account"}
+            onClick={accountNavItemClicked}
+          ></NavigationItem>
         </div>
       </div>
     </>

@@ -3,7 +3,7 @@ import TextBox from "../components/TextBox";
 import Button from "../components/Button";
 import "./Login.css";
 
-function LoginForm() {
+function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -49,4 +49,4 @@ function LoginForm() {
   );
 }
 
-export default LoginForm;
+export default Login;

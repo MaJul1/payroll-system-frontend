@@ -2,7 +2,11 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import AuthLayout from "./layouts/AuthLayout";
-import LoginForm from "./pages/Login";
+import Login from "./pages/Login";
+import Bonus from "./pages/Bonus";
+import Ledger from "./pages/Ledger";
+import Deduction from "./pages/Deduction";
+import Account from "./pages/Account";
 
 function App() {
   return (
@@ -10,11 +14,15 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<AuthLayout/>}>
-          <Route path="/login" element={<LoginForm/>}></Route>
+          <Route path="/login" element={<Login/>}></Route>
         </Route>
 
         <Route element={<MainLayout />}>
           <Route path="/" element={<Dashboard />}></Route>
+          <Route path="/ledger" element={<Ledger />}></Route>
+          <Route path="/bonus" element={<Bonus />}></Route>
+          <Route path="/deductions" element={<Deduction />}></Route>
+          <Route path="/account" element={<Account />}></Route>
         </Route>
       </Routes>    
     </BrowserRouter>
