@@ -5,7 +5,7 @@ const MainLayout = () => {
   return (
     <div className="d-flex">
       <Sidebar></Sidebar>
-      <main className="p-3">
+      <main className="p-4 w-100">
         <Outlet></Outlet>
       </main>
     </div>
