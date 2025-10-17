@@ -1,12 +1,32 @@
+import { useState } from "react";
 import NavigationItem from "./NavigationItem";
 import "./Sidebar.css";
+import { Link } from "react-router-dom";
 type activeNavItem = 'dashboard' | 'ledger' | 'bonus' | 'deductions' | 'account';
 
-interface Props {
-  active: activeNavItem
-};
+const Sidebar = () => {
+  const [activeNav, setActiveNav] = useState<activeNavItem>('dashboard');
 
-const Sidebar = (props : Props) => {
+  const dashboardNavItemClicked = () => {
+    setActiveNav('dashboard');
+  }
+
+  const ledgerNavItemClicked = () => {
+    setActiveNav('ledger');
+  }
+
+  const bonusNavItemClicked = () => {
+    setActiveNav('bonus');
+  }
+
+  const deductionsNavItemClicked = () => {
+    setActiveNav('deductions');
+  }
+
+  const accountNavItemClicked = () => {
+    setActiveNav('account');
+  }
+
   return (
     <>
       <div className="sidebar bg-body-secondary p-3 ">
@@ -16,11 +36,11 @@ const Sidebar = (props : Props) => {
         </div>
         <hr />
         <div>
-          <NavigationItem name="Dashboard" icon="speedometer2" active={props.active === "dashboard"}></NavigationItem>
-          <NavigationItem name="Ledger" icon="table" active={props.active === "ledger"}></NavigationItem>
-          <NavigationItem name="Bonus" icon="cash" active={props.active === "bonus"}></NavigationItem>
-          <NavigationItem name="Deductions" icon="coin" active={props.active === "deductions"}></NavigationItem>
-          <NavigationItem name="Account" icon="person" active={props.active === "account"}></NavigationItem>
+          <NavigationItem name="Dashboard" icon="speedometer2" active={activeNav === "dashboard"} onClick={dashboardNavItemClicked}></NavigationItem>
+          <NavigationItem name="Ledger" icon="table" active={activeNav === "ledger"} onClick={ledgerNavItemClicked}></NavigationItem>
+          <NavigationItem name="Bonus" icon="cash" active={activeNav === "bonus"} onClick={bonusNavItemClicked}></NavigationItem>
+          <NavigationItem name="Deductions" icon="coin" active={activeNav === "deductions"} onClick={deductionsNavItemClicked}></NavigationItem>
+          <NavigationItem name="Account" icon="person" active={activeNav === "account"} onClick={accountNavItemClicked}></NavigationItem>
         </div>
       </div>
     </>
