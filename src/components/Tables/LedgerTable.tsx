@@ -1,3 +1,4 @@
+import Button from "../Button";
 import "./LedgerTable.css";
 import PaginationButton from "./PaginationButton";
 
@@ -30,7 +31,9 @@ const LedgerTable = () => {
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td><div className="badge text-bg-success">paid</div></td>
+              <td>
+                <div className="badge text-bg-success">paid</div>
+              </td>
             </tr>
             <tr>
               <td>pd-001</td>
@@ -40,7 +43,9 @@ const LedgerTable = () => {
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td><div className="badge text-bg-success">paid</div></td>
+              <td>
+                <div className="badge text-bg-success">paid</div>
+              </td>
             </tr>
             <tr>
               <td>pd-001</td>
@@ -50,7 +55,9 @@ const LedgerTable = () => {
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td><div className="badge text-bg-success">paid</div></td>
+              <td>
+                <div className="badge text-bg-success">paid</div>
+              </td>
             </tr>
             <tr>
               <td>pd-001</td>
@@ -60,7 +67,9 @@ const LedgerTable = () => {
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td><div className="badge text-bg-success">paid</div></td>
+              <td>
+                <div className="badge text-bg-success">paid</div>
+              </td>
             </tr>
             <tr>
               <td>pd-001</td>
@@ -70,13 +79,19 @@ const LedgerTable = () => {
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td> <div className="badge text-bg-success">paid</div></td>
+              <td>
+                {" "}
+                <div className="badge text-bg-success">paid</div>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
       <div className="d-flex justify-content-end align-items-center">
-        <PaginationButton totalPages={totalPages} currentPage={currentPage}></PaginationButton>
+        <PaginationButton
+          totalPages={totalPages}
+          currentPage={currentPage}
+        ></PaginationButton>
       </div>
     </>
   );

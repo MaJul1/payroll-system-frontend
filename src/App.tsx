@@ -7,6 +7,8 @@ import Bonus from "./pages/Bonus";
 import Ledger from "./pages/Ledger";
 import Deduction from "./pages/Deduction";
 import Account from "./pages/Account";
+import Employee from "./pages/Employee";
+import Record from "./pages/Record";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
           <Route path="/bonus" element={<Bonus />}></Route>
           <Route path="/deductions" element={<Deduction />}></Route>
           <Route path="/account" element={<Account />}></Route>
+          <Route path="/employee" element={<Employee />}></Route>
+          <Route path="/record" element={<Record />}></Route>
         </Route>
       </Routes>    
     </BrowserRouter>
