@@ -1,4 +1,3 @@
-import Button from "../Button";
 import "./LedgerTable.css";
 import PaginationButton from "./PaginationButton";
 

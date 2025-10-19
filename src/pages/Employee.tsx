@@ -1,6 +1,12 @@
+import EmployeeTable from "../components/Tables/EmployeeTable"
+
 const Employee = () => {
   return (
-    <div>Employee</div>
+    <>
+        <h3>Employees</h3>
+        <hr />
+        <EmployeeTable></EmployeeTable>
+    </>
   )
 }
 
