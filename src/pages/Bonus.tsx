@@ -1,6 +1,9 @@
 const Bonus = () => {
   return (
-    <div>Bonus</div>
+    <>
+      <h3>Bonus</h3>
+      <hr />    
+    </>
   )
 }
 
