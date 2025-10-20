@@ -11,77 +11,24 @@ const LedgerTable = () => {
         <table className="ledgerTable table table-sm table-bordered">
           <thead>
             <tr>
-              <th>Id</th>
               <th>Employee Id</th>
               <th>First Name</th>
               <th>Date</th>
-              <th>Salary</th>
+              <th>Net Pay</th>
               <th>Bonus</th>
               <th>Deduction</th>
-              <th>Status</th>
+              <th>Gross Pay</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>pd-001</td>
               <td>em-001</td>
               <td>Mark Julius</td>
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
               <td>0 Php</td>
-              <td>
-                <div className="badge text-bg-success">paid</div>
-              </td>
-            </tr>
-            <tr>
-              <td>pd-001</td>
-              <td>em-001</td>
-              <td>Mark Julius</td>
-              <td>October 12 2025</td>
-              <td>20,000 Php</td>
-              <td>0 Php</td>
-              <td>0 Php</td>
-              <td>
-                <div className="badge text-bg-success">paid</div>
-              </td>
-            </tr>
-            <tr>
-              <td>pd-001</td>
-              <td>em-001</td>
-              <td>Mark Julius</td>
-              <td>October 12 2025</td>
-              <td>20,000 Php</td>
-              <td>0 Php</td>
-              <td>0 Php</td>
-              <td>
-                <div className="badge text-bg-success">paid</div>
-              </td>
-            </tr>
-            <tr>
-              <td>pd-001</td>
-              <td>em-001</td>
-              <td>Mark Julius</td>
-              <td>October 12 2025</td>
-              <td>20,000 Php</td>
-              <td>0 Php</td>
-              <td>0 Php</td>
-              <td>
-                <div className="badge text-bg-success">paid</div>
-              </td>
-            </tr>
-            <tr>
-              <td>pd-001</td>
-              <td>em-001</td>
-              <td>Mark Julius</td>
-              <td>October 12 2025</td>
-              <td>20,000 Php</td>
-              <td>0 Php</td>
-              <td>0 Php</td>
-              <td>
-                {" "}
-                <div className="badge text-bg-success">paid</div>
-              </td>
+              <td>20,000 Php Php</td>
             </tr>
           </tbody>
         </table>

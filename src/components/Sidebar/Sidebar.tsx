@@ -6,7 +6,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 type activeNavItem =
   | "dashboard"
   | "ledger"
-  | "employee"
   | "record"
   | "bonus"
   | "deductions"
@@ -18,7 +17,6 @@ const activeDic: Partial<Record<string, activeNavItem>> = {
   "/deductions": "deductions",
   "/bonus": "bonus",
   "/account": "account",
-  "/employee": "employee",
   "/record": "record"
 };
 
@@ -53,11 +51,6 @@ const Sidebar = () => {
     navigate("/account");
   };
 
-  const employeeNavItemClicked = () => {
-    setActiveNav("employee");
-    navigate("/employee")
-  }
-
   const recordNavItemClicked = () => {
     setActiveNav("record");
     navigate("/record")
@@ -89,12 +82,6 @@ const Sidebar = () => {
             icon="table"
             active={activeNav === "record"}
             onClick={recordNavItemClicked}
-          ></NavigationItem>
-          <NavigationItem
-            name="Employee"
-            icon="table"
-            active={activeNav === "employee"}
-            onClick={employeeNavItemClicked}
           ></NavigationItem>
           <NavigationItem
             name="Bonus"
