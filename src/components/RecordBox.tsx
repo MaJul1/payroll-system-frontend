@@ -12,7 +12,7 @@ interface Props {
 const RecordBox = ({name, id, numberOfRecords, dateCreated, onClick}: Props) => {
   return (
     <>
-      <div className="recordBox border border-1 border-secondary p-3 rounded-3" onClick={onClick}>
+      <div className="recordBox border border-1 border-secondary p-3 rounded-3 bg-body-secondary" onClick={onClick}>
         <h4>{name}</h4>
         <p className="mb-0">
           <span className="fw-bold">Id: </span> {id}
