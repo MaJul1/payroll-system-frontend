@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import NavigationItem from "./NavigationItem";
 import "./Sidebar.css";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ThemeContext } from "../../context/ThemeContext";
 
 type activeNavItem =
   | "dashboard"
@@ -25,6 +26,9 @@ const Sidebar = () => {
   const initialActive = activeDic[location.pathname] ?? "dashboard";
   const [activeNav, setActiveNav] = useState<activeNavItem>(initialActive);
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  const themeToggler = theme === 'light' ? <NavigationItem name="Dark Mode" icon='moon' onClick={toggleTheme}></NavigationItem> : <NavigationItem name="Light Mode" icon='sun' onClick={toggleTheme}></NavigationItem>
 
   const dashboardNavItemClicked = () => {
     setActiveNav("dashboard");
@@ -101,6 +105,7 @@ const Sidebar = () => {
             active={activeNav === "account"}
             onClick={accountNavItemClicked}
           ></NavigationItem>
+          {themeToggler}
         </div>
       </div>
     </>
