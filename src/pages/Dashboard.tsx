@@ -1,6 +1,11 @@
+import AdjustmentBox from "../components/AdjustmentBox"
+import Button from "../components/Button"
+
 const Dashboard = () => {
   return (
-    <>Dashboard</>
+    <>
+    <div>Dashboard</div>
+    </>
   )
 }
 
