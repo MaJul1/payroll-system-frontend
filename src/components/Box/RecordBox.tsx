@@ -1,18 +1,18 @@
-import './RecordBox.css'
+import Box from './Box';
 
 interface Props {
-    name: string;
-    id: string;
-    numberOfRecords: number;
-    dateCreated: string;
-    onClick?: () => void;
+  name: string;
+  id: string;
+  numberOfRecords: number;
+  dateCreated: string;
+  onClick?: () => void;
 }
 
 
-const RecordBox = ({name, id, numberOfRecords, dateCreated, onClick}: Props) => {
+const RecordBox = ({ name, id, numberOfRecords, dateCreated, onClick }: Props) => {
   return (
     <>
-      <div className="recordBox border border-1 border-secondary p-3 rounded-3 bg-body-secondary" onClick={onClick}>
+      <Box onClick={onClick}>
         <h4>{name}</h4>
         <p className="mb-0">
           <span className="fw-bold">Id: </span> {id}
@@ -23,7 +23,7 @@ const RecordBox = ({name, id, numberOfRecords, dateCreated, onClick}: Props) => 
         <p className="mb-0">
           <span className="fw-bold">Date </span> {dateCreated}
         </p>
-      </div>
+      </Box>
     </>
   );
 };

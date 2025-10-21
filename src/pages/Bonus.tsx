@@ -1,4 +1,4 @@
-import AdjustmentBox from "../components/AdjustmentBox"
+import AdjustmentBox from "../components/Box/AdjustmentBox"
 import Button from "../components/Button"
 
 const Bonus = () => {

@@ -1,5 +1,5 @@
 import Button from "../components/Button"
-import RecordBox from "../components/RecordBox"
+import RecordBox from "../components/Box/RecordBox"
 
 const Record = () => {
   return (
