@@ -10,8 +10,6 @@ import Account from "./pages/Account";
 import Record from "./pages/Record";
 import ThemeProvider from "./context/ThemeContext";
 
-type Theme = 'light' | 'dark';
-
 function App() {
 
   return (
