@@ -79,7 +79,7 @@ const Sidebar = () => {
           ></NavigationItem>
           <NavigationItem
             name="Record"
-            icon="table"
+            icon="clock-history"
             active={activeNav === "record"}
             onClick={recordNavItemClicked}
           ></NavigationItem>

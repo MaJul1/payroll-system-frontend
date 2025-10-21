@@ -30,6 +30,51 @@ const LedgerTable = () => {
               <td>0 Php</td>
               <td>20,000 Php Php</td>
             </tr>
+            <tr>
+              <td>em-001</td>
+              <td>Mark Julius</td>
+              <td>October 12 2025</td>
+              <td>20,000 Php</td>
+              <td>0 Php</td>
+              <td>0 Php</td>
+              <td>20,000 Php Php</td>
+            </tr>
+            <tr>
+              <td>em-001</td>
+              <td>Mark Julius</td>
+              <td>October 12 2025</td>
+              <td>20,000 Php</td>
+              <td>0 Php</td>
+              <td>0 Php</td>
+              <td>20,000 Php Php</td>
+            </tr>
+            <tr>
+              <td>em-001</td>
+              <td>Mark Julius</td>
+              <td>October 12 2025</td>
+              <td>20,000 Php</td>
+              <td>0 Php</td>
+              <td>0 Php</td>
+              <td>20,000 Php Php</td>
+            </tr>
+            <tr>
+              <td>em-001</td>
+              <td>Mark Julius</td>
+              <td>October 12 2025</td>
+              <td>20,000 Php</td>
+              <td>0 Php</td>
+              <td>0 Php</td>
+              <td>20,000 Php Php</td>
+            </tr>
+            <tr>
+              <td>em-001</td>
+              <td>Mark Julius</td>
+              <td>October 12 2025</td>
+              <td>20,000 Php</td>
+              <td>0 Php</td>
+              <td>0 Php</td>
+              <td>20,000 Php Php</td>
+            </tr>
           </tbody>
         </table>
       </div>
