@@ -1,9 +1,19 @@
-const AdjustmentBox = () => {
+import './AdjustmentBox.css'
+
+interface Props {
+  name: string;
+  amount: number;
+  basePayPercentage: number;
+  onClick?: () => void;
+}
+
+const AdjustmentBox = ({name, amount, basePayPercentage, onClick}: Props) => {
   return (
     <>
-        <div className="border border-1 rounded-3">
-            <h3>SSS</h3>
-            <div>Amount: 100 Php</div>
+        <div className="adjustmentBox border border-1 border-dark rounded-3 p-3 bg-body-secondary" onClick={onClick}>
+            <h3>{name}</h3>
+            <div><span className="fw-bold">Amount: </span>{amount} Php</div>
+            <div><span className="fw-bold">Base Pay Percentage: </span>{basePayPercentage}%</div>
         </div>
     </>
   )
