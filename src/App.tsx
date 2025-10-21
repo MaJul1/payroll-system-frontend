@@ -9,6 +9,7 @@ import Deduction from "./pages/Deduction";
 import Account from "./pages/Account";
 import Record from "./pages/Record";
 import ThemeProvider from "./context/ThemeContext";
+import NotFound from "./pages/NotFound";
 
 function App() {
 
@@ -29,6 +30,8 @@ function App() {
               <Route path="/account" element={<Account />}></Route>
               <Route path="/record" element={<Record />}></Route>
             </Route>
+
+            <Route path="*" element={<NotFound></NotFound>}></Route>
           </Routes>
         </BrowserRouter>
       </ThemeProvider>
