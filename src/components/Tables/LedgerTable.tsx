@@ -13,11 +13,10 @@ const LedgerTable = () => {
             <tr>
               <th>Employee Id</th>
               <th>First Name</th>
-              <th>Date</th>
-              <th>Net Pay</th>
-              <th>Bonus</th>
-              <th>Deduction</th>
+              <th>Date Processed</th>
               <th>Gross Pay</th>
+              <th>Deductions</th>
+              <th>Net Pay</th>
             </tr>
           </thead>
           <tbody>
@@ -27,8 +26,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
             <tr>
               <td>em-001</td>
@@ -36,8 +34,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
             <tr>
               <td>em-001</td>
@@ -45,8 +42,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
             <tr>
               <td>em-001</td>
@@ -54,8 +50,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
             <tr>
               <td>em-001</td>
@@ -63,8 +58,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
             <tr>
               <td>em-001</td>
@@ -72,8 +66,7 @@ const LedgerTable = () => {
               <td>October 12 2025</td>
               <td>20,000 Php</td>
               <td>0 Php</td>
-              <td>0 Php</td>
-              <td>20,000 Php Php</td>
+              <td>20,000 Php</td>
             </tr>
           </tbody>
         </table>
