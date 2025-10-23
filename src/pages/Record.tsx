@@ -5,18 +5,26 @@ import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 
 const Record = () => {
-  const navigate = useNavigate();
-  const [show, setShow] = useState(false);
+  const [showAddRecordModal, setShowAddRecordModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
+  const [newRecordName, setNewRecordName] = useState('');
+  const [importStartDate, setImportStartDate] = useState('');
+  const [importEndDate, setImportEndDate] = useState('');
 
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+  const handleAddRecordModalClose = () => setShowAddRecordModal(false);
+  const handleAddRecordModalShow = () => setShowAddRecordModal(true);
+  const handleImportModalClose = () => setShowImportModal(false);
+  const handleImportModalShow = () => setShowImportModal(true);
 
-  const addRecordButtonClickHandler = () => {
-    navigate('/record/add-record');
+  const onClickSaveNewRecord = () => {
+    console.log(newRecordName);
+    handleAddRecordModalClose();
   }
 
-  const importFromHRButtonClickHanlder = () => {
-    navigate('/record/import');
+  const onClickImportRecord = () => {
+    console.log(importStartDate);
+    console.log(importEndDate);
+    handleImportModalClose();
   }
 
   return (
@@ -25,10 +33,10 @@ const Record = () => {
       <hr />
       <div className="d-flex mb-3">
         <div className="me-1">
-          <ButtonComp name="Add Record" color="primary" onClick={handleShow}></ButtonComp>
+          <ButtonComp name="Add Record" color="primary" onClick={handleAddRecordModalShow}></ButtonComp>
         </div>
         <div>
-          <ButtonComp name="Import from HR" color="primary" onClick={importFromHRButtonClickHanlder}></ButtonComp>
+          <ButtonComp name="Import from HR" color="primary" onClick={handleImportModalShow}></ButtonComp>
         </div>
       </div>
       <div className="row row-cols-3">
@@ -49,22 +57,48 @@ const Record = () => {
         </div>
       </div>
 
-      <Modal show={show} onHide={handleClose}>
+      <Modal show={showAddRecordModal} onHide={handleAddRecordModalClose}>
         <Modal.Header closeButton>
           <Modal.Title>Add Record</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
-            <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+            <Form.Group className="mb-3" controlId="AddRecordModalName">
               <Form.Label>Record Name</Form.Label>
-              <Form.Control type="email" placeholder="Input name here" />
+              <Form.Control type="text" placeholder="Input name here" value={newRecordName} onChange={(e) => { setNewRecordName(e.currentTarget.value) }} />
             </Form.Group>
           </Form></Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
+          <Button variant="secondary" onClick={handleAddRecordModalClose}>
             Close
           </Button>
-          <Button variant="primary" onClick={handleClose}>
+          <Button variant="primary" onClick={onClickSaveNewRecord}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal show={showImportModal} onHide={handleAddRecordModalClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Import Record</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Form.Group className="mb-3" controlId="ImportModalStartDate">
+              <Form.Label>Start Date</Form.Label>
+              <Form.Control type="date" placeholder="Input name here" value={importStartDate} onChange={(e) => { setImportStartDate(e.currentTarget.value) }} />
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="ImportModalEndDate">
+              <Form.Label>End Date</Form.Label>
+              <Form.Control type="date" value={importEndDate} onChange={(e) => { setImportEndDate(e.currentTarget.value) }} />
+            </Form.Group>
+            </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleImportModalClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={onClickImportRecord}>
             Save Changes
           </Button>
         </Modal.Footer>
