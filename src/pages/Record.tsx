@@ -1,6 +1,5 @@
 import ButtonComp from "../components/Button"
 import RecordBox from "../components/Box/RecordBox"
-import { useNavigate } from "react-router-dom"
 import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 
