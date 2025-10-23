@@ -10,6 +10,8 @@ import Account from "./pages/Account";
 import Record from "./pages/Record";
 import ThemeProvider from "./context/ThemeContext";
 import NotFound from "./pages/NotFound";
+import AddRecord from "./pages/AddRecord";
+import ImportFromHR from "./pages/ImportFromHR";
 
 function App() {
 
@@ -29,6 +31,8 @@ function App() {
               <Route path="/deductions" element={<Deduction />}></Route>
               <Route path="/account" element={<Account />}></Route>
               <Route path="/record" element={<Record />}></Route>
+              <Route path="/record/add-record" element={<AddRecord />}></Route>
+              <Route path="/record/import" element={<ImportFromHR />}></Route>
             </Route>
 
             <Route path="*" element={<NotFound></NotFound>}></Route>
