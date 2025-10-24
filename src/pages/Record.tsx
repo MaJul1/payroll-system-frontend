@@ -3,6 +3,23 @@ import RecordBox from "../components/Box/RecordBox"
 import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 
+interface RecordBoxData {
+  id: string;
+  name: string;
+  numberOfRecord: number;
+  dateStart: string;
+  dateEnd: string;
+};
+
+//sample data
+
+const recordData: RecordBoxData[] = [
+  {id: '1', name: 'December-1 Records', numberOfRecord: 10, dateStart: 'December 1, 2025', dateEnd: 'December 15, 2025'},
+  {id: '2', name: 'December-2 Records', numberOfRecord: 10, dateStart: 'December 16, 2025', dateEnd: 'December 31, 2025'},
+  {id: '3', name: 'November-2 Records', numberOfRecord: 10, dateStart: 'November 1, 2025', dateEnd: 'November 15, 2025'}
+]
+
+
 const Record = () => {
   const [showAddRecordModal, setShowAddRecordModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
@@ -39,21 +56,11 @@ const Record = () => {
         </div>
       </div>
       <div className="row row-cols-3">
-        <div className="col mb-3">
-          <RecordBox id="1090" numberOfRecords={10} name="December Records" dateCreated="December 10, 2025"></RecordBox>
+        {recordData.map(item => (
+        <div className="col mb-3" key={item.id}>
+          <RecordBox id={item.id} numberOfRecords={item.numberOfRecord} name={item.name} dateStart={item.dateStart} dateEnd={item.dateEnd}></RecordBox>
         </div>
-        <div className="col mb-3">
-          <RecordBox id="1090" numberOfRecords={10} name="December Records" dateCreated="December 10, 2025"></RecordBox>
-        </div>
-        <div className="col mb-3">
-          <RecordBox id="1090" numberOfRecords={10} name="December Records" dateCreated="December 10, 2025"></RecordBox>
-        </div>
-        <div className="col mb-3">
-          <RecordBox id="1090" numberOfRecords={10} name="December Records" dateCreated="December 10, 2025"></RecordBox>
-        </div>
-        <div className="col mb-3">
-          <RecordBox id="1090" numberOfRecords={10} name="December Records" dateCreated="December 10, 2025"></RecordBox>
-        </div>
+        ))}
       </div>
 
       <Modal show={showAddRecordModal} onHide={handleAddRecordModalClose}>

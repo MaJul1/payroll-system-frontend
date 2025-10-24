@@ -4,12 +4,13 @@ interface Props {
   name: string;
   id: string;
   numberOfRecords: number;
-  dateCreated: string;
+  dateStart: string;
+  dateEnd: string;
   onClick?: () => void;
 }
 
 
-const RecordBox = ({ name, id, numberOfRecords, dateCreated, onClick }: Props) => {
+const RecordBox = ({ name, id, numberOfRecords, onClick, dateStart, dateEnd}: Props) => {
   return (
     <>
       <Box onClick={onClick}>
@@ -21,7 +22,10 @@ const RecordBox = ({ name, id, numberOfRecords, dateCreated, onClick }: Props) =
           <span className="fw-bold">Record No.:</span> {numberOfRecords}
         </p>
         <p className="mb-0">
-          <span className="fw-bold">Date </span> {dateCreated}
+          <span className="fw-bold">Start Date: </span> {dateStart}
+        </p>
+        <p className="mb-0">
+          <span className="fw-bold">End Date: </span> {dateEnd}
         </p>
       </Box>
     </>
