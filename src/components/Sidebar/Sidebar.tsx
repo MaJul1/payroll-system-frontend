@@ -60,10 +60,15 @@ const Sidebar = () => {
     navigate("/record")
   }
 
+  const handleHomeClick = () => {
+    setActiveNav('dashboard');
+    navigate('/');
+  }
+
   return (
     <>
       <div className="sidebar bg-body-secondary p-3 ">
-        <a href="/" className="d-flex align-items-center gap-3 text-decoration-none text-dark-emphasis">
+        <a href="#" className="d-flex align-items-center gap-3 text-decoration-none text-dark-emphasis" onClick={handleHomeClick}>
           <div className="logo-holder p-1 bg-secondary rounded"></div>
           <p className="h4 m-0">Payroll System</p>
         </a>
