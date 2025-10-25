@@ -3,6 +3,7 @@ import Box from './Box';
 type AdjustmentType = 'bonus' | 'deduction';
 
 interface Props {
+  id: string;
   name: string;
   amount: number;
   basePayPercentage: number;

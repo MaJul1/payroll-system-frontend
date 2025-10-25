@@ -42,17 +42,17 @@ const Adjustment = ({ type }: Props) => {
 
   // sample data
   const bonus: AdjustmentItem[] = [
-    { id: '1', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus'},
-    { id: '2', name: '13th Moth Pay', amount: 0, percentage: 100, type: 'bonus'},
-    { id: '3', name: 'Gym', amount: 250, percentage: 0, type: 'bonus'},
-    { id: '4', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus'},
-    { id: '5', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus'},
+    { id: '1', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus' },
+    { id: '2', name: '13th Moth Pay', amount: 0, percentage: 100, type: 'bonus' },
+    { id: '3', name: 'Gym', amount: 250, percentage: 0, type: 'bonus' },
+    { id: '4', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus' },
+    { id: '5', name: 'Clothing', amount: 200, percentage: 0, type: 'bonus' },
   ];
 
   const deduction: AdjustmentItem[] = [
-    {id: '1', name: "SSS", amount: 250, percentage: 0, type: 'deduction'},
-    {id: '2', name: "Philhealth", amount: 250, percentage: 0, type: 'deduction'},
-    {id: '3', name: "Pag-Ibig", amount: 250, percentage: 0, type: 'deduction'},
+    { id: '1', name: "SSS", amount: 250, percentage: 0, type: 'deduction' },
+    { id: '2', name: "Philhealth", amount: 250, percentage: 0, type: 'deduction' },
+    { id: '3', name: "Pag-Ibig", amount: 250, percentage: 0, type: 'deduction' },
   ]
 
   const displayData = type === 'bonus' ? bonus : deduction;
@@ -67,7 +67,12 @@ const Adjustment = ({ type }: Props) => {
       <div className="row row-cols-3">
         {displayData.map(item => (
           <div className="col mb-3" key={item.id}>
-            <AdjustmentBox name={item.name} amount={item.amount} basePayPercentage={item.percentage} type={item.type}></AdjustmentBox>
+            <AdjustmentBox id={item.id}
+              name={item.name}
+              amount={item.amount}
+              basePayPercentage={item.percentage}
+              type={item.type}
+            ></AdjustmentBox>
           </div>
         ))}
       </div>
