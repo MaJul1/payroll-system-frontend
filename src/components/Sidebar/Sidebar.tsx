@@ -9,13 +9,13 @@ type activeNavItem =
   | "ledger"
   | "record"
   | "bonus"
-  | "deductions"
+  | "deduction"
   | "account";
 
 const activeDictionary: Partial<Record<string, activeNavItem>> = {
   "/": "dashboard",
   "/ledger": "ledger",
-  "/deductions": "deductions",
+  "/deduction": "deduction",
   "/bonus": "bonus",
   "/account": "account",
   "/record": "record"
@@ -46,8 +46,8 @@ const Sidebar = () => {
   };
 
   const deductionsNavItemClicked = () => {
-    setActiveNav("deductions");
-    navigate("/deductions");
+    setActiveNav("deduction");
+    navigate("/deduction");
   };
 
   const accountNavItemClicked = () => {
@@ -101,7 +101,7 @@ const Sidebar = () => {
           <NavigationItem
             name="Deductions"
             icon="coin"
-            active={activeNav === "deductions"}
+            active={activeNav === "deduction"}
             onClick={deductionsNavItemClicked}
           ></NavigationItem>
           <NavigationItem

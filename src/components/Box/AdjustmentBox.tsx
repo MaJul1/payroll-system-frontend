@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import type { AdjustmentType } from '../../types';
 import Box from './Box';
 
@@ -9,10 +10,16 @@ interface Props {
   type: AdjustmentType;
 }
 
-const AdjustmentBox = ({ name, amount, basePayPercentage,}: Props) => {
+const AdjustmentBox = ({ id, name, amount, basePayPercentage, type}: Props) => {
+  const navigate = useNavigate();
+  const handleOnClick = () => {
+    const url = "/" + type + "/" + id;
+    navigate(url);
+  }
+  
   return (
     <>
-      <Box>
+      <Box onClick={handleOnClick}>
         <h4>{name}</h4>
         <div><span className="fw-bold">Amount: </span>{amount} Php</div>
         <div><span className="fw-bold">Base Pay Percentage: </span>{basePayPercentage}%</div>
