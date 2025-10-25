@@ -26,6 +26,7 @@ const Record = () => {
   const [newRecordName, setNewRecordName] = useState('');
   const [importStartDate, setImportStartDate] = useState('');
   const [importEndDate, setImportEndDate] = useState('');
+  const [importName, setImportName] = useState('');
 
   const handleAddRecordModalClose = () => setShowAddRecordModal(false);
   const handleAddRecordModalShow = () => setShowAddRecordModal(true);
@@ -90,13 +91,17 @@ const Record = () => {
         </Modal.Header>
         <Modal.Body>
           <Form>
+            <Form.Group className="mb-3" controlId="ImportModalName">
+              <Form.Label>Name</Form.Label>
+              <Form.Control type="text" placeholder="Input name here" value={importName} onChange={(e) => {setImportName(e.target.value)}}></Form.Control>
+            </Form.Group>
             <Form.Group className="mb-3" controlId="ImportModalStartDate">
               <Form.Label>Start Date</Form.Label>
-              <Form.Control type="date" placeholder="Input name here" value={importStartDate} onChange={(e) => { setImportStartDate(e.currentTarget.value) }} />
+              <Form.Control type="date" placeholder="Input start date here" value={importStartDate} onChange={(e) => { setImportStartDate(e.currentTarget.value) }} />
             </Form.Group>
             <Form.Group className="mb-3" controlId="ImportModalEndDate">
               <Form.Label>End Date</Form.Label>
-              <Form.Control type="date" value={importEndDate} onChange={(e) => { setImportEndDate(e.currentTarget.value) }} />
+              <Form.Control type="date" placeholder="Input end date here" value={importEndDate} onChange={(e) => { setImportEndDate(e.currentTarget.value) }} />
             </Form.Group>
             </Form>
         </Modal.Body>
