@@ -3,12 +3,13 @@ import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import AuthLayout from "./layouts/AuthLayout";
 import Login from "./pages/Login";
-import Adjustment from "./pages/Adjustment";
+import Adjustment from "./pages/Adjustment/Adjustment";
 import Ledger from "./pages/Ledger";
 import Account from "./pages/Account";
 import Record from "./pages/Record";
 import ThemeProvider from "./context/ThemeContext";
 import NotFound from "./pages/NotFound";
+import AdjustmentView from "./pages/Adjustment/AdjustmentView";
 
 function App() {
 
@@ -28,6 +29,8 @@ function App() {
               <Route path="/deductions" element={<Adjustment type='deduction' />}></Route>
               <Route path="/account" element={<Account />}></Route>
               <Route path="/record" element={<Record />}></Route>
+              <Route path="/bonus/*" element={<AdjustmentView></AdjustmentView>}></Route>
+              <Route path="/deductions/*" element={<AdjustmentView></AdjustmentView>}></Route>
             </Route>
 
             <Route path="*" element={<NotFound></NotFound>}></Route>

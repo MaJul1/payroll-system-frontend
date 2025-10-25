@@ -1,6 +1,5 @@
+import type { AdjustmentType } from '../../types';
 import Box from './Box';
-
-type AdjustmentType = 'bonus' | 'deduction';
 
 interface Props {
   id: string;

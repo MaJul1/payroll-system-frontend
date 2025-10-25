@@ -1,9 +1,8 @@
 import { useState } from "react"
-import AdjustmentBox from "../components/Box/AdjustmentBox"
-import ButtonComp from "../components/Button"
+import AdjustmentBox from "../../components/Box/AdjustmentBox"
+import ButtonComp from "../../components/Button"
 import { Button, Form, Modal } from "react-bootstrap";
-
-type AdjustmentType = 'bonus' | 'deduction';
+import type { AdjustmentType } from "../../types";
 
 interface Props {
   type: AdjustmentType
