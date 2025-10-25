@@ -92,7 +92,7 @@ const Record = () => {
         <Modal.Body>
           <Form>
             <Form.Group className="mb-3" controlId="ImportModalName">
-              <Form.Label>Name</Form.Label>
+              <Form.Label>Record Name</Form.Label>
               <Form.Control type="text" placeholder="Input name here" value={importName} onChange={(e) => {setImportName(e.target.value)}}></Form.Control>
             </Form.Group>
             <Form.Group className="mb-3" controlId="ImportModalStartDate">
