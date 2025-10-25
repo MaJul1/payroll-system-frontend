@@ -12,7 +12,7 @@ type activeNavItem =
   | "deductions"
   | "account";
 
-const activeDic: Partial<Record<string, activeNavItem>> = {
+const activeDictionary: Partial<Record<string, activeNavItem>> = {
   "/": "dashboard",
   "/ledger": "ledger",
   "/deductions": "deductions",
@@ -23,7 +23,7 @@ const activeDic: Partial<Record<string, activeNavItem>> = {
 
 const Sidebar = () => {
   const location = useLocation();
-  const initialActive = activeDic[location.pathname] ?? "dashboard";
+  const initialActive = activeDictionary[location.pathname] ?? "dashboard";
   const [activeNav, setActiveNav] = useState<activeNavItem>(initialActive);
   const navigate = useNavigate();
   const { theme, toggleTheme } = useContext(ThemeContext);

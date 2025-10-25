@@ -29,8 +29,8 @@ function App() {
               <Route path="/deductions" element={<Adjustment type='deduction' />}></Route>
               <Route path="/account" element={<Account />}></Route>
               <Route path="/record" element={<Record />}></Route>
-              <Route path="/bonus/*" element={<AdjustmentView></AdjustmentView>}></Route>
-              <Route path="/deductions/*" element={<AdjustmentView></AdjustmentView>}></Route>
+              <Route path="/bonus/:id" element={<AdjustmentView></AdjustmentView>}></Route>
+              <Route path="/deductions/:id" element={<AdjustmentView></AdjustmentView>}></Route>
             </Route>
 
             <Route path="*" element={<NotFound></NotFound>}></Route>
