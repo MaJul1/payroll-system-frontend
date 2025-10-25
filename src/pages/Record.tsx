@@ -80,7 +80,7 @@ const Record = () => {
             Close
           </Button>
           <Button variant="primary" onClick={onClickSaveNewRecord}>
-            Save Changes
+            Save
           </Button>
         </Modal.Footer>
       </Modal>
@@ -110,7 +110,7 @@ const Record = () => {
             Close
           </Button>
           <Button variant="primary" onClick={onClickImportRecord}>
-            Save Changes
+            Import
           </Button>
         </Modal.Footer>
       </Modal>
