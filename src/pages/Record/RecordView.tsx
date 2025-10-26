@@ -1,4 +1,5 @@
-import { Form, Table } from 'react-bootstrap';
+import { useState } from 'react';
+import { Button, Form, Modal, Table } from 'react-bootstrap';
 import { useParams } from 'react-router-dom'
 
 type Params = {
@@ -68,6 +69,48 @@ const sampleRecordViewData: RecordViewData = {
 
 const RecordView = () => {
   const { id } = useParams<Params>();
+  const [currentData, setCurrentData] = useState<RecordViewData>(sampleRecordViewData);
+
+  //EditInfomrationState
+  const [showEditInformationModal, setShowEditInformationModal] = useState(false);
+  const [editName, setEditName] = useState(currentData.name);
+  const [editStartDate, setEditStartDate] = useState(currentData.startDate);
+  const [editEndDate, setEditEndDate] = useState(currentData.endDate);
+  const handleCloseEditInformationModal = () => setShowEditInformationModal(false);
+  const handleShowEditInformationModal = () => setShowEditInformationModal(true);
+  const handleEditInformationSave = () => {
+    if (!editName.trim()) {
+      alert('Name is required.');
+      return;
+    }
+
+    if(isNaN(editStartDate.getTime()) || isNaN(editEndDate.getTime())) {
+      alert('Invalid Date');
+      return;
+    }
+
+    if(editStartDate > editEndDate) {
+      alert('Start date cannot be after end date.');
+      return;
+    }
+
+    setCurrentData(prev => ({
+      ...prev,
+      name: editName,
+      startDate: editStartDate,
+      endDate: editStartDate
+    }));
+
+    handleCloseEditInformationModal()
+  }
+
+  const handleEditInformationClose = () => {
+    setEditEndDate(currentData.endDate);
+    setEditName(currentData.name);
+    setEditStartDate(currentData.startDate);
+
+    handleCloseEditInformationModal();
+  };
 
   return (
     <>
@@ -78,19 +121,19 @@ const RecordView = () => {
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordId">
             <Form.Label>Id</Form.Label>
-            <Form.Control type="email" placeholder="Input name here" value={sampleRecordViewData.id} readOnly />
+            <Form.Control type="email" placeholder="Input name here" value={currentData.id} readOnly />
           </Form.Group>
         </div>
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordName">
             <Form.Label>Name</Form.Label>
-            <Form.Control type="email" placeholder="name@example.com" value={sampleRecordViewData.name} readOnly />
+            <Form.Control type="email" placeholder="name@example.com" value={currentData.name} readOnly />
           </Form.Group>
         </div>
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordStatus">
             <Form.Label>Status</Form.Label>
-            <Form.Control type="email" placeholder="name@example.com" value={sampleRecordViewData.status} readOnly />
+            <Form.Control type="email" placeholder="name@example.com" value={currentData.status} readOnly />
           </Form.Group>
         </div>
       </div>
@@ -98,23 +141,27 @@ const RecordView = () => {
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordStartDate">
             <Form.Label>Start Date</Form.Label>
-            <Form.Control type="date" placeholder="Input name here" value={sampleRecordViewData.startDate.toISOString().split("T")[0]} readOnly />
+            <Form.Control type="date" placeholder="Input name here" value={currentData.startDate.toISOString().split("T")[0]} readOnly />
           </Form.Group>
         </div>
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordEndDate">
             <Form.Label>End Date</Form.Label>
-            <Form.Control type="date" placeholder="Input name here" value={sampleRecordViewData.endDate.toISOString().split("T")[0]} readOnly />
+            <Form.Control type="date" placeholder="Input name here" value={currentData.endDate.toISOString().split("T")[0]} readOnly />
           </Form.Group>
         </div>
         <div className='col'>
           <Form.Group className="mb-3" controlId="recordCreatedDate">
             <Form.Label>Date Created</Form.Label>
-            <Form.Control type="date" placeholder="Input name here" value={sampleRecordViewData.createdDate.toISOString().split("T")[0]} readOnly />
+            <Form.Control type="date" placeholder="Input name here" value={currentData.createdDate.toISOString().split("T")[0]} readOnly />
           </Form.Group>
         </div>
-
       </div>
+      <div className='d-flex justify-content-end'>
+        <Button className="me-1" variant='primary' onClick={handleShowEditInformationModal}>Edit Information</Button>
+        <Button variant='danger'>Delete</Button>
+      </div>
+      <hr />
       <h4>Records</h4>
       <Table bordered size='sm' hover>
         <thead>
@@ -127,10 +174,11 @@ const RecordView = () => {
             <th>Hours Garnered</th>
             <th>Hours Late</th>
             <th>Hours Overtime</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          {sampleRecordViewData.records.map(item => (
+          {currentData.records.map(item => (
             <tr key={item.id}>
               <td>{item.id}</td>
               <td>{item.employeeId}</td>
@@ -140,10 +188,68 @@ const RecordView = () => {
               <td>{item.hoursGarnered}</td>
               <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
+              <td>
+                <Button className="me-1" variant='primary' size='sm'>
+                  <i className="bi bi-pencil-square"></i>
+                </Button>
+                <Button variant='danger' size='sm'>
+                  <i className="bi bi-trash"></i>
+                </Button>
+              </td>
             </tr>
           ))}
         </tbody>
       </Table>
+      <div className='d-flex justify-content-end'>
+        <Button variant='primary'>Add Record</Button>
+      </div>
+
+      {/* Edit Information Modal */}
+      <Modal show={showEditInformationModal} onHide={handleCloseEditInformationModal}>
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Information</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Form.Group className="mb-3" controlId="editName">
+              <Form.Label>Name</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="Input Name Here"
+                value={editName}
+                onChange={e => setEditName(e.target.value)}
+                autoFocus
+              />
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="editStartDate">
+              <Form.Label>Start Date</Form.Label>
+              <Form.Control
+                type="date"
+                value={editStartDate.toISOString().split('T')[0]}
+                onChange={e => setEditStartDate(new Date(e.target.value))}
+                autoFocus
+              />
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="editEndDate">
+              <Form.Label>End Date</Form.Label>
+              <Form.Control
+                type="date"
+                value={editEndDate.toISOString().split('T')[0]}
+                onChange={e => setEditEndDate(new Date(e.target.value))}
+                autoFocus
+              />
+            </Form.Group>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleEditInformationClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleEditInformationSave}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   )
 }
