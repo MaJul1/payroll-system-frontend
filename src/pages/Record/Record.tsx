@@ -1,5 +1,5 @@
-import ButtonComp from "../components/Button"
-import RecordBox from "../components/Box/RecordBox"
+import ButtonComp from "../../components/Button"
+import RecordBox from "../../components/Box/RecordBox"
 import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 

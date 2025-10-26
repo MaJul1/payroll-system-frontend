@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Box from './Box';
 
 interface Props {
@@ -6,14 +7,19 @@ interface Props {
   numberOfRecords: number;
   dateStart: string;
   dateEnd: string;
-  onClick?: () => void;
 }
 
 
-const RecordBox = ({ name, id, numberOfRecords, onClick, dateStart, dateEnd}: Props) => {
+const RecordBox = ({ name, id, numberOfRecords, dateStart, dateEnd}: Props) => {
+  const url = '/record/' + id;
+  const navigate = useNavigate();
+  const handleClick = () => {
+    navigate(url);
+  }
+  
   return (
     <>
-      <Box onClick={onClick}>
+      <Box onClick={handleClick}>
         <h4>{name}</h4>
         <p className="mb-0">
           <span className="fw-bold">Id: </span> {id}
