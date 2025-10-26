@@ -6,14 +6,17 @@ type Params = {
   id: string;
 }
 
-interface RecordViewData {
+interface Record {
   id: string;
   name: string;
   startDate: Date;
   endDate: Date;
   createdDate: Date;
   status?: 'pending' | 'added';
-  records: {
+  records: IndividualRecord[];
+}
+
+interface IndividualRecord {
     id: string;
     employeeId: string;
     employeeFirstName: string;
@@ -22,7 +25,6 @@ interface RecordViewData {
     hoursGarnered: number;
     hoursLate: number;
     hoursOvertime: number;
-  }[];
 }
 
 interface AddRecord {
@@ -35,7 +37,7 @@ interface AddRecord {
   hoursOvertime: number;
 }
 
-const sampleRecordViewData: RecordViewData = {
+const sampleRecordViewData: Record = {
   id: "rec-001",
   name: "October 2025 Payroll",
   startDate: new Date("2025-10-01"),
@@ -79,9 +81,9 @@ const sampleRecordViewData: RecordViewData = {
 
 const RecordView = () => {
   const { id } = useParams<Params>();
-  const [currentData, setCurrentData] = useState<RecordViewData>(sampleRecordViewData);
+  const [currentData, setCurrentData] = useState<Record>(sampleRecordViewData);
 
-  //EditInfomrationState
+  //Edit Information States
   const [showEditInformationModal, setShowEditInformationModal] = useState(false);
   const [editName, setEditName] = useState(currentData.name);
   const [editStartDate, setEditStartDate] = useState(currentData.startDate);
@@ -121,6 +123,8 @@ const RecordView = () => {
 
     handleCloseEditInformationModal();
   };
+
+  // Add Individual Record States
 
   return (
     <>
@@ -260,6 +264,8 @@ const RecordView = () => {
           </Button>
         </Modal.Footer>
       </Modal>
+
+      {/* Add Record Modal */}
     </>
   )
 }
