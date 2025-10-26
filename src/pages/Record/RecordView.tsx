@@ -25,6 +25,16 @@ interface RecordViewData {
   }[];
 }
 
+interface AddRecord {
+  employeeId: string;
+  employeeFirstName: string;
+  employeeLastName: string;
+  baseSalary: number;
+  hoursGarnered: number;
+  hoursLate: number;
+  hoursOvertime: number;
+}
+
 const sampleRecordViewData: RecordViewData = {
   id: "rec-001",
   name: "October 2025 Payroll",
@@ -84,12 +94,12 @@ const RecordView = () => {
       return;
     }
 
-    if(isNaN(editStartDate.getTime()) || isNaN(editEndDate.getTime())) {
+    if (isNaN(editStartDate.getTime()) || isNaN(editEndDate.getTime())) {
       alert('Invalid Date');
       return;
     }
 
-    if(editStartDate > editEndDate) {
+    if (editStartDate > editEndDate) {
       alert('Start date cannot be after end date.');
       return;
     }
