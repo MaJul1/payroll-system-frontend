@@ -3,6 +3,7 @@ import { Button, Form, Modal, Table } from 'react-bootstrap';
 import { useParams } from 'react-router-dom'
 import type { Record } from '../../components/Record/types';
 import AddRecordModal from '../../components/Record/AddRecordModal';
+import EditRecordModal from '../../components/Record/EditRecordModal';
 
 type Params = {
   id: string;
@@ -176,9 +177,7 @@ const RecordView = () => {
               <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
               <td>
-                <Button className="me-1" variant='primary' size='sm'>
-                  <i className="bi bi-pencil-square"></i>
-                </Button>
+                <EditRecordModal data={item}></EditRecordModal>
                 <Button variant='danger' size='sm'>
                   <i className="bi bi-trash"></i>
                 </Button>

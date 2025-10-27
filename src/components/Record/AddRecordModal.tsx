@@ -1,4 +1,4 @@
-import { useEffect, useState, type HtmlHTMLAttributes } from "react";
+import { useState} from "react";
 import { Button, Form, Modal } from "react-bootstrap"
 
 
@@ -53,7 +53,7 @@ const AddRecordModal = () => {
       <Button variant="primary" onClick={handleOpen}>Add Record</Button>
       <Modal show={showModal} onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Edit Information</Modal.Title>
+          <Modal.Title>Add Record</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
