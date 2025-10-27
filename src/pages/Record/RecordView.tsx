@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, Form, Modal, Table } from 'react-bootstrap';
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import type { IndividualRecord, Record } from '../../components/Record/types';
 import AddRecordModal from '../../components/Record/AddRecordModal';
 import EditRecordModal from '../../components/Record/EditRecordModal';
@@ -56,6 +56,7 @@ const sampleRecordViewData: Record = {
 const RecordView = () => {
   const { id } = useParams<Params>();
   const [currentData, setCurrentData] = useState<Record>(sampleRecordViewData);
+  const navigate = useNavigate();
 
   //Edit Information States
   const [showEditInformationModal, setShowEditInformationModal] = useState(false);
@@ -84,7 +85,7 @@ const RecordView = () => {
       ...prev,
       name: editName,
       startDate: editStartDate,
-      endDate: editStartDate
+      endDate: editEndDate
     }));
 
     handleCloseEditInformationModal()
@@ -107,6 +108,12 @@ const RecordView = () => {
       : r ),
     }));
   };
+
+  const handleOnDeleteRecord = () => {
+    if(confirm('Are you sure you want to delete this record?')) {
+      navigate('/record');
+    }
+  }
 
   // Add Individual Record States
 
@@ -157,7 +164,7 @@ const RecordView = () => {
       </div>
       <div className='d-flex justify-content-end'>
         <Button className="me-1" variant='primary' onClick={handleShowEditInformationModal}>Edit Information</Button>
-        <Button variant='danger'>Delete</Button>
+        <Button variant='danger' onClick={handleOnDeleteRecord}>Delete</Button>
       </div>
       <hr />
       <h4>Records</h4>
