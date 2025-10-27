@@ -1,4 +1,4 @@
-import { useState} from "react";
+import { useState } from "react";
 import { Button, Form, Modal } from "react-bootstrap"
 
 
@@ -51,7 +51,7 @@ const AddRecordModal = () => {
   return (
     <>
       <Button variant="primary" onClick={handleOpen}>Add Record</Button>
-      <Modal show={showModal} onHide={handleClose}>
+      <Modal show={showModal} onHide={handleClose} size="lg">
         <Modal.Header closeButton>
           <Modal.Title>Add Record</Modal.Title>
         </Modal.Header>
@@ -68,28 +68,34 @@ const AddRecordModal = () => {
                 autoFocus
               />
             </Form.Group>
-            <Form.Group className="mb-3" controlId="employeeFirstName">
-              <Form.Label>Employee First Name</Form.Label>
-              <Form.Control
-                name="employeeFirstName"
-                type="text"
-                placeholder="Input employee firstname here."
-                value={newData.employeeFirstName}
-                onChange={handleChange}
-                autoFocus
-              />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="employeeLastName">
-              <Form.Label>Employee Last Name</Form.Label>
-              <Form.Control
-                name="employeeLastName"
-                type="text"
-                placeholder="Input employee last name here."
-                value={newData.employeeLastName}
-                onChange={handleChange}
-                autoFocus
-              />
-            </Form.Group>
+            <div className="row">
+              <div className="col">
+                <Form.Group className="mb-3" controlId="employeeFirstName">
+                  <Form.Label>Employee First Name</Form.Label>
+                  <Form.Control
+                    name="employeeFirstName"
+                    type="text"
+                    placeholder="Input employee firstname here."
+                    value={newData.employeeFirstName}
+                    onChange={handleChange}
+                    autoFocus
+                  />
+                </Form.Group>
+              </div>
+              <div className="col">
+                <Form.Group className="mb-3" controlId="employeeLastName">
+                  <Form.Label>Employee Last Name</Form.Label>
+                  <Form.Control
+                    name="employeeLastName"
+                    type="text"
+                    placeholder="Input employee last name here."
+                    value={newData.employeeLastName}
+                    onChange={handleChange}
+                    autoFocus
+                  />
+                </Form.Group>
+              </div>
+            </div>
             <Form.Group className="mb-3" controlId="baseSalary">
               <Form.Label>Employee Base Salary</Form.Label>
               <Form.Control
