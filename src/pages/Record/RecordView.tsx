@@ -1,41 +1,14 @@
 import { useState } from 'react';
 import { Button, Form, Modal, Table } from 'react-bootstrap';
 import { useParams } from 'react-router-dom'
+import type { Record } from '../../components/Record/types';
+import AddRecordModal from '../../components/Record/AddRecordModal';
 
 type Params = {
   id: string;
 }
 
-interface Record {
-  id: string;
-  name: string;
-  startDate: Date;
-  endDate: Date;
-  createdDate: Date;
-  status?: 'pending' | 'added';
-  records: IndividualRecord[];
-}
 
-interface IndividualRecord {
-    id: string;
-    employeeId: string;
-    employeeFirstName: string;
-    employeeLastName: string;
-    baseSalary: number;
-    hoursGarnered: number;
-    hoursLate: number;
-    hoursOvertime: number;
-}
-
-interface AddRecord {
-  employeeId: string;
-  employeeFirstName: string;
-  employeeLastName: string;
-  baseSalary: number;
-  hoursGarnered: number;
-  hoursLate: number;
-  hoursOvertime: number;
-}
 
 const sampleRecordViewData: Record = {
   id: "rec-001",
@@ -215,7 +188,7 @@ const RecordView = () => {
         </tbody>
       </Table>
       <div className='d-flex justify-content-end'>
-        <Button variant='primary'>Add Record</Button>
+        <AddRecordModal></AddRecordModal>
       </div>
 
       {/* Edit Information Modal */}
@@ -257,7 +230,7 @@ const RecordView = () => {
         </Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={handleEditInformationClose}>
-            Close
+            Cancel
           </Button>
           <Button variant="primary" onClick={handleEditInformationSave}>
             Save Changes
