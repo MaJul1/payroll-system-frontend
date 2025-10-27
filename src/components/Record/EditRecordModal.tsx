@@ -5,9 +5,10 @@ import { useState } from "react"
 interface Props {
   data: IndividualRecord
   onSave?: (e: IndividualRecord) => void ;
+  className?: string;
 }
 
-const EditRecordModal = ({data, onSave} : Props) => {
+const EditRecordModal = ({data, onSave, className} : Props) => {
   const [currentData, setCurrentData] = useState<IndividualRecord>(data);
   const [showModal, setShowModal] = useState(false);
   const handleClose = () => setShowModal(false);
@@ -40,7 +41,7 @@ const EditRecordModal = ({data, onSave} : Props) => {
   
   return (
     <>
-      <Button variant="primary" size="sm" onClick={handleOpen}>
+      <Button className={className} variant="primary" size="sm" onClick={handleOpen}>
         <i className="bi bi-pencil-square"></i>
       </Button> 
       <Modal show={showModal} onHide={handleClose}>

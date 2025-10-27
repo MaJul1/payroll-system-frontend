@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, Form, Modal, Table } from 'react-bootstrap';
 import { useParams } from 'react-router-dom'
-import type { Record } from '../../components/Record/types';
+import type { IndividualRecord, Record } from '../../components/Record/types';
 import AddRecordModal from '../../components/Record/AddRecordModal';
 import EditRecordModal from '../../components/Record/EditRecordModal';
 
@@ -98,6 +98,16 @@ const RecordView = () => {
     handleCloseEditInformationModal();
   };
 
+  const handleSaveIndividualRecordEdit = (e: IndividualRecord) => {
+    setCurrentData((prev) => ({
+      ...prev,
+      records: prev.records.map((r) =>
+      r.id === e.id 
+      ? {...r, ...e}
+      : r ),
+    }));
+  };
+
   // Add Individual Record States
 
   return (
@@ -177,7 +187,7 @@ const RecordView = () => {
               <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
               <td>
-                <EditRecordModal data={item}></EditRecordModal>
+                <EditRecordModal data={item} className='me-1' onSave={handleSaveIndividualRecordEdit}></EditRecordModal>
                 <Button variant='danger' size='sm'>
                   <i className="bi bi-trash"></i>
                 </Button>
