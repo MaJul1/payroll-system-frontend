@@ -4,12 +4,11 @@ import { useNavigate, useParams } from 'react-router-dom'
 import type { IndividualRecord, Record } from './types';
 import AddEmployeeRecordModal from './AddEmployeeRecordModal';
 import EditEmployeeRecordModal from './EditEmployeeRecordModal';
+import EditInformationModal from './EditInformationModal';
 
 type Params = {
   id: string;
 }
-
-
 
 const sampleRecordViewData: Record = {
   id: "rec-001",
@@ -59,45 +58,29 @@ const RecordViewPage = () => {
   const navigate = useNavigate();
 
   //Edit Information States
-  const [showEditInformationModal, setShowEditInformationModal] = useState(false);
-  const [editName, setEditName] = useState(currentData.name);
-  const [editStartDate, setEditStartDate] = useState(currentData.startDate);
-  const [editEndDate, setEditEndDate] = useState(currentData.endDate);
-  const handleCloseEditInformationModal = () => setShowEditInformationModal(false);
-  const handleShowEditInformationModal = () => setShowEditInformationModal(true);
-  const handleEditInformationSave = () => {
-    if (!editName.trim()) {
+  const handleInformationEditSave = (e: Record) => {
+    if (!e.name.trim()) {
       alert('Name is required.');
       return;
     }
 
-    if (isNaN(editStartDate.getTime()) || isNaN(editEndDate.getTime())) {
+    if (isNaN(e.startDate.getTime()) || isNaN(e.endDate.getTime())) {
       alert('Invalid Date');
       return;
     }
 
-    if (editStartDate > editEndDate) {
+    if (e.startDate > e.endDate) {
       alert('Start date cannot be after end date.');
       return;
     }
 
     setCurrentData(prev => ({
       ...prev,
-      name: editName,
-      startDate: editStartDate,
-      endDate: editEndDate
+      name: e.name,
+      startDate: e.startDate,
+      endDate: e.endDate
     }));
-
-    handleCloseEditInformationModal()
   }
-
-  const handleEditInformationClose = () => {
-    setEditEndDate(currentData.endDate);
-    setEditName(currentData.name);
-    setEditStartDate(currentData.startDate);
-
-    handleCloseEditInformationModal();
-  };
 
   const handleSaveIndividualRecordEdit = (e: IndividualRecord) => {
     setCurrentData((prev) => ({
@@ -114,8 +97,6 @@ const RecordViewPage = () => {
       navigate('/record');
     }
   }
-
-  // Add Individual Record States
 
   return (
     <>
@@ -163,7 +144,7 @@ const RecordViewPage = () => {
         </div>
       </div>
       <div className='d-flex justify-content-end'>
-        <Button className="me-1" variant='primary' onClick={handleShowEditInformationModal}>Edit Information</Button>
+        <EditInformationModal data={currentData} onSave={handleInformationEditSave}></EditInformationModal>
         <Button variant='danger' onClick={handleOnDeleteRecord}>Delete</Button>
       </div>
       <hr />
@@ -206,55 +187,6 @@ const RecordViewPage = () => {
       <div className='d-flex justify-content-end'>
         <AddEmployeeRecordModal></AddEmployeeRecordModal>
       </div>
-
-      {/* Edit Information Modal */}
-      <Modal show={showEditInformationModal} onHide={handleCloseEditInformationModal}>
-        <Modal.Header closeButton>
-          <Modal.Title>Edit Information</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          <Form>
-            <Form.Group className="mb-3" controlId="editName">
-              <Form.Label>Name</Form.Label>
-              <Form.Control
-                type="text"
-                placeholder="Input Name Here"
-                value={editName}
-                onChange={e => setEditName(e.target.value)}
-                autoFocus
-              />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="editStartDate">
-              <Form.Label>Start Date</Form.Label>
-              <Form.Control
-                type="date"
-                value={editStartDate.toISOString().split('T')[0]}
-                onChange={e => setEditStartDate(new Date(e.target.value))}
-                autoFocus
-              />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="editEndDate">
-              <Form.Label>End Date</Form.Label>
-              <Form.Control
-                type="date"
-                value={editEndDate.toISOString().split('T')[0]}
-                onChange={e => setEditEndDate(new Date(e.target.value))}
-                autoFocus
-              />
-            </Form.Group>
-          </Form>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={handleEditInformationClose}>
-            Cancel
-          </Button>
-          <Button variant="primary" onClick={handleEditInformationSave}>
-            Save Changes
-          </Button>
-        </Modal.Footer>
-      </Modal>
-
-      {/* Add Record Modal */}
     </>
   )
 }
