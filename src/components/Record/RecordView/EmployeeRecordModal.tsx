@@ -21,7 +21,7 @@ const defaultData: IndividualRecord = {
   hoursOvertime: 0
 }
 
-const RecordModal = (props: Props) => {
+const EmployeeRecordModal = (props: Props) => {
   const [data, setData] = useState<IndividualRecord>(props.data ?? defaultData);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -159,4 +159,4 @@ const RecordModal = (props: Props) => {
   )
 }
 
-export default RecordModal
+export default EmployeeRecordModal

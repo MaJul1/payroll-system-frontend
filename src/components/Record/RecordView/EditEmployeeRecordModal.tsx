@@ -1,7 +1,7 @@
 import { Button } from "react-bootstrap"
 import type { IndividualRecord } from "./types"
 import { useState } from "react"
-import RecordModal from "./RecordModal";
+import EmployeeRecordModal from "./EmployeeRecordModal";
 
 interface Props {
   data: IndividualRecord
@@ -9,7 +9,7 @@ interface Props {
   className?: string;
 }
 
-const EditRecordModal = ({ data, onSave, className }: Props) => {
+const EditEmployeeRecordModal = ({ data, onSave, className }: Props) => {
   const [show, setShow] = useState(false);
 
   const handleOpen = () => {
@@ -30,15 +30,15 @@ const EditRecordModal = ({ data, onSave, className }: Props) => {
       <Button className={className} variant="primary" size="sm" onClick={handleOpen}>
         <i className="bi bi-pencil-square"></i>
       </Button>
-      <RecordModal
+      <EmployeeRecordModal
         data={data}
         show={show}
         handleSave={handleSave} 
         handleOpen={handleOpen} 
         handleCancel={handleCancel}
-      ></RecordModal>
+      ></EmployeeRecordModal>
     </>
   )
 }
 
-export default EditRecordModal
+export default EditEmployeeRecordModal

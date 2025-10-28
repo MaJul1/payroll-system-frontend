@@ -6,11 +6,11 @@ import Login from "./pages/Login";
 import Adjustment from "./pages/Adjustment/Adjustment";
 import Ledger from "./pages/Ledger";
 import Account from "./pages/Account";
-import Record from "./pages/Record/Record";
+import RecordsPage from "./components/Record/RecordsPage";
 import ThemeProvider from "./context/ThemeContext";
 import NotFound from "./pages/NotFound";
 import AdjustmentView from "./pages/Adjustment/AdjustmentView";
-import RecordView from "./pages/Record/RecordView";
+import RecordViewPage from "./components/Record/RecordView/RecordViewPage";
 
 function App() {
 
@@ -29,8 +29,8 @@ function App() {
               <Route path="/bonus" element={<Adjustment type='bonus'/>}></Route>
               <Route path="/deduction" element={<Adjustment type='deduction' />}></Route>
               <Route path="/account" element={<Account />}></Route>
-              <Route path="/record" element={<Record />}></Route>
-              <Route path="/record/:id" element={<RecordView />}></Route>
+              <Route path="/record" element={<RecordsPage />}></Route>
+              <Route path="/record/:id" element={<RecordViewPage />}></Route>
               <Route path="/bonus/:id" element={<AdjustmentView></AdjustmentView>}></Route>
               <Route path="/deduction/:id" element={<AdjustmentView></AdjustmentView>}></Route>
             </Route>

@@ -1,5 +1,5 @@
-import ButtonComp from "../../components/Button"
-import RecordBox from "../../components/Box/RecordBox"
+import ButtonComp from "../Button"
+import RecordBox from "../Box/RecordBox"
 import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 
@@ -20,7 +20,7 @@ const recordData: RecordBoxData[] = [
 ]
 
 
-const Record = () => {
+const RecordsPage = () => {
   const [showAddRecordModal, setShowAddRecordModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [newRecordName, setNewRecordName] = useState('');
@@ -118,4 +118,4 @@ const Record = () => {
   )
 }
 
-export default Record
+export default RecordsPage

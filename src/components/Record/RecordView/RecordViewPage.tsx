@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Button, Form, Modal, Table } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom'
-import type { IndividualRecord, Record } from '../../components/Record/types';
-import AddRecordModal from '../../components/Record/AddRecordModal';
-import EditRecordModal from '../../components/Record/EditRecordModal';
+import type { IndividualRecord, Record } from './types';
+import AddEmployeeRecordModal from './AddEmployeeRecordModal';
+import EditEmployeeRecordModal from './EditEmployeeRecordModal';
 
 type Params = {
   id: string;
@@ -53,7 +53,7 @@ const sampleRecordViewData: Record = {
 };
 
 
-const RecordView = () => {
+const RecordViewPage = () => {
   const { id } = useParams<Params>();
   const [currentData, setCurrentData] = useState<Record>(sampleRecordViewData);
   const navigate = useNavigate();
@@ -194,7 +194,7 @@ const RecordView = () => {
               <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
               <td>
-                <EditRecordModal data={item} className='me-1' onSave={handleSaveIndividualRecordEdit}></EditRecordModal>
+                <EditEmployeeRecordModal data={item} className='me-1' onSave={handleSaveIndividualRecordEdit}></EditEmployeeRecordModal>
                 <Button variant='danger' size='sm'>
                   <i className="bi bi-trash"></i>
                 </Button>
@@ -204,7 +204,7 @@ const RecordView = () => {
         </tbody>
       </Table>
       <div className='d-flex justify-content-end'>
-        <AddRecordModal></AddRecordModal>
+        <AddEmployeeRecordModal></AddEmployeeRecordModal>
       </div>
 
       {/* Edit Information Modal */}
@@ -259,4 +259,4 @@ const RecordView = () => {
   )
 }
 
-export default RecordView
+export default RecordViewPage
