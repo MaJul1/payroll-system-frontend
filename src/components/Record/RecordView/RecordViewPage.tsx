@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, Form, Table } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom'
-import type { IndividualRecord, Record } from './types';
+import type { IndividualRecord, Record } from '../types';
 import AddEmployeeRecordModal from './AddEmployeeRecordModal';
 import EditEmployeeRecordModal from './EditEmployeeRecordModal';
 import EditInformationModal from './EditInformationModal';

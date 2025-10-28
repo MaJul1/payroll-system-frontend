@@ -1,5 +1,5 @@
 import { Button } from "react-bootstrap"
-import type { IndividualRecord } from "./types"
+import type { IndividualRecord } from "../types"
 import { useState } from "react"
 import EmployeeRecordModal from "./EmployeeRecordModal";
 

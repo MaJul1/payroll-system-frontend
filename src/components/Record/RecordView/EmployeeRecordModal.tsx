@@ -1,5 +1,5 @@
 import { Button, Form, Modal } from "react-bootstrap"
-import type { IndividualRecord } from "./types"
+import type { IndividualRecord } from "../types"
 import { useState } from "react";
 
 interface Props {
@@ -44,7 +44,7 @@ const EmployeeRecordModal = (props: Props) => {
 
   return (
     <>
-      <Modal show={props.show} onHide={props.handleCancel} size="lg">
+      <Modal show={props.show} onHide={props.handleCancel} size="lg" backdrop="static">
         <Modal.Header closeButton>
           <Modal.Title>Edit Information</Modal.Title>
         </Modal.Header>

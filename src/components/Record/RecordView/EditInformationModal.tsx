@@ -1,5 +1,5 @@
 import { Button, Form, Modal } from "react-bootstrap"
-import type { Record } from "./types"
+import type { Record } from "../types"
 import { useState } from "react";
 
 interface Props {
