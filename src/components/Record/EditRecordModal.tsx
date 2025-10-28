@@ -1,4 +1,4 @@
-import { Button, Form, Modal } from "react-bootstrap"
+import { Button } from "react-bootstrap"
 import type { IndividualRecord } from "./types"
 import { useState } from "react"
 import RecordModal from "./RecordModal";

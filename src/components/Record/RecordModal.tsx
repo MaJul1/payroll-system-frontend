@@ -1,6 +1,6 @@
 import { Button, Form, Modal } from "react-bootstrap"
 import type { IndividualRecord } from "./types"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface Props {
   data?: IndividualRecord;
