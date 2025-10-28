@@ -61,17 +61,17 @@ const RecordViewPage = () => {
   const handleInformationEditSave = (e: Record) => {
     if (!e.name.trim()) {
       alert('Name is required.');
-      return;
+      return false;
     }
 
     if (isNaN(e.startDate.getTime()) || isNaN(e.endDate.getTime())) {
       alert('Invalid Date');
-      return;
+      return false;
     }
 
     if (e.startDate > e.endDate) {
       alert('Start date cannot be after end date.');
-      return;
+      return false;
     }
 
     setCurrentData(prev => ({
@@ -80,6 +80,8 @@ const RecordViewPage = () => {
       startDate: e.startDate,
       endDate: e.endDate
     }));
+
+    return true;
   }
 
   const handleEmployeeRecordEditSave = (e: IndividualRecord) => {
@@ -144,6 +146,7 @@ const RecordViewPage = () => {
         </div>
       </div>
       <div className='d-flex justify-content-end'>
+        <Button variant="primary" className='me-1'>Process and Add to Ledger</Button>
         <EditInformationModal data={currentData} onSave={handleInformationEditSave}></EditInformationModal>
         <Button variant='danger' onClick={handleOnDeleteRecord}>Delete</Button>
       </div>

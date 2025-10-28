@@ -1,3 +1,4 @@
+import { Button } from "react-bootstrap";
 import "./LedgerTable.css";
 import PaginationButton from "./PaginationButton";
 
@@ -71,11 +72,14 @@ const LedgerTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="d-flex justify-content-end align-items-center">
-        <PaginationButton
-          totalPages={totalPages}
-          currentPage={currentPage}
-        ></PaginationButton>
+      <div className="d-flex justify-content-between align-items-center">
+        <Button variant="primary" className="me-3">Print Payslip</Button>
+        <div>
+          <PaginationButton
+            totalPages={totalPages}
+            currentPage={currentPage}
+          ></PaginationButton>
+        </div>
       </div>
     </>
   );

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 interface Props {
   data: Record
-  onSave?: (e: Record) => void; 
+  onSave?: (e: Record) => boolean; 
 }
 
 const EditInformationModal = (props: Props) => {
@@ -18,8 +18,9 @@ const EditInformationModal = (props: Props) => {
   }
 
   const handleSave = () => {
-    if (props.onSave) props.onSave(data);
-    setShow(false);
+    let isValid;
+    if (props.onSave) isValid = props.onSave(data);
+    if(isValid) setShow(false);
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,7 +39,7 @@ const EditInformationModal = (props: Props) => {
   return (
     <>
       <Button className="me-1" variant='primary' onClick={handleOpen}>Edit Information</Button>
-      <Modal show={show} onHide={handleCancel}>
+      <Modal show={show} onHide={handleCancel} backdrop="static">
         <Modal.Header closeButton>
           <Modal.Title>Edit Information</Modal.Title>
         </Modal.Header>
