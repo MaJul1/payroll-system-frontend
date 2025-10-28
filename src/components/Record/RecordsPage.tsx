@@ -1,5 +1,5 @@
 import ButtonComp from "../Button"
-import RecordBox from "../Box/RecordBox"
+import RecordBox from "./RecordBox"
 import { Button, Form, Modal } from "react-bootstrap";
 import { useState } from "react";
 
@@ -12,7 +12,6 @@ interface RecordBoxData {
 };
 
 //sample data
-
 const recordData: RecordBoxData[] = [
   {id: '1', name: 'December-1 Records', numberOfRecord: 10, dateStart: 'December 1, 2025', dateEnd: 'December 15, 2025'},
   {id: '2', name: 'December-2 Records', numberOfRecord: 10, dateStart: 'December 16, 2025', dateEnd: 'December 31, 2025'},

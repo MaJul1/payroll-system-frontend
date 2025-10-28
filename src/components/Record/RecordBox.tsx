@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import Box from './Box';
+import Box from '../Box/Box';
 
 interface Props {
   name: string;

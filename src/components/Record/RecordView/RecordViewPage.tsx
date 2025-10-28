@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Form, Modal, Table } from 'react-bootstrap';
+import { Button, Form, Table } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom'
 import type { IndividualRecord, Record } from './types';
 import AddEmployeeRecordModal from './AddEmployeeRecordModal';
@@ -82,7 +82,7 @@ const RecordViewPage = () => {
     }));
   }
 
-  const handleSaveIndividualRecordEdit = (e: IndividualRecord) => {
+  const handleEmployeeRecordEditSave = (e: IndividualRecord) => {
     setCurrentData((prev) => ({
       ...prev,
       records: prev.records.map((r) =>
@@ -175,7 +175,7 @@ const RecordViewPage = () => {
               <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
               <td>
-                <EditEmployeeRecordModal data={item} className='me-1' onSave={handleSaveIndividualRecordEdit}></EditEmployeeRecordModal>
+                <EditEmployeeRecordModal data={item} className='me-1' onSave={handleEmployeeRecordEditSave}></EditEmployeeRecordModal>
                 <Button variant='danger' size='sm'>
                   <i className="bi bi-trash"></i>
                 </Button>
