@@ -1,11 +1,11 @@
 import { Button } from "react-bootstrap"
-import type { IndividualRecord } from "../../types"
+import type { EmployeeRecord } from "../../types"
 import { useState } from "react"
 import EmployeeRecordModal from "./EmployeeRecordModal";
 
 interface Props {
-  data: IndividualRecord
-  onSave?: (e: IndividualRecord) => void;
+  data: EmployeeRecord
+  onSave?: (e: EmployeeRecord) => void;
   className?: string;
 }
 
@@ -20,7 +20,7 @@ const EditEmployeeRecordModal = ({ data, onSave, className }: Props) => {
     setShow(false);
   }
 
-  const handleSave = (e: IndividualRecord) => {
+  const handleSave = (e: EmployeeRecord) => {
     if (onSave) onSave(e);
     setShow(false);
   }

@@ -7,10 +7,10 @@ export interface Record {
   endDate: Date;
   createdDate: Date;
   status?: 'pending' | 'added';
-  records: IndividualRecord[];
+  records: EmployeeRecord[];
 }
 
-export interface IndividualRecord {
+export interface EmployeeRecord {
     id: string;
     employeeId: string;
     employeeFirstName: string;

@@ -1,18 +1,18 @@
 import { Button, Form, Modal } from "react-bootstrap"
-import type { IndividualRecord } from "../../types"
+import type { EmployeeRecord } from "../../types"
 import { useState } from "react";
 import AdjustmentTable from "./AdjustmentTable";
 
 interface Props {
-  data?: IndividualRecord;
+  data?: EmployeeRecord;
   headingName: string;
   show: boolean;
-  handleSave?: (e: IndividualRecord) => void;
+  handleSave?: (e: EmployeeRecord) => void;
   handleOpen?: () => void;
   handleCancel?: () => void;
 }
 
-const defaultData: IndividualRecord = {
+const defaultData: EmployeeRecord = {
   id: '',
   employeeId: "",
   employeeFirstName: "",
@@ -25,7 +25,7 @@ const defaultData: IndividualRecord = {
 }
 
 const EmployeeRecordModal = (props: Props) => {
-  const [data, setData] = useState<IndividualRecord>(props.data ?? defaultData);
+  const [data, setData] = useState<EmployeeRecord>(props.data ?? defaultData);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
