@@ -1,9 +1,11 @@
 import { Button, Form, Modal } from "react-bootstrap"
-import type { IndividualRecord } from "../types"
+import type { IndividualRecord } from "../../types"
 import { useState } from "react";
+import AdjustmentTable from "./AdjustmentTable";
 
 interface Props {
   data?: IndividualRecord;
+  headingName: string;
   show: boolean;
   handleSave?: (e: IndividualRecord) => void;
   handleOpen?: () => void;
@@ -15,10 +17,11 @@ const defaultData: IndividualRecord = {
   employeeId: "",
   employeeFirstName: "",
   employeeLastName: "",
-  baseSalary: 0,
+  hourlyRate: 0,
   hoursGarnered: 0,
-  hoursLate: 0,
-  hoursOvertime: 0
+  hoursOvertime: 0,
+  bonus: [],
+  deductions: []
 }
 
 const EmployeeRecordModal = (props: Props) => {
@@ -33,7 +36,23 @@ const EmployeeRecordModal = (props: Props) => {
     }));
   };
 
+  const handleDeleteBonus = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      bonus: prev.bonus.filter((item) => item.id !== id)
+    }));
+  }
+
+  const handleDeleteDeductions = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      deductions: prev.deductions.filter((item) => item.id !== id)
+    }));
+  }
+
   const handleSave = () => {
+    if(!confirm('Are you sure you want to save changes?')) return;
+
     if (props.handleSave) props.handleSave(data)
   };
 
@@ -46,22 +65,24 @@ const EmployeeRecordModal = (props: Props) => {
     <>
       <Modal show={props.show} onHide={props.handleCancel} size="lg" backdrop="static">
         <Modal.Header closeButton>
-          <Modal.Title>Edit Information</Modal.Title>
+          <Modal.Title>{props.headingName}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
-            <Form.Group className="mb-3" controlId="Id">
-              <Form.Label>Employee Id</Form.Label>
-              <Form.Control
-                name="employeeId"
-                type="text"
-                placeholder="Input employee id here."
-                value={data.employeeId}
-                onChange={handleChange}
-                autoFocus
-              />
-            </Form.Group>
             <div className="row">
+              <div className="col">
+                <Form.Group className="mb-3" controlId="Id">
+                  <Form.Label>Employee Id</Form.Label>
+                  <Form.Control
+                    name="employeeId"
+                    type="text"
+                    placeholder="Input employee id here."
+                    value={data.employeeId}
+                    onChange={handleChange}
+                    autoFocus
+                  />
+                </Form.Group>
+              </div>
               <div className="col">
                 <Form.Group className="mb-3" controlId="employeeFirstName">
                   <Form.Label>Employee First Name</Form.Label>
@@ -74,7 +95,6 @@ const EmployeeRecordModal = (props: Props) => {
                     autoFocus
                   />
                 </Form.Group>
-
               </div>
               <div className="col">
                 <Form.Group className="mb-3" controlId="employeeLastName">
@@ -92,13 +112,13 @@ const EmployeeRecordModal = (props: Props) => {
             </div>
             <div className="row">
               <div className="col mt-auto">
-                <Form.Group className="mb-3" controlId="baseSalary">
-                  <Form.Label>Employee Base Salary</Form.Label>
+                <Form.Group className="mb-3" controlId="hourlyRate">
+                  <Form.Label>Employee Hourly Rate</Form.Label>
                   <Form.Control
-                    name="baseSalary"
+                    name="hourlyRate"
                     type="number"
-                    placeholder="Input base salary here."
-                    value={data.baseSalary}
+                    placeholder="Input houly rate here."
+                    value={data.hourlyRate}
                     onChange={handleChange}
                     autoFocus
                   />
@@ -118,19 +138,6 @@ const EmployeeRecordModal = (props: Props) => {
                 </Form.Group>
               </div>
               <div className="col">
-                <Form.Group className="mb-3" controlId="hoursLate">
-                  <Form.Label>Employee Hours Garnered</Form.Label>
-                  <Form.Control
-                    name="hoursLate"
-                    type="number"
-                    placeholder="Input hours of late here."
-                    value={data.hoursLate}
-                    onChange={handleChange}
-                    autoFocus
-                  />
-                </Form.Group>
-              </div>
-              <div className="col">
                 <Form.Group className="mb-3" controlId="hoursOvertime">
                   <Form.Label>Employee Hours Overtime</Form.Label>
                   <Form.Control
@@ -144,6 +151,12 @@ const EmployeeRecordModal = (props: Props) => {
                 </Form.Group>
               </div>
             </div>
+            <hr />
+            <h4>Bonus</h4>
+            <AdjustmentTable data={data.bonus} onDelete={handleDeleteBonus}></AdjustmentTable>
+            <hr />
+            <h4>Deductions</h4>
+            <AdjustmentTable data={data.deductions} onDelete={handleDeleteDeductions}></AdjustmentTable>
           </Form>
         </Modal.Body>
         <Modal.Footer>

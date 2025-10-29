@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "react-bootstrap"
-import type { IndividualRecord } from "../types";
+import type { IndividualRecord } from "../../types";
 import EmployeeRecordModal from "./EmployeeRecordModal";
 
 const AddEmployeeRecordModal = () => {
@@ -18,7 +18,8 @@ const AddEmployeeRecordModal = () => {
   return (
     <>
       <Button variant="primary" onClick={handleOpen}>Add Record</Button>
-      <EmployeeRecordModal 
+      <EmployeeRecordModal
+        headingName="Add Employee Record" 
         show={showModal} 
         handleOpen={handleOpen} 
         handleCancel={handleClose} 

@@ -1,5 +1,5 @@
 import { Button } from "react-bootstrap"
-import type { IndividualRecord } from "../types"
+import type { IndividualRecord } from "../../types"
 import { useState } from "react"
 import EmployeeRecordModal from "./EmployeeRecordModal";
 
@@ -31,6 +31,7 @@ const EditEmployeeRecordModal = ({ data, onSave, className }: Props) => {
         <i className="bi bi-pencil-square"></i>
       </Button>
       <EmployeeRecordModal
+        headingName="Edit Employee Record"
         data={data}
         show={show}
         handleSave={handleSave} 

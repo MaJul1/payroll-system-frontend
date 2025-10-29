@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Button, Form, Table } from 'react-bootstrap';
 import { useNavigate, useParams } from 'react-router-dom'
 import type { IndividualRecord, Record } from '../types';
-import AddEmployeeRecordModal from './AddEmployeeRecordModal';
-import EditEmployeeRecordModal from './EditEmployeeRecordModal';
+import AddEmployeeRecordModal from './EmployeeRecordModal/AddEmployeeRecordModal';
+import EditEmployeeRecordModal from './EmployeeRecordModal/EditEmployeeRecordModal';
 import EditInformationModal from './EditInformationModal';
 
 type Params = {
@@ -23,30 +23,81 @@ const sampleRecordViewData: Record = {
       employeeId: "E-1001",
       employeeFirstName: "John",
       employeeLastName: "Doe",
-      baseSalary: 30000,
+      hourlyRate: 80,
       hoursGarnered: 160,
-      hoursLate: 2.5,
-      hoursOvertime: 6
+      hoursOvertime: 6,
+      bonus: [
+        {
+          id: '1',
+          name: 'Clothing',
+          amount: 200,
+          type: 'bonus',
+          basePayPercentage: 0
+        }
+      ],
+      deductions: [
+        {
+          id: '2',
+          name: 'SSS',
+          amount: 250,
+          type: 'deduction',
+          basePayPercentage: 0
+        }
+      ]
     },
     {
       id: "emp-rec-002",
       employeeId: "E-1002",
       employeeFirstName: "Jane",
       employeeLastName: "Smith",
-      baseSalary: 32000,
+      hourlyRate: 90,
       hoursGarnered: 168,
-      hoursLate: 1,
-      hoursOvertime: 4
+      hoursOvertime: 4,
+      bonus: [
+        {
+          id: '3',
+          name: 'Clothing',
+          amount: 200,
+          type: 'bonus',
+          basePayPercentage: 0
+        }
+      ],
+      deductions: [
+        {
+          id: '4',
+          name: 'SSS',
+          amount: 250,
+          type: 'deduction',
+          basePayPercentage: 0
+        }
+      ]
     },
     {
       id: "emp-rec-003",
       employeeId: "E-1003",
       employeeFirstName: "Carlos",
       employeeLastName: "Reyes",
-      baseSalary: 28000,
-      hoursGarnered: 150,
-      hoursLate: 3,
-      hoursOvertime: 10
+      hourlyRate: 100,
+      hoursGarnered: 100,
+      hoursOvertime: 10,
+      bonus: [
+        {
+          id: '5',
+          name: 'Clothing',
+          amount: 200,
+          type: 'bonus',
+          basePayPercentage: 0
+        }
+      ],
+      deductions: [
+        {
+          id: '6',
+          name: 'SSS',
+          amount: 250,
+          type: 'deduction',
+          basePayPercentage: 0
+        }
+      ]
     }
   ]
 };
@@ -88,14 +139,14 @@ const RecordViewPage = () => {
     setCurrentData((prev) => ({
       ...prev,
       records: prev.records.map((r) =>
-      r.id === e.id 
-      ? {...r, ...e}
-      : r ),
+        r.id === e.id
+          ? { ...r, ...e }
+          : r),
     }));
   };
 
   const handleOnDeleteRecord = () => {
-    if(confirm('Are you sure you want to delete this record?')) {
+    if (confirm('Are you sure you want to delete this record?')) {
       navigate('/record');
     }
   }
@@ -159,10 +210,9 @@ const RecordViewPage = () => {
             <th>Employee Id</th>
             <th>First Name</th>
             <th>Last Name</th>
-            <th>Base Salary</th>
-            <th>Hours Garnered</th>
-            <th>Hours Late</th>
-            <th>Hours Overtime</th>
+            <th>Hourly Rate</th>
+            <th>Regular Hours</th>
+            <th>Overtime Hours</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -173,9 +223,8 @@ const RecordViewPage = () => {
               <td>{item.employeeId}</td>
               <td>{item.employeeFirstName}</td>
               <td>{item.employeeLastName}</td>
-              <td>{item.baseSalary}</td>
+              <td>{item.hourlyRate}</td>
               <td>{item.hoursGarnered}</td>
-              <td>{item.hoursLate}</td>
               <td>{item.hoursOvertime}</td>
               <td>
                 <EditEmployeeRecordModal data={item} className='me-1' onSave={handleEmployeeRecordEditSave}></EditEmployeeRecordModal>

@@ -1,3 +1,5 @@
+import type { AdjustmentType } from "../../types";
+
 export interface Record {
   id: string;
   name: string;
@@ -13,8 +15,17 @@ export interface IndividualRecord {
     employeeId: string;
     employeeFirstName: string;
     employeeLastName: string;
-    baseSalary: number;
+    hourlyRate: number;
     hoursGarnered: number;
-    hoursLate: number;
     hoursOvertime: number;
+    bonus: Adjustment[];
+    deductions: Adjustment[];
+}
+
+export interface Adjustment {
+  id: string;
+  name: string;
+  amount: number;
+  basePayPercentage: number;
+  type: AdjustmentType
 }
