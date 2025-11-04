@@ -2,12 +2,7 @@ import { createContext, useEffect, useState } from "react";
 
 type Theme = 'light' | 'dark';
 
-type ThemeContextType = {
-    theme: Theme;
-    toggleTheme: () => void;
-}
-
-export const ThemeContext = createContext<ThemeContextType>({
+export const ThemeContext = createContext({
     theme: 'light',
     toggleTheme: () => { },
 });
@@ -19,7 +14,7 @@ const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
         const savedTheme = (localStorage.getItem('theme') as Theme) || 'light';
         setTheme(savedTheme);
         document.documentElement.setAttribute('data-bs-theme', savedTheme);
-    })
+    }, [])
 
     const toggleTheme = () => {
         const newTheme = theme === "light" ? "dark" : "light";
