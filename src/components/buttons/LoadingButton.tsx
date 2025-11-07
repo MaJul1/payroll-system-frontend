@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Button, Spinner } from "react-bootstrap"
 
 interface Props {
