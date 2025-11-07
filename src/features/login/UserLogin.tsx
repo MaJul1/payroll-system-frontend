@@ -1,5 +1,5 @@
 import { useState } from "react"
-import LoadingButton from "../../components/buttons/LoadingButton"
+import LoadingButton from "../../components/LoadingButton"
 import { ExecuteLogin } from "../../services/LoginApi";
 
 interface Props {
@@ -23,6 +23,7 @@ const UserLogin = ({username, password} : Props) => {
     const result = await ExecuteLogin(username, password)
 
     if (result.isSuccessful == true) {
+      //TODO: route to main page.
       alert('LogIn Successful');
       setIsLoading(false);
     }
