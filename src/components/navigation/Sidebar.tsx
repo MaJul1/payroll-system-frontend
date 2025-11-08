@@ -1,6 +1,7 @@
 import { Offcanvas } from "react-bootstrap";
 import LogoPlaceholder from "../LogoPlaceholder";
 import SidebarItem from "./SidebarItem";
+import ThemeTogglerSidebarItem from "../../features/theme/ThemeTogglerSidebarItem";
 
 interface Props {
   show?: boolean;
@@ -23,6 +24,7 @@ const Sidebar = ({ show, onClose }: Props) => {
           <SidebarItem className="mb-1" iconName="clock-history  " text="Record"></SidebarItem>
           <SidebarItem className="mb-1" iconName="coin" text="Adjustment"></SidebarItem>
           <SidebarItem className="mb-1" iconName="person" text="Account"></SidebarItem>
+          <ThemeTogglerSidebarItem></ThemeTogglerSidebarItem>
         </Offcanvas.Body>
       </Offcanvas>
     </>

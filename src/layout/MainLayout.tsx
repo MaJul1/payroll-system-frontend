@@ -1,6 +1,7 @@
-import { Button } from "react-bootstrap"
-import Sidebar from "../components/sidebar/Sidebar"
+import Sidebar from "../components/navigation/Sidebar"
 import { useState } from "react";
+import Navigationbar from "../components/navigation/Navigationbar";
+import { Outlet } from "react-router";
 
 const MainLayout = () => {
   const [show, setShow] = useState(false);
@@ -8,8 +9,9 @@ const MainLayout = () => {
   
   return (
     <>
-      <Button variant="primary" onClick={() => setShow(true)}>Show Sidebar</Button>
       <Sidebar show={show} onClose={handleClose}></Sidebar>
+      <Navigationbar onHamburgerClick={() => setShow(true)}></Navigationbar>
+      <Outlet></Outlet>
     </>
   )
 }
