@@ -1,7 +1,7 @@
 import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
 import { ExecuteLogin } from "../../services/LoginApi";
-import { Alert } from "../../components/Alert";
+import { AlertModal } from "../../components/AlertModal";
 
 interface Props {
   username: string;
@@ -44,7 +44,7 @@ const UserLogin = ({ username, password }: Props) => {
   return (
     <>
       <LoadingButton isLoading={isLoading} onClick={handleOnClick}>LogIn</LoadingButton>
-      <Alert show={showAlert} text={alertMessage} onClose={handleCloseAlert}></Alert>
+      <AlertModal show={showAlert} text={alertMessage} onClose={handleCloseAlert}></AlertModal>
     </>
   )
 }
