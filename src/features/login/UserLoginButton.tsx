@@ -9,7 +9,7 @@ interface Props {
 }
 
 
-const UserLogin = ({ username, password }: Props) => {
+const UserLoginButton = ({ username, password }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAllertMessage] = useState('');
@@ -49,4 +49,4 @@ const UserLogin = ({ username, password }: Props) => {
   )
 }
 
-export default UserLogin
+export default UserLoginButton

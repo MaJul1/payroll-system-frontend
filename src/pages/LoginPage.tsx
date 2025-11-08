@@ -1,6 +1,7 @@
 import { Card, Form, InputGroup } from 'react-bootstrap'
-import UserLogin from '../features/login/UserLogin'
+import UserLoginButton from '../features/login/UserLoginButton'
 import { useState } from 'react'
+import ThemeTogglerButton from '../features/theme/ThemeTogglerButton';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -11,7 +12,10 @@ const LoginPage = () => {
       <div className='d-flex justify-content-center'>
         <Card className='shadow-sm mt-5 w-25'>
           <Card.Header>
-            <div className='fw-bold fs-4'>Payroll System LogIn</div>
+            <div className='d-flex'>
+              <div className='fw-bold fs-4 me-auto'>Payroll System LogIn</div>
+              <ThemeTogglerButton></ThemeTogglerButton>
+            </div>
           </Card.Header>
           <Card.Body>
             <Form.Group>
@@ -49,7 +53,7 @@ const LoginPage = () => {
             </Form.Group>
 
             <div className='d-flex justify-content-end mt-4'>
-              <UserLogin username={username} password={password}></UserLogin>
+              <UserLoginButton username={username} password={password}></UserLoginButton>
             </div>
           </Card.Body>
         </Card>

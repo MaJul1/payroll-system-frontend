@@ -1,13 +1,12 @@
-import { useState } from "react"
-import Sidebar from "./components/sidebar/Sidebar"
-import { Button } from "react-bootstrap";
+import ThemeContextProvider from "./context/ThemeContext";
 import MainLayout from "./layout/MainLayout";
+import LoginPage from "./pages/LoginPage";
 
 const App = () => {
-  return(
-    <>
+  return (
+    <ThemeContextProvider>
       <MainLayout></MainLayout>
-    </>
+    </ThemeContextProvider>
   )
 }
 
