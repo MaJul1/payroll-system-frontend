@@ -1,6 +1,7 @@
 import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
 import { ExecuteLogin } from "../../services/LoginApi";
+import { Alert } from "../../components/Alert";
 
 interface Props {
   username: string;
@@ -8,13 +9,13 @@ interface Props {
 }
 
 
-const UserLogin = ({username, password} : Props) => {
+const UserLogin = ({ username, password }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleOnClick = async () => {
     if (isLoading) return;
 
-    if(username.length == 0 || password.length == 0) {
+    if (username.length == 0 || password.length == 0) {
       alert('Empty username or password is not allowed');
       return;
     }
@@ -24,16 +25,16 @@ const UserLogin = ({username, password} : Props) => {
 
     if (result.isSuccessful == true) {
       //TODO: route to main page.
-      alert('LogIn Successful');
+      <Alert text="Login Successful" showInitially></Alert>
       setIsLoading(false);
     }
     else {
-      alert('LogIn Not Successful');
+      <Alert text="Login Unsuccessful" showInitially></Alert>
       setIsLoading(false);
     }
-    
+
   }
-  
+
   return (
     <>
       <LoadingButton isLoading={isLoading} onClick={handleOnClick}>LogIn</LoadingButton>
