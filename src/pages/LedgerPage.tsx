@@ -1,12 +1,7 @@
-import { useContext, useEffect } from "react"
-import { SidebarContext } from "../context/SidebarContext"
+import { useSidebarActive } from "../hook/useSidebarActive"
 
 const LedgerPage = () => {
-  const {setActive} = useContext(SidebarContext);
-  
-  useEffect(() => {
-    setActive('ledger');
-  }, [])
+  useSidebarActive('ledger');
 
   return (
     <div>LedgerPage</div>

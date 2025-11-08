@@ -1,6 +1,6 @@
 import { createContext, useState } from "react"
 
-type SidebarItemTypes = 'home' | 'ledger' | 'adjustment' | 'account' | 'record'
+export type SidebarItemTypes = 'home' | 'ledger' | 'adjustment' | 'account' | 'record'
 
 type SidebarContextType = {
   active?: SidebarItemTypes

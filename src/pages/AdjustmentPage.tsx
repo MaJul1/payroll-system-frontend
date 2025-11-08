@@ -1,12 +1,7 @@
-import { useContext, useEffect } from "react";
-import {SidebarContext} from "../context/SidebarContext";
+import { useSidebarActive } from "../hook/useSidebarActive";
 
 const AdjustmentPage = () => {
-  const {setActive} = useContext(SidebarContext);
-  
-  useEffect(() => {
-    setActive('adjustment');
-  }, []);
+  useSidebarActive('adjustment');
 
   return (
     <div>AdjustmentPage</div>

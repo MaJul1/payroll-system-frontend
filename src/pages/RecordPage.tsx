@@ -1,12 +1,7 @@
-import { useContext, useEffect } from "react"
-import { SidebarContext } from "../context/SidebarContext"
+import { useSidebarActive } from "../hook/useSidebarActive"
 
 const RecordPage = () => {
-  const {setActive} = useContext(SidebarContext);
-
-  useEffect(() => {
-    setActive('record');
-  }, []);
+  useSidebarActive('record');
 
   return (
     <div>RecordPage</div>

@@ -1,12 +1,7 @@
-import { useContext, useEffect } from "react"
-import { SidebarContext } from "../context/SidebarContext"
+import { useSidebarActive } from "../hook/useSidebarActive"
 
 const HomePage = () => {
-  const {setActive} = useContext(SidebarContext);
-
-  useEffect(() => {
-    setActive('home');
-  }, []);
+  useSidebarActive('home')
 
   return (
     <div>HomePage</div>
