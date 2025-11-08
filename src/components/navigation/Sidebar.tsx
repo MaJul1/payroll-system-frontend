@@ -14,6 +14,26 @@ interface Props {
 const Sidebar = ({ show, onClose }: Props) => {
   const navigate = useNavigate();
   const {active}= useContext(SidebarContext);
+  const handleHomeClick = () => {
+    navigate('/');
+    if (onClose) onClose();
+  }
+  const handleLedgerClick = () => {
+    navigate('/ledger');
+    if (onClose) onClose();
+  }
+  const handleRecordClick = () => {
+    navigate('/record');
+    if (onClose) onClose();
+  }
+  const handleAdjustmentClick = () => {
+    navigate('/adjustment');
+    if (onClose) onClose();
+  }
+  const handleAccountClick = () => {
+    navigate('/account');
+    if (onClose) onClose();
+  }
 
   return (
     <>
@@ -25,11 +45,11 @@ const Sidebar = ({ show, onClose }: Props) => {
           </a>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          <SidebarItem className="mb-1" iconName="house-door" text="Home" active={active === 'home'} onClick={() => navigate('/')}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="table" text="Ledger" active={active === 'ledger'} onClick={() => navigate('/ledger')}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="clock-history" text="Record" active={active === 'record'} onClick={() => navigate('/record')}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="coin" text="Adjustment" active={active === 'adjustment'} onClick={() => navigate('/adjustment')}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="person" text="Account" active={active === 'account'} onClick={() => navigate('/account')}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="house-door" text="Home" active={active === 'home'} onClick={handleHomeClick}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="table" text="Ledger" active={active === 'ledger'} onClick={handleLedgerClick}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="clock-history" text="Record" active={active === 'record'} onClick={handleRecordClick}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="coin" text="Adjustment" active={active === 'adjustment'} onClick={handleAdjustmentClick}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="person" text="Account" active={active === 'account'} onClick={handleAccountClick}></SidebarItem>
           <ThemeTogglerSidebarItem></ThemeTogglerSidebarItem>
         </Offcanvas.Body>
       </Offcanvas>
