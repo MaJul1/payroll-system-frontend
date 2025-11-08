@@ -1,3 +1,8 @@
 .sidebarItem {
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebarItem:hover {
+  background-color: #e9ecef21;
 }
