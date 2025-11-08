@@ -11,6 +11,8 @@ interface Props {
 
 const UserLogin = ({ username, password }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertMessage, setAllertMessage] = useState('');
 
   const handleOnClick = async () => {
     if (isLoading) return;
@@ -25,19 +27,24 @@ const UserLogin = ({ username, password }: Props) => {
 
     if (result.isSuccessful == true) {
       //TODO: route to main page.
-      <Alert text="Login Successful" showInitially></Alert>
-      setIsLoading(false);
+      setAllertMessage('Login Successfully');
+      setShowAlert(true);
     }
     else {
-      <Alert text="Login Unsuccessful" showInitially></Alert>
-      setIsLoading(false);
+      setAllertMessage('Login Unsuccessful');
+      setShowAlert(true);
     }
+  }
 
+  const handleCloseAlert = () => {
+    setIsLoading(false);
+    setShowAlert(false);
   }
 
   return (
     <>
       <LoadingButton isLoading={isLoading} onClick={handleOnClick}>LogIn</LoadingButton>
+      <Alert show={showAlert} text={alertMessage} onClose={handleCloseAlert}></Alert>
     </>
   )
 }
