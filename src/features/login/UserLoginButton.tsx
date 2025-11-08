@@ -2,6 +2,7 @@ import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
 import { ExecuteLogin } from "../../services/LoginApi";
 import { AlertModal } from "../../components/AlertModal";
+import { useNavigate } from "react-router";
 
 interface Props {
   username: string;
@@ -13,12 +14,14 @@ const UserLoginButton = ({ username, password }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAllertMessage] = useState('');
+  const navigate = useNavigate();
 
   const handleOnClick = async () => {
     if (isLoading) return;
 
     if (username.length == 0 || password.length == 0) {
-      alert('Empty username or password is not allowed');
+      setAllertMessage('Empty username or password is not allowed.')
+      setShowAlert(true);
       return;
     }
 
@@ -26,9 +29,7 @@ const UserLoginButton = ({ username, password }: Props) => {
     const result = await ExecuteLogin(username, password)
 
     if (result.isSuccessful == true) {
-      //TODO: route to main page.
-      setAllertMessage('Login Successfully');
-      setShowAlert(true);
+      navigate('/');
     }
     else {
       setAllertMessage('Login Unsuccessful');
