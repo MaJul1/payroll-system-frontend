@@ -1,11 +1,16 @@
 import { Button } from "react-bootstrap";
 import ThemeTogglerButton from "../theme/ThemeTogglerButton";
+import { useNavigate } from "react-router";
 
 interface Props {
   onHamburgerClick?: () => void;
 }
 
 const Navigationbar = ({ onHamburgerClick }: Props) => {
+  const navigate = useNavigate();
+
+  const handleClickPersonButton = () => navigate('/account');
+
   return (
     <>
       <div className="bg-body-tertiary ">
@@ -17,7 +22,7 @@ const Navigationbar = ({ onHamburgerClick }: Props) => {
           </div>
           <div className="">
             <ThemeTogglerButton></ThemeTogglerButton>
-            <Button className="ms-1" variant="outline-secondary"><i className="bi bi-person text-body"></i></Button>
+            <Button className="ms-1" variant="outline-secondary" onClick={handleClickPersonButton}><i className="bi bi-person text-body"></i></Button>
           </div>
 
         </div>

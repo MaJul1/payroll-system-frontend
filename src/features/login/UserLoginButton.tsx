@@ -1,6 +1,6 @@
 import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
-import { ExecuteLogin } from "../../services/LoginApi";
+import { ExecuteLogin } from "../../services/AuthApi";
 import { AlertModal } from "../../components/AlertModal";
 import { useNavigate } from "react-router";
 
