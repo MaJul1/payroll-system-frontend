@@ -9,10 +9,11 @@ const Navigationbar = ({ onHamburgerClick }: Props) => {
   return (
     <>
       <div className="bg-body-tertiary ">
-        <div className="d-flex container p-2 align-items-center">
+        <div className="d-flex container py-2 align-items-center">
           <div className="d-flex me-auto align-items-center">
             <Button variant="outline-secondary" onClick={onHamburgerClick}><i className="bi bi-list text-body fs-5"></i></Button>
-            <a className="fw-bold fs-5 ms-3 text-decoration-none text-body" href="#">PAYROLL MANAGEMENT SYSTEM</a>
+            <a className="fw-bold fs-5 ms-3 text-decoration-none text-body d-sm-block d-none" href="#">PAYROLL MANAGEMENT SYSTEM</a>
+            <a className="fw-bold fs-5 ms-3 text-decoration-none text-body d-block d-sm-none" href="#">PAYROLL SYSTEM</a>
           </div>
           <div className="">
             <ThemeTogglerButton></ThemeTogglerButton>

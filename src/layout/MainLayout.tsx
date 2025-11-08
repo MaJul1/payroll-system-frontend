@@ -4,13 +4,13 @@ import Navigationbar from "../components/navigation/Navigationbar";
 import { Outlet } from "react-router";
 
 const MainLayout = () => {
-  const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
+  const [showSidebar, setShowSidebar] = useState(false);
+  const handleClose = () => setShowSidebar(false);
   
   return (
     <>
-      <Sidebar show={show} onClose={handleClose}></Sidebar>
-      <Navigationbar onHamburgerClick={() => setShow(true)}></Navigationbar>
+      <Sidebar show={showSidebar} onClose={handleClose}></Sidebar>
+      <Navigationbar onHamburgerClick={() => setShowSidebar(true)}></Navigationbar>
       <div className="container">
         <Outlet></Outlet>
       </div>
