@@ -1,7 +1,7 @@
 import { Offcanvas } from "react-bootstrap";
 import LogoPlaceholder from "../LogoPlaceholder";
 import SidebarItem from "./SidebarItem";
-import ThemeTogglerSidebarItem from "../../features/theme/ThemeTogglerSidebarItem";
+import ThemeTogglerSidebarItem from "../theme/ThemeTogglerSidebarItem";
 
 interface Props {
   show?: boolean;

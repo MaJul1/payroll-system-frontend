@@ -1,7 +1,7 @@
 import { Card, Form, InputGroup } from 'react-bootstrap'
 import UserLoginButton from '../features/login/UserLoginButton'
 import { useState } from 'react'
-import ThemeTogglerButton from '../features/theme/ThemeTogglerButton';
+import ThemeTogglerButton from '../components/theme/ThemeTogglerButton';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');

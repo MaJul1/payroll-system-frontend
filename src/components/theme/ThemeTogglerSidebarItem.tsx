@@ -1,6 +1,6 @@
 import { useContext } from "react"
 import { ThemeContext } from "../../context/ThemeContext"
-import SidebarItem from "../../components/navigation/SidebarItem";
+import SidebarItem from "../navigation/SidebarItem";
 
 const ThemeTogglerSidebarItem = () => {
   const {theme, themeToggle} = useContext(ThemeContext);
