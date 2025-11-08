@@ -18,10 +18,11 @@ const Sidebar = ({ show, onClose }: Props) => {
           </a>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          <SidebarItem iconName="house-door" text="Home"></SidebarItem>
-          <SidebarItem iconName="table" text="Ledger"></SidebarItem>
-          <SidebarItem iconName="clock-history  " text="Record"></SidebarItem>
-          <SidebarItem iconName="coin" text="Adjustment"></SidebarItem>
+          <SidebarItem className="mb-1" iconName="house-door" text="Home"></SidebarItem>
+          <SidebarItem className="mb-1" iconName="table" text="Ledger"></SidebarItem>
+          <SidebarItem className="mb-1" iconName="clock-history  " text="Record"></SidebarItem>
+          <SidebarItem className="mb-1" iconName="coin" text="Adjustment"></SidebarItem>
+          <SidebarItem className="mb-1" iconName="person" text="Account"></SidebarItem>
         </Offcanvas.Body>
       </Offcanvas>
     </>
