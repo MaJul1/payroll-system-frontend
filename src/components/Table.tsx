@@ -11,9 +11,10 @@ type Props = {
   keyField: string;
   onRowClick?: (row: any) => void;
   onRowDelete?: (row: any) => void;
+  onRowArchive?: (row: any) => void;
 };
 
-const Table = ({ columns, data, keyField, onRowClick, onRowDelete }: Props) => {
+const Table = ({ columns, data, keyField, onRowClick, onRowDelete, onRowArchive }: Props) => {
   return (
     <>
       <BootstrapTable size="sm" bordered>
@@ -22,7 +23,7 @@ const Table = ({ columns, data, keyField, onRowClick, onRowDelete }: Props) => {
             {columns.map(item => (
               <th key={item.key}>{item.columnName}</th>
             ))}
-            {(onRowDelete != undefined || onRowClick != undefined) && <th key="actions">Action</th>}
+            {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined) && <th key="actions">Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -31,10 +32,11 @@ const Table = ({ columns, data, keyField, onRowClick, onRowDelete }: Props) => {
               {columns.map(col => (
                 <td key={col.key}>{row[col.key]}</td>
               ))}
-              {(onRowDelete != undefined || onRowClick != undefined) &&
+              {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined) &&
                 <td>
                   {onRowClick != undefined && <Button variant="primary" onClick={() => onRowClick?.(row)} size="sm" className="me-1"><i className="bi bi-pencil-square"></i></Button>}
                   {onRowDelete != undefined && <Button variant="danger" onClick={() => onRowDelete?.(row)} size="sm" className="me-1"><i className="bi bi-trash"></i></Button>}
+                  {onRowArchive != undefined && <Button variant="success" onClick={() => onRowArchive?.(row)} size="sm" className="me-1"><i className="bi bi-archive"></i></Button>}
                 </td>}
             </tr>
           ))}
