@@ -34,6 +34,10 @@ const Sidebar = ({ show, onClose }: Props) => {
     navigate('/account');
     if (onClose) onClose();
   }
+  const handleArchiveClick = () => {
+    navigate('/archive');
+    if (onClose) onClose();
+  }
 
   return (
     <>
@@ -50,6 +54,7 @@ const Sidebar = ({ show, onClose }: Props) => {
           <SidebarItem className="mb-1" iconName="clock-history" text="Record" active={active === 'record'} onClick={handleRecordClick}></SidebarItem>
           <SidebarItem className="mb-1" iconName="coin" text="Adjustment" active={active === 'adjustment'} onClick={handleAdjustmentClick}></SidebarItem>
           <SidebarItem className="mb-1" iconName="person" text="Account" active={active === 'account'} onClick={handleAccountClick}></SidebarItem>
+          <SidebarItem className="mb-1" iconName="archive" text="Archived" active={active === 'archive'} onClick={handleArchiveClick}></SidebarItem>
           <ThemeTogglerSidebarItem></ThemeTogglerSidebarItem>
         </Offcanvas.Body>
       </Offcanvas>

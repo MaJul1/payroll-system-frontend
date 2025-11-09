@@ -11,14 +11,14 @@ interface Props {
   onTrigger?: () => void;
 };
 
-const LedgerViewModal = ({ data, show, onClose, onTrigger}: Props) => {
+const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const handleArchive = async () => {
+    if (isLoading) return;
     if (!confirm('Are you sure you want to archive this ledger?')) return;
 
     setIsLoading(true);
     const result = await ArchiveLedger(data.id);
-    setIsLoading(false);
 
     if (!result.isSuccessful) {
       alert('Unable to archive due to ' + result.error);
@@ -27,14 +27,15 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger}: Props) => {
 
     if (onTrigger) onTrigger();
     if (onClose) onClose();
+    setIsLoading(false);
   }
 
   const handleUnarchive = async () => {
+    if (isLoading) return;
     if (!confirm('Are you sure you want to unarchive this ledger?')) return;
 
     setIsLoading(true);
     const result = await UnarchiveLedger(data.id);
-    setIsLoading(false);
 
     if (!result.isSuccessful) {
       alert('Unable to unarchive due to ' + result.error);
@@ -43,6 +44,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger}: Props) => {
 
     if (onTrigger) onTrigger();
     if (onClose) onClose();
+    setIsLoading(false);
   }
 
   return (
