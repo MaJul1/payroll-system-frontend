@@ -31,7 +31,7 @@ const LedgerTable = () => {
     setIsLoading(true);
     setError('');
 
-    const result = await GetLedger(pageNumber);
+    const result = await GetLedger(pageNumber, searchText);
 
     if (result.isSuccessful) {
       setData(result.value.record);
