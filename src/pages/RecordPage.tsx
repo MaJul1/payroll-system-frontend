@@ -1,7 +1,7 @@
-import { useSidebarActive } from "../hook/useSidebarActive"
+import { useSidebar } from "../hook/useSidebar"
 
 const RecordPage = () => {
-  useSidebarActive('record');
+  useSidebar('record');
 
   return (
     <div>RecordPage</div>

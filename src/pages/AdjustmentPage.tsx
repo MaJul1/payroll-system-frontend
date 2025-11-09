@@ -1,7 +1,7 @@
-import { useSidebarActive } from "../hook/useSidebarActive";
+import { useSidebar } from "../hook/useSidebar";
 
 const AdjustmentPage = () => {
-  useSidebarActive('adjustment');
+  useSidebar('adjustment');
 
   return (
     <div>AdjustmentPage</div>

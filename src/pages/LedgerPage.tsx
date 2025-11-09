@@ -1,14 +1,14 @@
 import LedgerTable from "../features/ledger/LedgerTable"
-import { useSidebarActive } from "../hook/useSidebarActive"
+import { useSidebar } from "../hook/useSidebar"
 
 const LedgerPage = () => {
-  useSidebarActive('ledger');
+  useSidebar('ledger');
 
   return (
     <>
       <h3> Payroll Ledger</h3>
       <hr />
-      <LedgerTable archived></LedgerTable>
+      <LedgerTable></LedgerTable>
     </>
   )
 }
