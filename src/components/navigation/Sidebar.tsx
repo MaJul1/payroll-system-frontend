@@ -39,7 +39,7 @@ const Sidebar = ({ show, onClose }: Props) => {
     <>
       <Offcanvas show={show} onHide={onClose}>
         <Offcanvas.Header closeButton>
-          <a href="#" className="d-flex align-items-center text-decoration-none text-body mb-0">
+          <a href="#" className="d-flex align-items-center text-decoration-none text-body mb-0" onClick={handleHomeClick}>
             <LogoPlaceholder></LogoPlaceholder>
             <div className="fw-bold fs-4 ms-3">PAYROLL SYSTEM</div>
           </a>
