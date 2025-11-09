@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { GetLedger } from "../../services/LedgerApi";
+import { ArchiveLedger, GetLedger } from "../../services/LedgerApi";
 import Table from "../../components/Table";
 import type { LedgerType } from "../../types/ledger/LedgerType";
 import Pagination from "../../components/Pagination";
@@ -22,11 +22,12 @@ const LedgerTable = () => {
   }
 
   const columns = [
+    { key: 'id', columnName: 'ID' },
     { key: 'employeeId', columnName: 'Employee Id' },
     { key: 'fullName', columnName: 'Full Name' },
     { key: 'grossPay', columnName: 'Gross Pay' },
     { key: 'netPay', columnName: 'Net Pay' },
-    { key: 'creationDate', columnName: 'Date Created'}
+    { key: 'creationDate', columnName: 'Date Created' }
   ];
 
   const fetchApi = async () => {
@@ -45,9 +46,19 @@ const LedgerTable = () => {
     }
   }
 
-  const handleOnArchive = (e: LedgerType) => {
-    //TODO: archive funcitonality;
-    console.log(e);
+  const handleOnArchive = async (e: LedgerType) => {
+    if (!confirm('Are your sure you want to archive this ledger?')) return;
+
+    setIsLoading(true);
+
+    const result = await ArchiveLedger(e.id);
+
+    if (!result.isSuccessful) {
+      alert('Unable to archive ledger due to ' + result.error);
+      setIsLoading(false);
+      return;
+    }
+
     fetchApi();
   }
 
@@ -67,9 +78,9 @@ const LedgerTable = () => {
       {(!isLoading && error.length == 0) &&
         <>
           <div className="d-flex">
-            <Search placeholder="Search Employee Id" searchIcon value={searchText} onSearch={setSearchText}></Search>
+            <Search placeholder="Search ID, Employee ID, or Name." searchIcon value={searchText} onSearch={setSearchText}></Search>
           </div>
-          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay'])} keyField={"id"} onRowArchive={handleOnArchive} onRowView={handleOnView}></Table>
+          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay', 'additional', 'deduction'])} keyField={"id"} onRowArchive={handleOnArchive} onRowView={handleOnView}></Table>
           <div className="d-flex justify-content-end mt-1">
             <Pagination pageNumber={pageNumber} maximumPageSize={maximumPageNumber} onChangeNumber={handlePageNumberChange}></Pagination>
           </div>

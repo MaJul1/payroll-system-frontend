@@ -79,3 +79,15 @@ const record: LedgerType[] = [
 
   return result;
 }
+
+export async function ArchiveLedger(id: string) {
+  await new Promise (r => setTimeout(r, 1000));
+
+  console.log('Archiving ' + id)
+
+  const result: ResultType = {
+    isSuccessful: true
+  }
+
+  return result;
+}
