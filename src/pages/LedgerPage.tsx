@@ -7,6 +7,7 @@ const LedgerPage = () => {
   return (
     <>
       <h3> Payroll Ledger</h3>
+      <hr />
       <LedgerTable></LedgerTable>
     </>
   )

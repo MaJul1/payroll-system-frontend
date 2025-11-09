@@ -34,9 +34,9 @@ const Table = ({ columns, data, keyField, onRowClick, onRowDelete, onRowArchive 
               ))}
               {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined) &&
                 <td>
-                  {onRowClick != undefined && <Button variant="primary" onClick={() => onRowClick?.(row)} size="sm" className="me-1"><i className="bi bi-pencil-square"></i></Button>}
-                  {onRowDelete != undefined && <Button variant="danger" onClick={() => onRowDelete?.(row)} size="sm" className="me-1"><i className="bi bi-trash"></i></Button>}
-                  {onRowArchive != undefined && <Button variant="success" onClick={() => onRowArchive?.(row)} size="sm" className="me-1"><i className="bi bi-archive"></i></Button>}
+                  {onRowClick != undefined && <Button variant="primary" onClick={() => onRowClick?.(row.id)} size="sm" className="me-1"><i className="bi bi-pencil-square"></i></Button>}
+                  {onRowDelete != undefined && <Button variant="danger" onClick={() => onRowDelete?.(row.id)} size="sm" className="me-1"><i className="bi bi-trash"></i></Button>}
+                  {onRowArchive != undefined && <Button variant="success" onClick={() => onRowArchive?.(row.id)} size="sm" className="me-1"><i className="bi bi-archive"></i></Button>}
                 </td>}
             </tr>
           ))}

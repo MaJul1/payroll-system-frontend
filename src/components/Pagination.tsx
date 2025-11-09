@@ -17,12 +17,12 @@ const Pagination = ({ pageNumber, maximumPageSize, onChangeNumber }: Props) => {
 
     for (let i = minimumPage; i <= maximumPage; i++) {
       if (i != pageNumber) {
-        pagesItems.push(<PaginationBoostrap.Item onClick={() => onChangeNumber?.(i)}>{i}</PaginationBoostrap.Item>);
+        pagesItems.push(<PaginationBoostrap.Item onClick={() => onChangeNumber?.(i)} key={i}>{i}</PaginationBoostrap.Item>);
         continue;
       }
 
       if (i == pageNumber) {
-        pagesItems.push(<PaginationBoostrap.Item active>{i}</PaginationBoostrap.Item>);
+        pagesItems.push(<PaginationBoostrap.Item active key={i}>{i}</PaginationBoostrap.Item>);
         continue;
       }
     }
