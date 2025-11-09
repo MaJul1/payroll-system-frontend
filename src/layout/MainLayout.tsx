@@ -11,7 +11,7 @@ const MainLayout = () => {
     <>
       <Sidebar show={showSidebar} onClose={handleClose}></Sidebar>
       <Navigationbar onHamburgerClick={() => setShowSidebar(true)}></Navigationbar>
-      <div className="container">
+      <div className="container mt-3">
         <Outlet></Outlet>
       </div>
     </>
