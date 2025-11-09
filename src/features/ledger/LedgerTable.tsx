@@ -5,7 +5,7 @@ import type { LedgerType } from "../../types/ledger/LedgerType";
 import Pagination from "../../components/Pagination";
 
 const LedgerTable = () => {
-  const [pageNumber, setPageNumber] = useState(5);
+  const [pageNumber, setPageNumber] = useState(1);
   const [maximumPageNumber, setMaximumPageNumber] = useState(1);
   const [data, setData] = useState<LedgerType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
