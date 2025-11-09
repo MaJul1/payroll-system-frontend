@@ -1,0 +1,47 @@
+import { Table as BootstrapTable, Button } from "react-bootstrap";
+
+type Column = {
+  key: string;
+  columnName: string;
+};
+
+type Props = {
+  columns: Column[];
+  data: any[];
+  keyField: string;
+  onRowClick?: (row: any) => void;
+  onRowDelete?: (row: any) => void;
+};
+
+const Table = ({ columns, data, keyField, onRowClick, onRowDelete }: Props) => {
+  return (
+    <>
+      <BootstrapTable size="sm" bordered>
+        <thead>
+          <tr>
+            {columns.map(item => (
+              <th key={item.key}>{item.columnName}</th>
+            ))}
+            {(onRowDelete != undefined || onRowClick != undefined) && <th key="actions">Action</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {data.map(row => (
+            <tr key={row[keyField]} >
+              {columns.map(col => (
+                <td key={col.key}>{row[col.key]}</td>
+              ))}
+              {(onRowDelete != undefined || onRowClick != undefined) &&
+                <td>
+                  {onRowClick != undefined && <Button variant="primary" onClick={() => onRowClick?.(row)} size="sm" className="me-1"><i className="bi bi-pencil-square"></i></Button>}
+                  {onRowDelete != undefined && <Button variant="danger" onClick={() => onRowDelete?.(row)} size="sm" className="me-1"><i className="bi bi-trash"></i></Button>}
+                </td>}
+            </tr>
+          ))}
+        </tbody>
+      </BootstrapTable>
+    </>
+  )
+}
+
+export default Table
