@@ -1,7 +1,7 @@
 import type { ResultType } from "../types/api/ResultType";
 import type { LedgerType } from "../types/ledger/LedgerType";
 
-export async function GetLedger(page: number) {
+export async function GetLedger(page?: number, search?: string, filterStartCreationDate?: Date,  filterEndCreationDate?: Date) {
   const record: LedgerType[] = [
     {
       id: "1a2b3c4d",
