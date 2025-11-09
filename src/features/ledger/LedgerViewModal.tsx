@@ -1,21 +1,55 @@
 import { Button, Form, Modal } from "react-bootstrap";
 import type { LedgerType } from "../../types/ledger/LedgerType"
+import { useState } from "react";
+import LoadingButton from "../../components/LoadingButton";
+import { ArchiveLedger, UnarchiveLedger } from "../../services/LedgerApi";
 
 interface Props {
   data: LedgerType;
   show?: boolean;
   onClose?: () => void;
+  onTrigger?: () => void;
 };
 
-const LedgerViewModal = ({ data, show, onClose }: Props) => {
+const LedgerViewModal = ({ data, show, onClose, onTrigger}: Props) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const handleArchive = async () => {
+    if (!confirm('Are you sure you want to archive this ledger?')) return;
+
+    setIsLoading(true);
+    const result = await ArchiveLedger(data.id);
+    setIsLoading(false);
+
+    if (!result.isSuccessful) {
+      alert('Unable to archive due to ' + result.error);
+      return;
+    }
+
+    if (onTrigger) onTrigger();
+    if (onClose) onClose();
+  }
+
+  const handleUnarchive = async () => {
+    if (!confirm('Are you sure you want to unarchive this ledger?')) return;
+
+    setIsLoading(true);
+    const result = await UnarchiveLedger(data.id);
+    setIsLoading(false);
+
+    if (!result.isSuccessful) {
+      alert('Unable to unarchive due to ' + result.error);
+      return;
+    }
+
+    if (onTrigger) onTrigger();
+    if (onClose) onClose();
+  }
+
   return (
     <>
       <Modal show={show} onHide={onClose} size="xl">
         <Modal.Header>
-          <div className="d-flex w-100 align-items-center">
-            <h4 className="me-auto mb-none">Ledger Record</h4>
-            {data.isArchived && <i className="bi bi-archive fs-4"></i>}
-          </div>
+          <h4 className="me-auto mb-none">Ledger Record</h4>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
@@ -68,6 +102,8 @@ const LedgerViewModal = ({ data, show, onClose }: Props) => {
           </div>
         </Modal.Body>
         <Modal.Footer>
+          {data.isArchived && <LoadingButton isLoading={isLoading} onClick={handleUnarchive}>Unarchive</LoadingButton>}
+          {!data.isArchived && <LoadingButton isLoading={isLoading} onClick={handleArchive}>Archive</LoadingButton>}
           <Button variant="secondary" onClick={onClose}>Close</Button>
         </Modal.Footer>
       </Modal>

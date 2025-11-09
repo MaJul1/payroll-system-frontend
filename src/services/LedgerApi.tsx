@@ -108,3 +108,15 @@ export async function ArchiveLedger(id: string) {
 
   return result;
 }
+
+export async function UnarchiveLedger(id: string) {
+  await new Promise(r => setTimeout(r, 1000));
+
+  console.log('Unarchiving ' + id)
+
+  const result: ResultType = {
+    isSuccessful: true
+  }
+
+  return result;
+}

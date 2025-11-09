@@ -24,7 +24,7 @@ const Table = ({ columns, data, keyField, onRowClick, onRowDelete, onRowArchive,
             {columns.map(item => (
               <th key={item.key}>{item.columnName}</th>
             ))}
-            {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined) && <th key="actions">Action</th>}
+            {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined || onRowView != undefined) && <th key="actions">Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -33,7 +33,7 @@ const Table = ({ columns, data, keyField, onRowClick, onRowDelete, onRowArchive,
               {columns.map(col => (
                 <td key={col.key}>{row[col.key]}</td>
               ))}
-              {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined) &&
+              {(onRowDelete != undefined || onRowClick != undefined || onRowArchive != undefined || onRowView != undefined) &&
                 <td>
                   {onRowView != undefined && <Button variant="primary" onClick={() => onRowView?.(row)} size="sm" className="me-1"><i className="bi bi-eye"></i></Button>}
                   {onRowClick != undefined && <Button variant="primary" onClick={() => onRowClick?.(row)} size="sm" className="me-1"><i className="bi bi-pencil-square"></i></Button>}

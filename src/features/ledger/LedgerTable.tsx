@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ArchiveLedger, GetLedger } from "../../services/LedgerApi";
+import { GetLedger } from "../../services/LedgerApi";
 import Table from "../../components/Table";
 import type { LedgerType } from "../../types/ledger/LedgerType";
 import Pagination from "../../components/Pagination";
@@ -51,25 +51,13 @@ const LedgerTable = ({archived = false}: Props) => {
     }
   }
 
-  const handleOnArchive = async (e: LedgerType) => {
-    if (!confirm('Are your sure you want to archive this ledger?')) return;
-
-    setIsLoading(true);
-
-    const result = await ArchiveLedger(e.id);
-
-    if (!result.isSuccessful) {
-      alert('Unable to archive ledger due to ' + result.error);
-      setIsLoading(false);
-      return;
-    }
-
-    fetchApi();
-  }
-
   const handleOnView = (e: LedgerType) => {
     setLedgerViewData(e);
     setShowLedgerViewData(true);
+  }
+
+  const handleViewLedgerModalTrigger = () => {
+    fetchApi();
   }
 
   useEffect(() => {
@@ -78,14 +66,14 @@ const LedgerTable = ({archived = false}: Props) => {
 
   return (
     <>
-      <LedgerViewModal data={ledgetViewData} onClose={() => setShowLedgerViewData(false)} show={showLedgerViewData}></LedgerViewModal>
+      <LedgerViewModal data={ledgetViewData} onClose={() => setShowLedgerViewData(false)} show={showLedgerViewData} onTrigger={handleViewLedgerModalTrigger}></LedgerViewModal>
       {(isLoading && error.length == 0) && <div className="d-flex fw-bold justify-content-center">Loading...</div>}
       {(!isLoading && error.length == 0) &&
         <>
           <div className="d-flex">
             <Search placeholder="Search ID, Employee ID, or Name." searchIcon value={searchText} onSearch={setSearchText}></Search>
           </div>
-          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay', 'additional', 'deduction'])} keyField={"id"} onRowArchive={handleOnArchive} onRowView={handleOnView}></Table>
+          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay', 'additional', 'deduction'])} keyField={"id"} onRowView={handleOnView}></Table>
           <div className="d-flex justify-content-end mt-1">
             <Pagination pageNumber={pageNumber} maximumPageSize={maximumPageNumber} onChangeNumber={handlePageNumberChange}></Pagination>
           </div>
