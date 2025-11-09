@@ -71,9 +71,9 @@ const LedgerTable = ({archived = false}: Props) => {
       {(!isLoading && error.length == 0) &&
         <>
           <div className="d-flex">
-            <Search placeholder="Search ID, Employee ID, or Name." searchIcon value={searchText} onSearch={setSearchText}></Search>
+            <Search placeholder="Search ID, employee ID, or name." searchIcon value={searchText} onSearch={setSearchText}></Search>
           </div>
-          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay', 'additional', 'deduction'])} keyField={"id"} onRowView={handleOnView}></Table>
+          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay', 'additional', 'deduction'])} keyField={"id"} onRowClick={handleOnView}></Table>
           <div className="d-flex justify-content-end mt-1">
             <Pagination pageNumber={pageNumber} maximumPageSize={maximumPageNumber} onChangeNumber={handlePageNumberChange}></Pagination>
           </div>
