@@ -6,7 +6,7 @@ export interface LedgerType {
   additional: number,
   deduction: number,
   netPay: number,
-  startDate: Date,
-  endDate: Date,
-  creationDate: Date
+  startDate: string,
+  endDate: string,
+  creationDate: string
 };

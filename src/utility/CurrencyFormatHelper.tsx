@@ -18,3 +18,13 @@ export function mapAndFormatToPeso<T extends Record<string, any>>(
     return updatedItem;
   });
 }
+
+export function parsePeso(value: string): number {
+  if (!value) return 0;
+
+  const numericString = value.replace(/₱|,/g, '');
+
+  const result = Number(numericString);
+
+  return isNaN(result) ? 0 : result;
+}

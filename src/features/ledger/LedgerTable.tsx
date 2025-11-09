@@ -24,7 +24,8 @@ const LedgerTable = () => {
     { key: 'employeeId', columnName: 'Employee Id' },
     { key: 'fullName', columnName: 'Full Name' },
     { key: 'grossPay', columnName: 'Gross Pay' },
-    { key: 'netPay', columnName: 'Net Pay' }
+    { key: 'netPay', columnName: 'Net Pay' },
+    { key: 'creationDate', columnName: 'Date Created'}
   ];
 
   const fetchApi = async () => {
@@ -58,8 +59,10 @@ const LedgerTable = () => {
       {(isLoading && error.length == 0) && <div className="d-flex fw-bold justify-content-center">Loading...</div>}
       {(!isLoading && error.length == 0) &&
         <>
-          <div className="d-flex"><Search placeholder="Search Employee Id" searchIcon value={searchText} onSearch={setSearchText}></Search></div>
-          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay'])} keyField={"id"} onRowArchive={handleOnArchive}></Table>
+          <div className="d-flex">
+            <Search placeholder="Search Employee Id" searchIcon value={searchText} onSearch={setSearchText}></Search>
+          </div>
+          <Table columns={columns} data={mapAndFormatToPeso(data, ['grossPay', 'netPay'])} keyField={"id"} onRowArchive={handleOnArchive} onRowView={handleOnArchive}></Table>
           <div className="d-flex justify-content-end mt-1">
             <Pagination pageNumber={pageNumber} maximumPageSize={maximumPageNumber} onChangeNumber={handlePageNumberChange}></Pagination>
           </div>
