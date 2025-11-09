@@ -12,7 +12,10 @@ const LedgerViewModal = ({ data, show, onClose }: Props) => {
     <>
       <Modal show={show} onHide={onClose} size="xl">
         <Modal.Header>
-          <h4>Ledger Record</h4>
+          <div className="d-flex w-100 align-items-center">
+            <h4 className="me-auto mb-none">Ledger Record</h4>
+            {data.isArchived && <i className="bi bi-archive fs-4"></i>}
+          </div>
         </Modal.Header>
         <Modal.Body>
           <div className="row">

@@ -7,7 +7,12 @@ import { mapAndFormatToPeso } from "../../utility/CurrencyFormatHelper";
 import Search from "../../components/Search";
 import LedgerViewModal from "./LedgerViewModal";
 
-const LedgerTable = () => {
+interface Props {
+  archived?: boolean;
+}
+
+
+const LedgerTable = ({archived = false}: Props) => {
   const [pageNumber, setPageNumber] = useState(1);
   const [searchText, setSearchText] = useState('');
   const [maximumPageNumber, setMaximumPageNumber] = useState(1);
@@ -34,7 +39,7 @@ const LedgerTable = () => {
     setIsLoading(true);
     setError('');
 
-    const result = await GetLedger(pageNumber, searchText);
+    const result = await GetLedger({page: 1, search: searchText, archived: archived});
 
     if (result.isSuccessful) {
       setData(result.value.record);

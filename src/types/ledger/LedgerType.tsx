@@ -9,4 +9,5 @@ export interface LedgerType {
   startDate: string,
   endDate: string,
   creationDate: string
+  isArchived: boolean
 };
