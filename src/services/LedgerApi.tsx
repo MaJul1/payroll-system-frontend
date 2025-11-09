@@ -98,9 +98,9 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
 }
 
 export async function ArchiveLedger(id: string) {
-  await new Promise(r => setTimeout(r, 1000));
-
   console.log('Archiving ' + id)
+  
+  await new Promise(r => setTimeout(r, 1000));
 
   const result: ResultType = {
     isSuccessful: true
@@ -110,10 +110,10 @@ export async function ArchiveLedger(id: string) {
 }
 
 export async function UnarchiveLedger(id: string) {
-  await new Promise(r => setTimeout(r, 1000));
-
   console.log('Unarchiving ' + id)
 
+  await new Promise(r => setTimeout(r, 1000));
+  
   const result: ResultType = {
     isSuccessful: true
   }
