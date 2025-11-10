@@ -7,18 +7,20 @@ import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMess
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import type { ColumnType } from "../../components/Table";
 import Table from "../../components/Table";
-import { GenerateYearOption } from "../../utility/YearOptionGenerator";
+import { generateYearOption } from "../../utility/YearOptionGenerator";
 import Pagination from "../../components/Pagination";
 
-const RecordBatchCollection = () => {
+const RecordBatchTable = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  const [recordBatches, setRecordBatches] = useState<RecordBatchType[]>([]);
+  const [selectOptions, setSelectOptions] = useState<SelectOption[]>([]);
+  const [maximumPage, setMaximumPage] = useState(1);
+
   const [searchText, setSearchText] = useState("");
   const [yearFilter, setYearFilter] = useState(0);
-  const [recordBatches, setRecordBatches] = useState<RecordBatchType[]>([]);
-  const [isError, setIsError] = useState(false);
-  const [selectOptions, setSelectOptions] = useState<SelectOption[]>([]);
   const [page, setPage] = useState(1);
-  const [maximumPage, setMaximumPage] = useState(1);
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -37,13 +39,13 @@ const RecordBatchCollection = () => {
     const result = await GetRecordBatch({
       year: yearFilter,
       search: searchText,
-      page: page
+      page: page,
     });
 
     if (result.isSuccessful) {
       setRecordBatches(result.value.record);
       setSelectOptions(
-        GenerateYearOption(result.value.earliestYear, result.value.oldestYear)
+        generateYearOption(result.value.earliestYear, result.value.oldestYear)
       );
       setMaximumPage(result.value.maximumPage);
       setIsLoading(false);
@@ -83,7 +85,11 @@ const RecordBatchCollection = () => {
           </div>
           <Table data={recordBatches} columns={columns} keyField="id"></Table>
           <div className="d-flex justify-content-end">
-            <Pagination pageNumber={page} maximumPageSize={maximumPage} onChangeNumber={(e) => setPage(e)}></Pagination>
+            <Pagination
+              pageNumber={page}
+              maximumPageSize={maximumPage}
+              onChangeNumber={(e) => setPage(e)}
+            ></Pagination>
           </div>
         </>
       )}
@@ -92,4 +98,4 @@ const RecordBatchCollection = () => {
   );
 };
 
-export default RecordBatchCollection;
+export default RecordBatchTable;

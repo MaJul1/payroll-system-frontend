@@ -7,6 +7,12 @@ type GetRecordBatchOption = {
   page?: number;
 };
 
+type CreateRecordBatchOption = {
+  name: string;
+  startDate: Date;
+  endDate: Date;
+}
+
 const recordBatchData: RecordBatchType[] = [
   {
     id: "a9d3f1b2",
@@ -84,8 +90,6 @@ const recordBatchData: RecordBatchType[] = [
 ];
 
 export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
-  console.log("fetching record batch");
-
   if (
     option.year != undefined &&
     option.year < 1800 &&
@@ -111,6 +115,18 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
       record: recordBatchData,
     },
   };
+
+  return result;
+}
+
+export async function CreateRecordBatch(option: CreateRecordBatchOption){
+  console.log(option);
+  
+  await new Promise(r => setTimeout(r, 1500));
+
+  const result: ResultType = {
+    isSuccessful: true
+  }
 
   return result;
 }
