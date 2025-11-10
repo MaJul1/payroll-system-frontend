@@ -1,4 +1,4 @@
-import RecordBatchCards from "../features/record/RecordBatchCards";
+import RecordBatchCollection from "../features/record/RecordBatchCollection";
 import { useSidebar } from "../hook/useSidebar";
 
 const RecordPage = () => {
@@ -8,7 +8,7 @@ const RecordPage = () => {
     <>
       <h3>Record Page</h3>
       <hr />
-      <RecordBatchCards></RecordBatchCards>
+      <RecordBatchCollection></RecordBatchCollection>
     </>
   );
 };

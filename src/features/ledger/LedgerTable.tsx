@@ -6,6 +6,8 @@ import Pagination from "../../components/Pagination";
 import { mapAndFormatToPeso } from "../../utility/CurrencyFormatHelper";
 import Search from "../../components/Search";
 import LedgerViewModal from "./LedgerViewModal";
+import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
+import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 
 interface Props {
   archived?: boolean;
@@ -17,7 +19,7 @@ const LedgerTable = ({ archived = false }: Props) => {
   const [maximumPageNumber, setMaximumPageNumber] = useState(1);
   const [data, setData] = useState<LedgerType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [isError, setError] = useState(false);
   const [ledgetViewData, setLedgerViewData] = useState<LedgerType>(
     {} as LedgerType
   );
@@ -38,7 +40,7 @@ const LedgerTable = ({ archived = false }: Props) => {
 
   const fetchApi = async () => {
     setIsLoading(true);
-    setError("");
+    setError(false);
 
     const result = await GetLedger({
       page: 1,
@@ -51,7 +53,8 @@ const LedgerTable = ({ archived = false }: Props) => {
       setIsLoading(false);
       setMaximumPageNumber(result.value.maximumPage);
     } else {
-      setError(result.error || "Unable to fetch, there is something wrong...");
+      setError(true);
+      console.log(result.error);
     }
   };
 
@@ -76,10 +79,10 @@ const LedgerTable = ({ archived = false }: Props) => {
         show={showLedgerViewData}
         onTrigger={handleViewLedgerModalTrigger}
       ></LedgerViewModal>
-      {isLoading && error.length == 0 && (
-        <div className="d-flex fw-bold justify-content-center">Loading...</div>
+      {isLoading && !isError && (
+        <LoadingFetchingDataMessage></LoadingFetchingDataMessage>
       )}
-      {!isLoading && error.length == 0 && (
+      {!isLoading && !isError && (
         <>
           <div className="d-flex">
             <Search
@@ -109,10 +112,8 @@ const LedgerTable = ({ archived = false }: Props) => {
           </div>
         </>
       )}
-      {error.length > 0 && (
-        <div className="d-flex bg-danger-subtle p-3 justify-content-center rounded">
-          {error}
-        </div>
+      {isError && (
+        <ErrorFetchingDataMessage></ErrorFetchingDataMessage>
       )}
     </>
   );
