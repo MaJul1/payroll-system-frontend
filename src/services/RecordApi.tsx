@@ -121,7 +121,7 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
 
 export async function CreateRecordBatch(option: CreateRecordBatchOption){
   console.log(option);
-  
+
   await new Promise(r => setTimeout(r, 1500));
 
   const result: ResultType = {

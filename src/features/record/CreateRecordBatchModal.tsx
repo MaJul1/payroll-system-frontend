@@ -63,8 +63,8 @@ const CreateRecordBatchModal = ({show, onSuccessfulSave, onClose}: Props) => {
           </Form.Group>
         </Modal.Body>
         <Modal.Footer>
-          <LoadingButton isLoading={isLoading} onClick={handleSave}></LoadingButton>
-          <Button variant="secondary">Close</Button>
+          <LoadingButton isLoading={isLoading} onClick={handleSave}>Save</LoadingButton>
+          <Button variant="secondary" onClick={onClose}>Close</Button>
         </Modal.Footer>
       </Modal>
     </>

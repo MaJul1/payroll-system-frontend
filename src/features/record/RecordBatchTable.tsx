@@ -9,6 +9,8 @@ import type { ColumnType } from "../../components/Table";
 import Table from "../../components/Table";
 import { generateYearOption } from "../../utility/YearOptionGenerator";
 import Pagination from "../../components/Pagination";
+import CreateRecordBatchModal from "./CreateRecordBatchModal";
+import { Button } from "react-bootstrap";
 
 const RecordBatchTable = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -21,6 +23,12 @@ const RecordBatchTable = () => {
   const [searchText, setSearchText] = useState("");
   const [yearFilter, setYearFilter] = useState(0);
   const [page, setPage] = useState(1);
+
+  const [showCreateRecordBatchModal, setShowCreateRecordBatchModal] =
+    useState(false);
+  const handleSuccessCreate = () => {
+    fetchData();
+  };
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -61,13 +69,25 @@ const RecordBatchTable = () => {
 
   return (
     <>
+      <CreateRecordBatchModal
+        show={showCreateRecordBatchModal}
+        onClose={() => setShowCreateRecordBatchModal(false)}
+        onSuccessfulSave={handleSuccessCreate}
+      ></CreateRecordBatchModal>
       {isLoading && !isError && (
         <LoadingFetchingDataMessage></LoadingFetchingDataMessage>
       )}
       {!isLoading && !isError && (
         <>
           <div className="d-flex row">
-            <div className="col-md-10 col-sm-8">
+            <div className="d-flex col-md-9 col-sm-7">
+              <div>
+                <div className="me-2">
+                  <Button onClick={() => setShowCreateRecordBatchModal(true)}>
+                    Add
+                  </Button>
+                </div>
+              </div>
               <Search
                 placeholder="Search name here"
                 onSearch={(e) => setSearchText(e)}
