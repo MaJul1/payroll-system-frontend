@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { Button, Form, Modal } from "react-bootstrap";
+import LoadingButton from "../../components/LoadingButton";
+import { CreateRecordBatch, ImportRecordBatch } from "../../services/RecordApi";
+import { toDate } from "../../utility/DateConverter";
+
+interface Props {
+  type: "create" | "import";
+  show?: boolean;
+  onSuccessfulSave?: () => void;
+  onClose?: () => void;
+}
+
+const AddRecordBatchModal = ({
+  show,
+  onSuccessfulSave,
+  onClose,
+  type,
+}: Props) => {
+  const [name, setName] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const heading = type === "create" ? "Create Records" : "Import Records";
+  const mainButtonLabel = type === "create" ? "Create" : "Import";
+
+  const handleSave = async () => {
+    if (isLoading === true) return;
+    setIsLoading(true);
+
+    if (toDate(startDate) > toDate(endDate)) {
+      alert("Start date should be earlier than end date.");
+      setIsLoading(false);
+      return;
+    }
+
+    const parameters = {
+      name: name,
+      startDate: toDate(startDate),
+      endDate: toDate(endDate),
+    };
+
+    if (
+      parameters.name.length == 0 ||
+      isNaN(parameters.startDate.getDate()) ||
+      isNaN(parameters.endDate.getDate())
+    ) {
+      alert("Invalid input.");
+      setIsLoading(false);
+      return;
+    }
+
+    const result =
+      type === "create"
+        ? await CreateRecordBatch(parameters)
+        : await ImportRecordBatch(parameters);
+
+    if (result.isSuccessful) {
+      if (onClose) onClose();
+      if (onSuccessfulSave) onSuccessfulSave();
+      setIsLoading(false);
+    } else {
+      alert("Unable to create record batch.");
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Modal show={show} backdrop="static">
+        <Modal.Header>
+          <div className="fw-bold fs-4">{heading}</div>
+        </Modal.Header>
+        <Modal.Body>
+          <Form.Group className="mb-3" controlId="name">
+            <Form.Label>Name</Form.Label>
+            <Form.Control
+              required
+              type="text"
+              placeholder="Input name here."
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="startDate">
+            <Form.Label>Start Date Cycle</Form.Label>
+            <Form.Control
+              required
+              type="date"
+              placeholder="Input name here."
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+            />
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="endDate">
+            <Form.Label>End Date Cycle</Form.Label>
+            <Form.Control
+              required
+              type="date"
+              placeholder="Input name here."
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+            />
+          </Form.Group>
+        </Modal.Body>
+        <Modal.Footer>
+          <LoadingButton isLoading={isLoading} onClick={handleSave}>
+            {mainButtonLabel}
+          </LoadingButton>
+          <Button variant="secondary" onClick={onClose}>
+            Close
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </>
+  );
+};
+
+export default AddRecordBatchModal;

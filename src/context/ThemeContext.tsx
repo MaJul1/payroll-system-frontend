@@ -15,7 +15,6 @@ const ThemeContextProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   const themeToggle = () => {
-    console.log("clicked");
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
     document.documentElement.setAttribute("data-bs-theme", newTheme);

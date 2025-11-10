@@ -9,7 +9,7 @@ import type { ColumnType } from "../../components/Table";
 import Table from "../../components/Table";
 import { generateYearOption } from "../../utility/YearOptionGenerator";
 import Pagination from "../../components/Pagination";
-import CreateRecordBatchModal from "./CreateRecordBatchModal";
+import AddRecordBatchModal from "./AddRecordBatchModal";
 import { Button } from "react-bootstrap";
 
 const RecordBatchTable = () => {
@@ -24,10 +24,23 @@ const RecordBatchTable = () => {
   const [yearFilter, setYearFilter] = useState(0);
   const [page, setPage] = useState(1);
 
-  const [showCreateRecordBatchModal, setShowCreateRecordBatchModal] =
-    useState(false);
+  const [showAddRecordBatchModal, setShowAddRecordBatchModal] = useState(false);
+  const [recordBatchModalType, setRecordBatchModalType] = useState<
+    "create" | "import"
+  >("create");
+
   const handleSuccessCreate = () => {
     fetchData();
+  };
+
+  const handleCreateBatchModalButtonClick = () => {
+    setRecordBatchModalType("create");
+    setShowAddRecordBatchModal(true);
+  };
+
+  const handleImportBatchModalButtonClick = () => {
+    setRecordBatchModalType("import");
+    setShowAddRecordBatchModal(true);
   };
 
   const columns: ColumnType[] = [
@@ -41,8 +54,6 @@ const RecordBatchTable = () => {
   const fetchData = async () => {
     setIsLoading(true);
     setIsError(false);
-
-    console.log(yearFilter);
 
     const result = await GetRecordBatch({
       year: yearFilter,
@@ -69,22 +80,26 @@ const RecordBatchTable = () => {
 
   return (
     <>
-      <CreateRecordBatchModal
-        show={showCreateRecordBatchModal}
-        onClose={() => setShowCreateRecordBatchModal(false)}
+      <AddRecordBatchModal
+        type={recordBatchModalType}
+        show={showAddRecordBatchModal}
+        onClose={() => setShowAddRecordBatchModal(false)}
         onSuccessfulSave={handleSuccessCreate}
-      ></CreateRecordBatchModal>
+      ></AddRecordBatchModal>
       {isLoading && !isError && (
         <LoadingFetchingDataMessage></LoadingFetchingDataMessage>
       )}
       {!isLoading && !isError && (
         <>
           <div className="d-flex row">
-            <div className="d-flex col-md-9 col-sm-7">
+            <div className="d-flex col-md-10 col-sm-7">
               <div>
-                <div className="me-2">
-                  <Button onClick={() => setShowCreateRecordBatchModal(true)}>
+                <div className="me-2 d-flex gap-2">
+                  <Button onClick={handleCreateBatchModalButtonClick}>
                     Add
+                  </Button>
+                  <Button onClick={handleImportBatchModalButtonClick}>
+                    Import
                   </Button>
                 </div>
               </div>

@@ -7,7 +7,7 @@ type GetRecordBatchOption = {
   page?: number;
 };
 
-type CreateRecordBatchOption = {
+type AddRecordBatchOption = {
   name: string;
   startDate: Date;
   endDate: Date;
@@ -119,7 +119,8 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
   return result;
 }
 
-export async function CreateRecordBatch(option: CreateRecordBatchOption){
+export async function CreateRecordBatch(option: AddRecordBatchOption){
+  console.log('Creating record batch.')
   console.log(option);
 
   await new Promise(r => setTimeout(r, 1500));
@@ -130,3 +131,17 @@ export async function CreateRecordBatch(option: CreateRecordBatchOption){
 
   return result;
 }
+
+export async function ImportRecordBatch(option: AddRecordBatchOption){
+  console.log('Importing record batch.');
+  console.log(option);
+
+  await new Promise(r => setTimeout(r, 1500));
+
+  const result: ResultType = {
+    isSuccessful: true
+  }
+
+  return result;
+}
+
