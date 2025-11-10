@@ -4,6 +4,7 @@ import type { RecordBatchType } from "../types/record/RecordBatchType";
 type GetRecordBatchOption = {
   year?: number;
   search?: string;
+  page?: number;
 };
 
 const recordBatchData: RecordBatchType[] = [
@@ -105,6 +106,8 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
     value: {
       earliestYear: 2025,
       oldestYear: 2024,
+      currentPage: 1,
+      maximumPage: 10,
       record: recordBatchData,
     },
   };
