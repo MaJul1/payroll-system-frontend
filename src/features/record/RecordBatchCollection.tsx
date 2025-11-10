@@ -1,32 +1,35 @@
 import { useEffect, useState } from "react";
 import Search from "../../components/Search";
-import Select from "../../components/Select";
+import Select, { type SelectOption } from "../../components/Select";
 import type { RecordBatchType } from "../../types/record/RecordBatchType";
 import { GetRecordBatch } from "../../services/RecordApi";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import type { ColumnType } from "../../components/Table";
 import Table from "../../components/Table";
+import { GenerateYearOption } from "../../utility/YearOptionGenerator";
 
 const RecordBatchCollection = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchText, setSearchText] = useState("");
   const [yearFilter, setYearFilter] = useState(0);
   const [recordBatches, setRecordBatches] = useState<RecordBatchType[]>([]);
   const [isError, setIsError] = useState(false);
+  const [selectOptions, setSelectOptions] = useState<SelectOption[]>([]);
 
-  const columns : ColumnType[] = [
-    {key: 'id', label: 'Id'},
-    {key: 'name', label: 'Name'},
-    {key: 'recordCount', label: 'Record Count'},
-    {key: 'status', label: 'Status'},
-    {key: 'dateCreated', label: 'Creation Date'},
+  const columns: ColumnType[] = [
+    { key: "id", label: "Id" },
+    { key: "name", label: "Name" },
+    { key: "recordCount", label: "Record Count" },
+    { key: "status", label: "Status" },
+    { key: "dateCreated", label: "Creation Date" },
   ];
 
   const fetchData = async () => {
-    if (isLoading) return;
     setIsLoading(true);
     setIsError(false);
+
+    console.log(yearFilter);
 
     const result = await GetRecordBatch({
       year: yearFilter,
@@ -35,11 +38,13 @@ const RecordBatchCollection = () => {
 
     if (result.isSuccessful) {
       setRecordBatches(result.value.record);
+      setSelectOptions(
+        GenerateYearOption(result.value.earliestYear, result.value.oldestYear)
+      );
       setIsLoading(false);
-      return;
     } else {
       setIsError(true);
-      console.log(result.error);
+      console.error(result.error);
     }
   };
 
@@ -63,7 +68,12 @@ const RecordBatchCollection = () => {
               ></Search>
             </div>
             <div className="col-md-2 col-sm-4">
-              <Select defaultLabel="Select Year"></Select>
+              <Select
+                defaultLabel="All Year"
+                options={selectOptions}
+                value={yearFilter.toString()}
+                onChange={(e) => setYearFilter(Number.parseInt(e))}
+              ></Select>
             </div>
           </div>
           <Table data={recordBatches} columns={columns} keyField="id"></Table>

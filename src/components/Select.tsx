@@ -1,6 +1,6 @@
 import { Form } from "react-bootstrap";
 
-type SelectOption = {
+export type SelectOption = {
   value: string;
   label: string;
 };
@@ -19,7 +19,6 @@ const Select = ({ options, onChange, size, defaultLabel, value }: Props) => {
       <Form.Select
         onChange={(e) => onChange?.(e.target.value)}
         size={size}
-        defaultValue={""}
         value={value}
       >
         {defaultLabel != undefined && <option value="">{defaultLabel}</option>}
