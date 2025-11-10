@@ -1,5 +1,5 @@
 import { Button, Form, Modal } from "react-bootstrap";
-import type { LedgerType } from "../../types/ledger/LedgerType"
+import type { LedgerType } from "../../types/ledger/LedgerType";
 import { useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
 import { ArchiveLedger, UnarchiveLedger } from "../../services/LedgerApi";
@@ -9,43 +9,43 @@ interface Props {
   show?: boolean;
   onClose?: () => void;
   onTrigger?: () => void;
-};
+}
 
 const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const handleArchive = async () => {
     if (isLoading) return;
-    if (!confirm('Are you sure you want to archive this ledger?')) return;
+    if (!confirm("Are you sure you want to archive this ledger?")) return;
 
     setIsLoading(true);
     const result = await ArchiveLedger(data.id);
 
     if (!result.isSuccessful) {
-      alert('Unable to archive due to ' + result.error);
+      alert("Unable to archive due to " + result.error);
       return;
     }
 
     if (onTrigger) onTrigger();
     if (onClose) onClose();
     setIsLoading(false);
-  }
+  };
 
   const handleUnarchive = async () => {
     if (isLoading) return;
-    if (!confirm('Are you sure you want to unarchive this ledger?')) return;
+    if (!confirm("Are you sure you want to unarchive this ledger?")) return;
 
     setIsLoading(true);
     const result = await UnarchiveLedger(data.id);
 
     if (!result.isSuccessful) {
-      alert('Unable to unarchive due to ' + result.error);
+      alert("Unable to unarchive due to " + result.error);
       return;
     }
 
     if (onTrigger) onTrigger();
     if (onClose) onClose();
     setIsLoading(false);
-  }
+  };
 
   return (
     <>
@@ -104,13 +104,23 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
           </div>
         </Modal.Body>
         <Modal.Footer>
-          {data.isArchived && <LoadingButton isLoading={isLoading} onClick={handleUnarchive}>Unarchive</LoadingButton>}
-          {!data.isArchived && <LoadingButton isLoading={isLoading} onClick={handleArchive}>Archive</LoadingButton>}
-          <Button variant="secondary" onClick={onClose}>Close</Button>
+          {data.isArchived && (
+            <LoadingButton isLoading={isLoading} onClick={handleUnarchive}>
+              Unarchive
+            </LoadingButton>
+          )}
+          {!data.isArchived && (
+            <LoadingButton isLoading={isLoading} onClick={handleArchive}>
+              Archive
+            </LoadingButton>
+          )}
+          <Button variant="secondary" onClick={onClose}>
+            Close
+          </Button>
         </Modal.Footer>
       </Modal>
     </>
-  )
-}
+  );
+};
 
-export default LedgerViewModal
+export default LedgerViewModal;

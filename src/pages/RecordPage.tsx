@@ -1,11 +1,9 @@
-import { useSidebar } from "../hook/useSidebar"
+import { useSidebar } from "../hook/useSidebar";
 
 const RecordPage = () => {
-  useSidebar('record');
+  useSidebar("record");
 
-  return (
-    <div>RecordPage</div>
-  )
-}
+  return <div>RecordPage</div>;
+};
 
-export default RecordPage
+export default RecordPage;

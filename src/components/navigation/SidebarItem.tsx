@@ -1,4 +1,4 @@
-import './SidebarItem.css'
+import "./SidebarItem.css";
 
 interface Props {
   iconName?: string;
@@ -9,8 +9,10 @@ interface Props {
 }
 
 const SidebarItem = ({ iconName, text, active, onClick, className }: Props) => {
-  const iconClassName = 'me-2 bi bi-' + iconName;
-  const divClassName = 'sidebarItem d-flex rounded ps-1 py-1 ' + (active ? 'bg-primary text-white' : 'text-body');
+  const iconClassName = "me-2 bi bi-" + iconName;
+  const divClassName =
+    "sidebarItem d-flex rounded ps-1 py-1 " +
+    (active ? "bg-primary text-white" : "text-body");
 
   return (
     <div className={className}>
@@ -19,7 +21,7 @@ const SidebarItem = ({ iconName, text, active, onClick, className }: Props) => {
         <div>{text}</div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SidebarItem
+export default SidebarItem;

@@ -1,8 +1,8 @@
 import { Pagination as PaginationBoostrap } from "react-bootstrap";
 
 interface Props {
-  pageNumber: number,
-  maximumPageSize: number
+  pageNumber: number;
+  maximumPageSize: number;
   onChangeNumber?: (e: number) => void;
 }
 
@@ -17,29 +17,49 @@ const Pagination = ({ pageNumber, maximumPageSize, onChangeNumber }: Props) => {
 
     for (let i = minimumPage; i <= maximumPage; i++) {
       if (i != pageNumber) {
-        pagesItems.push(<PaginationBoostrap.Item onClick={() => onChangeNumber?.(i)} key={i}>{i}</PaginationBoostrap.Item>);
+        pagesItems.push(
+          <PaginationBoostrap.Item onClick={() => onChangeNumber?.(i)} key={i}>
+            {i}
+          </PaginationBoostrap.Item>
+        );
         continue;
       }
 
       if (i == pageNumber) {
-        pagesItems.push(<PaginationBoostrap.Item active key={i}>{i}</PaginationBoostrap.Item>);
+        pagesItems.push(
+          <PaginationBoostrap.Item active key={i}>
+            {i}
+          </PaginationBoostrap.Item>
+        );
         continue;
       }
     }
 
     return pagesItems;
-  }
+  };
   return (
     <>
       <PaginationBoostrap>
-        <PaginationBoostrap.First disabled={pageNumber == 1} onClick={() => onChangeNumber?.(1)}/>
-        <PaginationBoostrap.Prev disabled={pageNumber == 1} onClick={() => onChangeNumber?.(pageNumber--)}/>
+        <PaginationBoostrap.First
+          disabled={pageNumber == 1}
+          onClick={() => onChangeNumber?.(1)}
+        />
+        <PaginationBoostrap.Prev
+          disabled={pageNumber == 1}
+          onClick={() => onChangeNumber?.(pageNumber--)}
+        />
         {getPagesItems()}
-        <PaginationBoostrap.Next disabled={pageNumber >= maximumPage} onClick={() => onChangeNumber?.(pageNumber++)}/>
-        <PaginationBoostrap.Last disabled={pageNumber >= maximumPage} onClick={() => onChangeNumber?.(maximumPageSize)}/>
+        <PaginationBoostrap.Next
+          disabled={pageNumber >= maximumPage}
+          onClick={() => onChangeNumber?.(pageNumber++)}
+        />
+        <PaginationBoostrap.Last
+          disabled={pageNumber >= maximumPage}
+          onClick={() => onChangeNumber?.(maximumPageSize)}
+        />
       </PaginationBoostrap>
     </>
-  )
-}
+  );
+};
 
-export default Pagination
+export default Pagination;

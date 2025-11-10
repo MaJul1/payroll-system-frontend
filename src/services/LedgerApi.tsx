@@ -1,7 +1,6 @@
 import type { ResultType } from "../types/api/ResultType";
 import type { LedgerType } from "../types/ledger/LedgerType";
 
-
 interface GetLedgerOptions {
   page?: number;
   search?: string;
@@ -23,7 +22,7 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
       startDate: "October 1, 2025",
       endDate: "October 15, 2025",
       creationDate: "October 16, 2025",
-      isArchived: options.archived ?? false
+      isArchived: options.archived ?? false,
     },
     {
       id: "2b3c4d5e",
@@ -36,8 +35,7 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
       startDate: "October 1, 2025",
       endDate: "October 15, 2025",
       creationDate: "October 16, 2025",
-      isArchived: options.archived ?? false
-
+      isArchived: options.archived ?? false,
     },
     {
       id: "3c4d5e6f",
@@ -50,22 +48,20 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
       startDate: "October 16, 2025",
       endDate: "October 31, 2025",
       creationDate: "November 1, 2025",
-      isArchived: options.archived ?? false
-
+      isArchived: options.archived ?? false,
     },
     {
       id: "4d5e6f7g",
       employeeId: "EMP-004",
       fullName: "Ana Gomez",
-      grossPay: 29500.80,
+      grossPay: 29500.8,
       additional: 1200.23,
       deduction: 700.1,
       netPay: 30000.311,
       startDate: "October 16, 2025",
       endDate: "October 31, 2025",
       creationDate: "November 1, 2025",
-      isArchived: options.archived ?? false
-
+      isArchived: options.archived ?? false,
     },
     {
       id: "5e6f7g8h",
@@ -78,45 +74,44 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
       startDate: "November 1, 2025",
       endDate: "November 15, 2025",
       creationDate: "November 16, 2025",
-      isArchived: options.archived ?? false
+      isArchived: options.archived ?? false,
     },
   ];
-
 
   const result: ResultType = {
     isSuccessful: true,
     value: {
       page: options.page,
       maximumPage: 10,
-      record
-    }
+      record,
+    },
   };
 
-  await new Promise(r => setTimeout(r, 400));
+  await new Promise((r) => setTimeout(r, 400));
 
   return result;
 }
 
 export async function ArchiveLedger(id: string) {
-  console.log('Archiving ' + id)
-  
-  await new Promise(r => setTimeout(r, 1000));
+  console.log("Archiving " + id);
+
+  await new Promise((r) => setTimeout(r, 1000));
 
   const result: ResultType = {
-    isSuccessful: true
-  }
+    isSuccessful: true,
+  };
 
   return result;
 }
 
 export async function UnarchiveLedger(id: string) {
-  console.log('Unarchiving ' + id)
+  console.log("Unarchiving " + id);
 
-  await new Promise(r => setTimeout(r, 1000));
-  
+  await new Promise((r) => setTimeout(r, 1000));
+
   const result: ResultType = {
-    isSuccessful: true
-  }
+    isSuccessful: true,
+  };
 
   return result;
 }

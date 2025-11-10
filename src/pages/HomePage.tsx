@@ -1,11 +1,9 @@
-import { useSidebar } from "../hook/useSidebar"
+import { useSidebar } from "../hook/useSidebar";
 
 const HomePage = () => {
-  useSidebar('home')
+  useSidebar("home");
 
-  return (
-    <div>HomePage</div>
-  )
-}
+  return <div>HomePage</div>;
+};
 
-export default HomePage
+export default HomePage;

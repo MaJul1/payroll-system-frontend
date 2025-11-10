@@ -1,9 +1,8 @@
 import LedgerTable from "../features/ledger/LedgerTable";
-import { useSidebar } from "../hook/useSidebar"
-
+import { useSidebar } from "../hook/useSidebar";
 
 const ArchivedPage = () => {
-  useSidebar('archive');
+  useSidebar("archive");
 
   return (
     <>
@@ -11,7 +10,7 @@ const ArchivedPage = () => {
       <hr />
       <LedgerTable archived></LedgerTable>
     </>
-  )
-}
+  );
+};
 
-export default ArchivedPage
+export default ArchivedPage;

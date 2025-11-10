@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Button, Form, InputGroup } from 'react-bootstrap'
+import { useState } from "react";
+import { Button, Form, InputGroup } from "react-bootstrap";
 
 interface Props {
   placeholder?: string;
@@ -8,14 +8,18 @@ interface Props {
   value?: string;
 }
 
-const Search = ({placeholder, onSearch, searchIcon, value}: Props) => {
-  const [text, setText] = useState(value || '');
-  const searchButtonContent = searchIcon ? <i className="bi bi-search"></i> : 'Search';
+const Search = ({ placeholder, onSearch, searchIcon, value }: Props) => {
+  const [text, setText] = useState(value || "");
+  const searchButtonContent = searchIcon ? (
+    <i className="bi bi-search"></i>
+  ) : (
+    "Search"
+  );
 
   const handleSearchButtonClick = () => {
     if (onSearch) onSearch(text);
-  }
-  
+  };
+
   return (
     <InputGroup className="mb-3">
       <Form.Control
@@ -23,13 +27,17 @@ const Search = ({placeholder, onSearch, searchIcon, value}: Props) => {
         aria-label="Recipient's username"
         aria-describedby="basic-addon2"
         value={text}
-        onChange={e => setText(e.target.value)}
+        onChange={(e) => setText(e.target.value)}
       />
-      <Button variant="outline-secondary" id="button-addon2" onClick={handleSearchButtonClick}>
+      <Button
+        variant="outline-secondary"
+        id="button-addon2"
+        onClick={handleSearchButtonClick}
+      >
         {searchButtonContent}
       </Button>
     </InputGroup>
-  )
-}
+  );
+};
 
-export default Search
+export default Search;

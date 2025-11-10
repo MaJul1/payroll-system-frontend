@@ -2,16 +2,17 @@ export function mapAndFormatToPeso<T extends Record<string, any>>(
   data: T[],
   keys: (keyof T)[]
 ): T[] {
-  return data.map(item => {
+  return data.map((item) => {
     const updatedItem = { ...item };
 
     for (const key of keys) {
       const value = Number(item[key]);
       if (!isNaN(value)) {
-        updatedItem[key] = ("₱" + value.toLocaleString("en-PH", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })) as T[typeof key];
+        updatedItem[key] = ("₱" +
+          value.toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) as T[typeof key];
       }
     }
 
@@ -22,7 +23,7 @@ export function mapAndFormatToPeso<T extends Record<string, any>>(
 export function parsePeso(value: string): number {
   if (!value) return 0;
 
-  const numericString = value.replace(/₱|,/g, '');
+  const numericString = value.replace(/₱|,/g, "");
 
   const result = Number(numericString);
 

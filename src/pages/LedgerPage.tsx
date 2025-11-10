@@ -1,8 +1,8 @@
-import LedgerTable from "../features/ledger/LedgerTable"
-import { useSidebar } from "../hook/useSidebar"
+import LedgerTable from "../features/ledger/LedgerTable";
+import { useSidebar } from "../hook/useSidebar";
 
 const LedgerPage = () => {
-  useSidebar('ledger');
+  useSidebar("ledger");
 
   return (
     <>
@@ -10,7 +10,7 @@ const LedgerPage = () => {
       <hr />
       <LedgerTable></LedgerTable>
     </>
-  )
-}
+  );
+};
 
-export default LedgerPage
+export default LedgerPage;

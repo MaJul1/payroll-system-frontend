@@ -13,53 +13,93 @@ interface Props {
 
 const Sidebar = ({ show, onClose }: Props) => {
   const navigate = useNavigate();
-  const {active}= useContext(SidebarContext);
+  const { active } = useContext(SidebarContext);
   const handleHomeClick = () => {
-    navigate('/');
+    navigate("/");
     if (onClose) onClose();
-  }
+  };
   const handleLedgerClick = () => {
-    navigate('/ledger');
+    navigate("/ledger");
     if (onClose) onClose();
-  }
+  };
   const handleRecordClick = () => {
-    navigate('/record');
+    navigate("/record");
     if (onClose) onClose();
-  }
+  };
   const handleAdjustmentClick = () => {
-    navigate('/adjustment');
+    navigate("/adjustment");
     if (onClose) onClose();
-  }
+  };
   const handleAccountClick = () => {
-    navigate('/account');
+    navigate("/account");
     if (onClose) onClose();
-  }
+  };
   const handleArchiveClick = () => {
-    navigate('/archive');
+    navigate("/archive");
     if (onClose) onClose();
-  }
+  };
 
   return (
     <>
       <Offcanvas show={show} onHide={onClose}>
         <Offcanvas.Header closeButton>
-          <a href="#" className="d-flex align-items-center text-decoration-none text-body mb-0" onClick={handleHomeClick}>
+          <a
+            href="#"
+            className="d-flex align-items-center text-decoration-none text-body mb-0"
+            onClick={handleHomeClick}
+          >
             <LogoPlaceholder></LogoPlaceholder>
             <div className="fw-bold fs-4 ms-3">PAYROLL SYSTEM</div>
           </a>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          <SidebarItem className="mb-1" iconName="house-door" text="Home" active={active === 'home'} onClick={handleHomeClick}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="table" text="Ledger" active={active === 'ledger'} onClick={handleLedgerClick}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="clock-history" text="Record" active={active === 'record'} onClick={handleRecordClick}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="coin" text="Adjustment" active={active === 'adjustment'} onClick={handleAdjustmentClick}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="person" text="Account" active={active === 'account'} onClick={handleAccountClick}></SidebarItem>
-          <SidebarItem className="mb-1" iconName="archive" text="Archived" active={active === 'archive'} onClick={handleArchiveClick}></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="house-door"
+            text="Home"
+            active={active === "home"}
+            onClick={handleHomeClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="table"
+            text="Ledger"
+            active={active === "ledger"}
+            onClick={handleLedgerClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="clock-history"
+            text="Record"
+            active={active === "record"}
+            onClick={handleRecordClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="coin"
+            text="Adjustment"
+            active={active === "adjustment"}
+            onClick={handleAdjustmentClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="person"
+            text="Account"
+            active={active === "account"}
+            onClick={handleAccountClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="archive"
+            text="Archived"
+            active={active === "archive"}
+            onClick={handleArchiveClick}
+          ></SidebarItem>
           <ThemeTogglerSidebarItem></ThemeTogglerSidebarItem>
         </Offcanvas.Body>
       </Offcanvas>
     </>
-  )
-}
+  );
+};
 
-export default Sidebar
+export default Sidebar;

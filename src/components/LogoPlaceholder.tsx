@@ -1,7 +1,5 @@
 const LogoPlaceholder = () => {
-  return (
-    <div className="p-4 bg-secondary rounded"></div>
-  )
-}
+  return <div className="p-4 bg-secondary rounded"></div>;
+};
 
-export default LogoPlaceholder
+export default LogoPlaceholder;

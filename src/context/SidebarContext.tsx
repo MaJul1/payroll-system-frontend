@@ -1,28 +1,40 @@
-import { createContext, useState } from "react"
+import { createContext, useState } from "react";
 
-export type SidebarItemTypes = 'home' | 'ledger' | 'adjustment' | 'account' | 'record' | 'archive'
+export type SidebarItemTypes =
+  | "home"
+  | "ledger"
+  | "adjustment"
+  | "account"
+  | "record"
+  | "archive";
 
 type SidebarContextType = {
-  active?: SidebarItemTypes
+  active?: SidebarItemTypes;
   setActive: (type: SidebarItemTypes) => void;
-}
+};
 
 export const SidebarContext = createContext<SidebarContextType>({
   active: undefined,
-  setActive: () => {}
-})
+  setActive: () => {},
+});
 
-const SidebarContextProvider = ({children} : {children: React.ReactNode}) => {
-  const [activeTheme, setActiveTheme] = useState<SidebarItemTypes>('home');
+const SidebarContextProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  const [activeTheme, setActiveTheme] = useState<SidebarItemTypes>("home");
   const handleSetActiveTheme = (e: SidebarItemTypes) => {
     setActiveTheme(e);
   };
-  
+
   return (
-    <SidebarContext.Provider value={{active: activeTheme, setActive: handleSetActiveTheme}}>
+    <SidebarContext.Provider
+      value={{ active: activeTheme, setActive: handleSetActiveTheme }}
+    >
       {children}
     </SidebarContext.Provider>
-  )
-}
+  );
+};
 
-export default SidebarContextProvider
+export default SidebarContextProvider;
