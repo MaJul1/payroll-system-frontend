@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import Search from "../../components/Search";
 import Select from "../../components/Select";
 import type { RecordBatchType } from "../../types/record/RecordBatchType";
-import RecordBatchCard from "./RecordBatchCard";
 import { GetRecordBatch } from "../../services/RecordApi";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
+import type { ColumnType } from "../../components/Table";
+import Table from "../../components/Table";
 
 const RecordBatchCollection = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -13,6 +14,14 @@ const RecordBatchCollection = () => {
   const [yearFilter, setYearFilter] = useState(0);
   const [recordBatches, setRecordBatches] = useState<RecordBatchType[]>([]);
   const [isError, setIsError] = useState(false);
+
+  const columns : ColumnType[] = [
+    {key: 'id', label: 'Id'},
+    {key: 'name', label: 'Name'},
+    {key: 'recordCount', label: 'Record Count'},
+    {key: 'status', label: 'Status'},
+    {key: 'dateCreated', label: 'Creation Date'},
+  ];
 
   const fetchData = async () => {
     if (isLoading) return;
@@ -57,13 +66,7 @@ const RecordBatchCollection = () => {
               <Select defaultLabel="Select Year"></Select>
             </div>
           </div>
-          <div className="row row-cols-5">
-            {recordBatches.map((item) => (
-              <div className="col">
-                <RecordBatchCard data={item} key={item.id}></RecordBatchCard>
-              </div>
-            ))}
-          </div>
+          <Table data={recordBatches} columns={columns} keyField="id"></Table>
         </>
       )}
       {isError && <ErrorFetchingDataMessage></ErrorFetchingDataMessage>}

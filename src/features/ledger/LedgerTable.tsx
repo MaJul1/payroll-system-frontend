@@ -30,12 +30,12 @@ const LedgerTable = ({ archived = false }: Props) => {
   };
 
   const columns = [
-    { key: "id", columnName: "ID" },
-    { key: "employeeId", columnName: "Employee Id" },
-    { key: "fullName", columnName: "Full Name" },
-    { key: "grossPay", columnName: "Gross Pay" },
-    { key: "netPay", columnName: "Net Pay" },
-    { key: "creationDate", columnName: "Date Created" },
+    { key: "id", label: "ID" },
+    { key: "employeeId", label: "Employee Id" },
+    { key: "fullName", label: "Full Name" },
+    { key: "grossPay", label: "Gross Pay" },
+    { key: "netPay", label: "Net Pay" },
+    { key: "creationDate", label: "Date Created" },
   ];
 
   const fetchApi = async () => {

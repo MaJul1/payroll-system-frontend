@@ -53,6 +53,33 @@ const recordBatchData: RecordBatchType[] = [
     endDate: "2025-11-15",
     dateCreated: "2025-11-08",
   },
+  {
+    id: "e7b2c4a8",
+    name: "Batch E",
+    recordCount: 20,
+    status: "processing",
+    startDate: "2025-11-10",
+    endDate: "2025-11-15",
+    dateCreated: "2025-11-08",
+  },
+  {
+    id: "e7b2c4a8",
+    name: "Batch E",
+    recordCount: 20,
+    status: "processing",
+    startDate: "2025-11-10",
+    endDate: "2025-11-15",
+    dateCreated: "2025-11-08",
+  },
+  {
+    id: "e7b2c4a8",
+    name: "Batch E",
+    recordCount: 20,
+    status: "processing",
+    startDate: "2025-11-10",
+    endDate: "2025-11-15",
+    dateCreated: "2025-11-08",
+  },
 ];
 
 export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
@@ -78,7 +105,7 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
     value: {
       earliestYear: 2025,
       oldestYear: 2024,
-      record: recordBatchData
+      record: recordBatchData,
     },
   };
 

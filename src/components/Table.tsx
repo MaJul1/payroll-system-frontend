@@ -1,12 +1,12 @@
 import { Table as BootstrapTable, Button } from "react-bootstrap";
 
-type Column = {
+export type ColumnType = {
   key: string;
-  columnName: string;
+  label: string;
 };
 
 type Props = {
-  columns: Column[];
+  columns: ColumnType[];
   data: any[];
   keyField: string;
   onRowClick?: (row: any) => void;
@@ -39,7 +39,7 @@ const Table = ({
         <thead>
           <tr>
             {columns.map((item) => (
-              <th key={item.key}>{item.columnName}</th>
+              <th key={item.key}>{item.label}</th>
             ))}
             {(onRowDelete != undefined ||
               onRowEdit != undefined ||

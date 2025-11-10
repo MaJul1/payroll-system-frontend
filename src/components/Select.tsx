@@ -10,15 +10,23 @@ interface Props {
   onChange?: (e: string) => void;
   size?: "sm" | "lg";
   defaultLabel?: string;
+  value?: string;
 }
 
-const Select = ({ options, onChange, size, defaultLabel }: Props) => {
+const Select = ({ options, onChange, size, defaultLabel, value }: Props) => {
   return (
     <>
-      <Form.Select onChange={(e) => onChange?.(e.target.value)} size={size}>
-        {defaultLabel != undefined && <option value="" selected>{defaultLabel}</option>}
+      <Form.Select
+        onChange={(e) => onChange?.(e.target.value)}
+        size={size}
+        defaultValue={""}
+        value={value}
+      >
+        {defaultLabel != undefined && <option value="">{defaultLabel}</option>}
         {options?.map((item, idx) => (
-          <option value={item.value} key={idx}>{item.label}</option>
+          <option value={item.value} key={idx}>
+            {item.label}
+          </option>
         ))}
       </Form.Select>
     </>
