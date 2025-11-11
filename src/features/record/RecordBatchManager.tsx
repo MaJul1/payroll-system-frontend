@@ -3,6 +3,7 @@ import type { RecordBatch } from "../../types/record/recordBatch";
 import { fetchRecordBatchById } from "../../services/record/fetchRecordBatchById";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
+import RecordBatchInfo from "./RecordBatchInfo";
 
 interface Props {
   recordBatchId: string;
@@ -12,7 +13,7 @@ const RecordInfo = ({recordBatchId: id}: Props) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
-  const [recordBatch, setRecordBatch] = useState<RecordBatch>();
+  const [recordBatch, setRecordBatch] = useState<RecordBatch>({} as RecordBatch);
 
   const fecthApi = async () => {
     setIsLoading(true);
@@ -31,12 +32,12 @@ const RecordInfo = ({recordBatchId: id}: Props) => {
   
   useEffect(() => {
     fecthApi();
-  }, [])
+  }, []);
   
   return (
     <>
     {(isLoading && !isError) && <LoadingFetchingDataMessage></LoadingFetchingDataMessage>}
-    {(!isLoading && !isError) && <>Success</>}
+    {(!isLoading && !isError) && <><RecordBatchInfo data={recordBatch}></RecordBatchInfo></>}
     {(isError) && <ErrorFetchingDataMessage></ErrorFetchingDataMessage>}
     </>
   )
