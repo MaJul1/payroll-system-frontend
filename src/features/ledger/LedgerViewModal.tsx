@@ -2,8 +2,8 @@ import { Button, Form, Modal } from "react-bootstrap";
 import type { LedgerType } from "../../types/ledger/LedgerType";
 import { useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
-import { requestArchiveLedgerById } from "../../services/ledger/RequestArchiveLedgerById";
-import { requestUnarchiveLedgerById } from "../../services/ledger/RequestUnarchiveLedgerById";
+import { requestArchiveLedgerById } from "../../services/ledger/requestArchiveLedgerById";
+import { requestUnarchiveLedgerById } from "../../services/ledger/requestUnarchiveLedgerById";
 
 interface Props {
   data: LedgerType;
