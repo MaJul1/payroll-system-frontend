@@ -1,4 +1,4 @@
-export interface RecordType {
+export interface Record {
   id: string;
   employeeId: string;
   employeeFullName: string;

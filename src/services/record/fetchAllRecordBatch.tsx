@@ -1,5 +1,5 @@
-import type { ResultType } from "../../types/api/ResultType";
-import type { RecordBatchType } from "../../types/record/RecordBatchType";
+import type { ApiResponse } from "../../types/api/apiResponse";
+import type { RecordBatch } from "../../types/record/recordBatch";
 
 type GetRecordBatchOption = {
   year?: number;
@@ -7,7 +7,15 @@ type GetRecordBatchOption = {
   page?: number;
 };
 
-const recordBatchData: RecordBatchType[] = [
+type GetRecordBatchReturn = {
+  earliestYear: number;
+  oldestYear: number;
+  currentPage: number;
+  maximumPage: number;
+  record: RecordBatch[];
+};
+
+const recordBatchData: RecordBatch[] = [
   {
     id: "a9d3f1b2",
     name: "Batch A",
@@ -89,17 +97,12 @@ export async function fetchAllRecordBatch(option: GetRecordBatchOption = {}) {
     option.year < 1800 &&
     option.year > new Date().getFullYear()
   ) {
-    const result: ResultType = {
-      isSuccessful: false,
-      error: "Not valid year.",
-    };
-
-    return result;
+    throw console.error("Invalid parameter.");
   }
 
   await new Promise((r) => setTimeout(r, 500));
 
-  const result: ResultType = {
+  const result: ApiResponse<GetRecordBatchReturn> = {
     isSuccessful: true,
     value: {
       earliestYear: 2025,
@@ -112,6 +115,3 @@ export async function fetchAllRecordBatch(option: GetRecordBatchOption = {}) {
 
   return result;
 }
-
-
-

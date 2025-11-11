@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Search from "../../components/Search";
 import Select, { type SelectOption } from "../../components/Select";
-import type { RecordBatchType } from "../../types/record/RecordBatchType";
+import type { RecordBatch } from "../../types/record/recordBatch";
 import { fetchAllRecordBatch } from "../../services/record/fetchAllRecordBatch";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
@@ -18,7 +18,7 @@ const RecordBatchTable = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
-  const [recordBatches, setRecordBatches] = useState<RecordBatchType[]>([]);
+  const [recordBatches, setRecordBatches] = useState<RecordBatch[]>([]);
   const [selectOptions, setSelectOptions] = useState<SelectOption[]>([]);
   const [maximumPage, setMaximumPage] = useState(1);
 
@@ -76,7 +76,7 @@ const RecordBatchTable = () => {
     }
   };
 
-  const handleRowClick = (e: RecordBatchType) => {
+  const handleRowClick = (e: RecordBatch) => {
     navigate(`/record/${e.id}`);
   }
 

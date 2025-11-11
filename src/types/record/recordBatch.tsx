@@ -1,4 +1,4 @@
-export interface RecordBatchType {
+export interface RecordBatch {
   id: string;
   name: string;
   status: 'processing' | 'added'

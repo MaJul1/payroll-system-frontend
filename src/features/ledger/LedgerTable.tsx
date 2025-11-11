@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { GetLedger } from "../../services/ledger/requestArchiveLedgerById";
 import Table from "../../components/Table";
-import type { LedgerType } from "../../types/ledger/LedgerType";
+import type { Ledger } from "../../types/ledger/ledgerType";
 import Pagination from "../../components/Pagination";
 import { mapAndFormatToPeso } from "../../utility/currencyFormatHelper";
 import Search from "../../components/Search";
 import LedgerViewModal from "./LedgerViewModal";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
+import { GetLedger } from "../../services/ledger/getAllLedger";
 
 interface Props {
   archived?: boolean;
@@ -17,11 +17,11 @@ const LedgerTable = ({ archived = false }: Props) => {
   const [pageNumber, setPageNumber] = useState(1);
   const [searchText, setSearchText] = useState("");
   const [maximumPageNumber, setMaximumPageNumber] = useState(1);
-  const [data, setData] = useState<LedgerType[]>([]);
+  const [data, setData] = useState<Ledger[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setError] = useState(false);
-  const [ledgetViewData, setLedgerViewData] = useState<LedgerType>(
-    {} as LedgerType
+  const [ledgetViewData, setLedgerViewData] = useState<Ledger>(
+    {} as Ledger
   );
   const [showLedgerViewData, setShowLedgerViewData] = useState(false);
 
@@ -58,7 +58,7 @@ const LedgerTable = ({ archived = false }: Props) => {
     }
   };
 
-  const handleOnView = (e: LedgerType) => {
+  const handleOnView = (e: Ledger) => {
     setLedgerViewData(e);
     setShowLedgerViewData(true);
   };

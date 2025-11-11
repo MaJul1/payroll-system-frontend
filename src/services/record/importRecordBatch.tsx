@@ -1,4 +1,4 @@
-import type { ResultType } from "../../types/api/ResultType";
+import type { ApiResponse } from "../../types/api/apiResponse";
 import type { AddRecordBatchOption } from "./type";
 
 export async function ImportRecordBatch(option: AddRecordBatchOption){
@@ -7,8 +7,9 @@ export async function ImportRecordBatch(option: AddRecordBatchOption){
 
   await new Promise(r => setTimeout(r, 1500));
 
-  const result: ResultType = {
-    isSuccessful: true
+  const result: ApiResponse<undefined> = {
+    isSuccessful: true,
+    value: undefined
   }
 
   return result;

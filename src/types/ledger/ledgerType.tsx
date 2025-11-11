@@ -1,4 +1,4 @@
-export interface LedgerType {
+export interface Ledger {
   id: string;
   employeeId: string;
   fullName: string;
