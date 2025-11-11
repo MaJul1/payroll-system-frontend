@@ -1,6 +1,6 @@
 import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
-import { ExecuteLogin } from "../../services/AuthApi";
+import { requestLogin } from "../../services/authentication/RequestLogin";
 import { AlertModal } from "../../components/AlertModal";
 import { useNavigate } from "react-router";
 
@@ -26,7 +26,7 @@ const UserLoginButton = ({ username, password }: Props) => {
     }
 
     setIsLoading(true);
-    const result = await ExecuteLogin(username, password)
+    const result = await requestLogin(username, password)
 
     if (result.isSuccessful == true) {
       navigate('/');

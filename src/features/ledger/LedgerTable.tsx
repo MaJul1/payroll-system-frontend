@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GetLedger } from "../../services/LedgerApi";
+import { GetLedger } from "../../services/ledger/RequestArchiveLedgerById";
 import Table from "../../components/Table";
 import type { LedgerType } from "../../types/ledger/LedgerType";
 import Pagination from "../../components/Pagination";

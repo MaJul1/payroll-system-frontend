@@ -9,6 +9,7 @@ import RecordPage from "./pages/RecordPage";
 import AdjustmentPage from "./pages/AdjustmentPage";
 import AccountPage from "./pages/AccountPage";
 import ArchivedPage from "./pages/ArchivedPage";
+import RecordDetailPage from "./pages/RecordDetailPage";
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
               <Route path="/record" element={<RecordPage/>}></Route>
               <Route path="/adjustment" element={<AdjustmentPage/>}></Route>
               <Route path="/account" element={<AccountPage/>}></Route>
+              <Route path="/record/:id" element={<RecordDetailPage/>}></Route>
             </Route>
           </Routes>
         </BrowserRouter>

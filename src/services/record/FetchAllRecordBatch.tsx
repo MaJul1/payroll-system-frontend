@@ -1,17 +1,11 @@
-import type { ResultType } from "../types/api/ResultType";
-import type { RecordBatchType } from "../types/record/RecordBatchType";
+import type { ResultType } from "../../types/api/ResultType";
+import type { RecordBatchType } from "../../types/record/RecordBatchType";
 
 type GetRecordBatchOption = {
   year?: number;
   search?: string;
   page?: number;
 };
-
-type AddRecordBatchOption = {
-  name: string;
-  startDate: Date;
-  endDate: Date;
-}
 
 const recordBatchData: RecordBatchType[] = [
   {
@@ -89,7 +83,7 @@ const recordBatchData: RecordBatchType[] = [
   },
 ];
 
-export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
+export async function fetchAllRecordBatch(option: GetRecordBatchOption = {}) {
   if (
     option.year != undefined &&
     option.year < 1800 &&
@@ -119,29 +113,5 @@ export async function GetRecordBatch(option: GetRecordBatchOption = {}) {
   return result;
 }
 
-export async function CreateRecordBatch(option: AddRecordBatchOption){
-  console.log('Creating record batch.')
-  console.log(option);
 
-  await new Promise(r => setTimeout(r, 1500));
-
-  const result: ResultType = {
-    isSuccessful: true
-  }
-
-  return result;
-}
-
-export async function ImportRecordBatch(option: AddRecordBatchOption){
-  console.log('Importing record batch.');
-  console.log(option);
-
-  await new Promise(r => setTimeout(r, 1500));
-
-  const result: ResultType = {
-    isSuccessful: true
-  }
-
-  return result;
-}
 

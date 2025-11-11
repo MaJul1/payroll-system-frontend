@@ -1,6 +1,6 @@
-import type { ResultType } from "../types/api/ResultType";
+import type { ResultType } from "../../types/api/ResultType";
 
-export async function ExecuteLogin(
+export async function requestLogin(
   username: string,
   password: string
 ): Promise<ResultType> {

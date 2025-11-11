@@ -2,7 +2,8 @@ import { Button, Form, Modal } from "react-bootstrap";
 import type { LedgerType } from "../../types/ledger/LedgerType";
 import { useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
-import { ArchiveLedger, UnarchiveLedger } from "../../services/LedgerApi";
+import { requestArchiveLedgerById } from "../../services/ledger/RequestArchiveLedgerById";
+import { requestUnarchiveLedgerById } from "../../services/ledger/RequestUnarchiveLedgerById";
 
 interface Props {
   data: LedgerType;
@@ -18,7 +19,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     if (!confirm("Are you sure you want to archive this ledger?")) return;
 
     setIsLoading(true);
-    const result = await ArchiveLedger(data.id);
+    const result = await requestArchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
       alert("Unable to archive due to " + result.error);
@@ -35,7 +36,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     if (!confirm("Are you sure you want to unarchive this ledger?")) return;
 
     setIsLoading(true);
-    const result = await UnarchiveLedger(data.id);
+    const result = await requestUnarchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
       alert("Unable to unarchive due to " + result.error);

@@ -1,5 +1,5 @@
-import type { ResultType } from "../types/api/ResultType";
-import type { LedgerType } from "../types/ledger/LedgerType";
+import type { ResultType } from "../../types/api/ResultType";
+import type { LedgerType } from "../../types/ledger/LedgerType";
 
 interface GetLedgerOptions {
   page?: number;
@@ -92,20 +92,8 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
   return result;
 }
 
-export async function ArchiveLedger(id: string) {
+export async function requestArchiveLedgerById(id: string) {
   console.log("Archiving " + id);
-
-  await new Promise((r) => setTimeout(r, 1000));
-
-  const result: ResultType = {
-    isSuccessful: true,
-  };
-
-  return result;
-}
-
-export async function UnarchiveLedger(id: string) {
-  console.log("Unarchiving " + id);
 
   await new Promise((r) => setTimeout(r, 1000));
 

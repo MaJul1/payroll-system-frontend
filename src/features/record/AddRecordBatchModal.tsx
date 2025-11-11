@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Button, Form, Modal } from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
-import { CreateRecordBatch, ImportRecordBatch } from "../../services/RecordApi";
 import { toDate } from "../../utility/DateConverter";
+import { CreateRecordBatch } from "../../services/record/CreateRecordBatch";
+import { ImportRecordBatch } from "../../services/record/ImportRecordBatch";
 
 interface Props {
   type: "create" | "import";

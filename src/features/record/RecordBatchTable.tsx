@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Search from "../../components/Search";
 import Select, { type SelectOption } from "../../components/Select";
 import type { RecordBatchType } from "../../types/record/RecordBatchType";
-import { GetRecordBatch } from "../../services/RecordApi";
+import { fetchAllRecordBatch } from "../../services/record/FetchAllRecordBatch";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import type { ColumnType } from "../../components/Table";
@@ -11,8 +11,10 @@ import { generateYearOption } from "../../utility/YearOptionGenerator";
 import Pagination from "../../components/Pagination";
 import AddRecordBatchModal from "./AddRecordBatchModal";
 import { Button } from "react-bootstrap";
+import { useNavigate } from "react-router";
 
 const RecordBatchTable = () => {
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
@@ -55,7 +57,7 @@ const RecordBatchTable = () => {
     setIsLoading(true);
     setIsError(false);
 
-    const result = await GetRecordBatch({
+    const result = await fetchAllRecordBatch({
       year: yearFilter,
       search: searchText,
       page: page,
@@ -73,6 +75,10 @@ const RecordBatchTable = () => {
       console.error(result.error);
     }
   };
+
+  const handleRowClick = (e: RecordBatchType) => {
+    navigate(`/record/${e.id}`);
+  }
 
   useEffect(() => {
     fetchData();
@@ -118,7 +124,7 @@ const RecordBatchTable = () => {
               ></Select>
             </div>
           </div>
-          <Table data={recordBatches} columns={columns} keyField="id"></Table>
+          <Table data={recordBatches} columns={columns} keyField="id" onRowClick={handleRowClick}></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               pageNumber={page}
