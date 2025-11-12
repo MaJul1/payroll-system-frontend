@@ -19,7 +19,7 @@ const LoginPage = () => {
           </Card.Header>
           <Card.Body>
             <Form.Group>
-              <Form.Label controlId="login-username">Username</Form.Label>
+              <Form.Label>Username</Form.Label>
               <InputGroup className="mb-3">
                 <InputGroup.Text id="login-username">
                   <i className="bi bi-person"></i>
@@ -35,7 +35,7 @@ const LoginPage = () => {
               </InputGroup>
             </Form.Group>
             <Form.Group>
-              <Form.Label controlId="login-password">Password</Form.Label>
+              <Form.Label>Password</Form.Label>
               <InputGroup className="mb-3">
                 <InputGroup.Text id="login-password">
                   <i className="bi bi-key"></i>
