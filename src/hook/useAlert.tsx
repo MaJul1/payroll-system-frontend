@@ -1,9 +1,13 @@
 import { useContext } from "react";
 import { AlertContext } from "../context/AlertContext";
 
-export function useAlert(e: string) {
+export function useAlert() {
   const context = useContext(AlertContext);
 
-  context.setMessage(e);
-  context.setShowAlert(true);
+  function showAlert(e: string) {
+    context.setMessage(e);
+    context.setShowAlert(true);
+  }
+
+  return {showAlert};
 }

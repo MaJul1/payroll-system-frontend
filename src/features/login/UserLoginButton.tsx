@@ -1,8 +1,8 @@
 import { useState } from "react"
 import LoadingButton from "../../components/LoadingButton"
 import { requestLogin } from "../../services/authentication/requestLogin";
-import { AlertModal } from "../../components/AlertModal";
 import { useNavigate } from "react-router";
+import { useAlert } from "../../hook/useAlert";
 
 interface Props {
   username: string;
@@ -12,16 +12,14 @@ interface Props {
 
 const UserLoginButton = ({ username, password }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [showAlert, setShowAlert] = useState(false);
-  const [alertMessage, setAllertMessage] = useState('');
+  const {showAlert} = useAlert();
   const navigate = useNavigate();
 
   const handleOnClick = async () => {
     if (isLoading) return;
 
     if (username.length == 0 || password.length == 0) {
-      setAllertMessage('Empty username or password is not allowed.')
-      setShowAlert(true);
+      showAlert('Empty username or password is not allowed.');
       return;
     }
 
@@ -32,20 +30,14 @@ const UserLoginButton = ({ username, password }: Props) => {
       navigate('/');
     }
     else {
-      setAllertMessage('Login Unsuccessful');
-      setShowAlert(true);
+      showAlert('Login Unsuccessful');
+      setIsLoading(false);
     }
-  }
-
-  const handleCloseAlert = () => {
-    setIsLoading(false);
-    setShowAlert(false);
   }
 
   return (
     <>
       <LoadingButton isLoading={isLoading} onClick={handleOnClick}>LogIn</LoadingButton>
-      <AlertModal show={showAlert} text={alertMessage} onClose={handleCloseAlert}></AlertModal>
     </>
   )
 }
