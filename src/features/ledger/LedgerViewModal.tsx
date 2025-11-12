@@ -4,6 +4,7 @@ import { useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
 import { requestArchiveLedgerById } from "../../services/ledger/requestArchiveLedgerById";
 import { requestUnarchiveLedgerById } from "../../services/ledger/requestUnarchiveLedgerById";
+import { useAlert } from "../../hook/useAlert";
 
 interface Props {
   data: Ledger;
@@ -14,6 +15,8 @@ interface Props {
 
 const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
+  const {showAlert} = useAlert();
+
   const handleArchive = async () => {
     if (isLoading) return;
     if (!confirm("Are you sure you want to archive this ledger?")) return;
@@ -22,7 +25,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     const result = await requestArchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
-      alert("Unable to archive due to " + result.error);
+      showAlert('Unable to archive ledger.')
       return;
     }
 
@@ -39,7 +42,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     const result = await requestUnarchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
-      alert("Unable to unarchive due to " + result.error);
+      showAlert('Unable to unarchive ledger.');
       return;
     }
 

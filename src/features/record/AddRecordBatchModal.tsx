@@ -4,6 +4,7 @@ import LoadingButton from "../../components/LoadingButton";
 import { toDate } from "../../utility/toDateConverter";
 import { CreateRecordBatch } from "../../services/record/createRecordBatch";
 import { ImportRecordBatch } from "../../services/record/importRecordBatch";
+import { useAlert } from "../../hook/useAlert";
 
 interface Props {
   type: "create" | "import";
@@ -24,13 +25,14 @@ const AddRecordBatchModal = ({
   const [isLoading, setIsLoading] = useState(false);
   const heading = type === "create" ? "Create Records" : "Import Records";
   const mainButtonLabel = type === "create" ? "Create" : "Import";
+  const {showAlert} = useAlert();
 
   const handleSave = async () => {
     if (isLoading === true) return;
     setIsLoading(true);
 
     if (toDate(startDate) > toDate(endDate)) {
-      alert("Start date should be earlier than end date.");
+      showAlert("Start date should be earlier than end date.");
       setIsLoading(false);
       return;
     }
@@ -46,7 +48,7 @@ const AddRecordBatchModal = ({
       isNaN(parameters.startDate.getDate()) ||
       isNaN(parameters.endDate.getDate())
     ) {
-      alert("Invalid input.");
+      showAlert('Invalid input.')
       setIsLoading(false);
       return;
     }
@@ -61,7 +63,7 @@ const AddRecordBatchModal = ({
       if (onSuccessfulSave) onSuccessfulSave();
       setIsLoading(false);
     } else {
-      alert("Unable to create record batch.");
+      showAlert('Unable to create record batch.')
       setIsLoading(false);
     }
   };
