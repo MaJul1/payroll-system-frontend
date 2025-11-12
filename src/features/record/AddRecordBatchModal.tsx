@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Form, Modal } from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
-import { toDate } from "../../utility/dateConverterHelper";
+import { toDate } from "../../utility/toDateConverter";
 import { CreateRecordBatch } from "../../services/record/createRecordBatch";
 import { ImportRecordBatch } from "../../services/record/importRecordBatch";
 
