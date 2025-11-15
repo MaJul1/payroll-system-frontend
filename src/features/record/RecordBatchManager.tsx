@@ -21,8 +21,8 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
   const [isError, setIsError] = useState(false);
 
   const [showEditModal, setShowEditModal] = useState(false);
-  const handleEditSuccessModal = (e: RecordBatch) => {
-    setRecordBatch(e);
+  const handleEditSuccessModal = () => {
+    fecthApi();
   };
 
   const fecthApi = async () => {

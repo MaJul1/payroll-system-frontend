@@ -10,7 +10,7 @@ interface Props {
   data: RecordBatch;
   show?: boolean,
   onClose?: () => void;
-  onSuccessfulSave?: (newData: RecordBatch) => void
+  onSuccessfulSave?: () => void
 }
 
 const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) => {
@@ -47,7 +47,7 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
     if (result.isSuccessful) {
       setIsLoading(false);
       if (onClose) onClose();
-      if (onSuccessfulSave) onSuccessfulSave(newData);
+      if (onSuccessfulSave) onSuccessfulSave();
     } else {
       setIsLoading(false);
       showAlert('There is something wrong.')

@@ -7,20 +7,25 @@ import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMess
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import Pagination from "../../components/Pagination";
 import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsByRecortBatchId";
+import type { Adjustment } from "../../types/adjustment/adjustment";
+import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
+import AddRecordModal from "./AddRecordModal";
 interface Props {
   recordBatchId: string;
 }
 
 const RecordTable = ({ recordBatchId }: Props) => {
+  const [recordsData, setRecordsData] = useState<Record[]>([]);
+
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [maximumPage, setMaximumPage] = useState(1);
-
   const [searchText, setSearchText] = useState("");
 
-  const [data, setData] = useState<Record[]>([]);
+  const [adjustments, setAdjustments] = useState<Adjustment[]>();
+  const [showAddRecordModal, setShowAddRecordModal] = useState(false);
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -36,11 +41,19 @@ const RecordTable = ({ recordBatchId }: Props) => {
     setIsLoading(true);
     setIsError(false);
 
-    const result = await fetchRecordsByRecordBatchId(recordBatchId);
+    const [fetchRecordsResult, fetchAdjustmentOptionsResult] =
+      await Promise.all([
+        fetchRecordsByRecordBatchId(recordBatchId),
+        fetchAllAdjustments(),
+      ]);
 
-    if (result.isSuccessful) {
-      setData(result.value.record);
-      setMaximumPage(result.value.maximumPage);
+    if (
+      fetchRecordsResult.isSuccessful &&
+      fetchAdjustmentOptionsResult.isSuccessful
+    ) {
+      setRecordsData(fetchRecordsResult.value.record);
+      setMaximumPage(fetchRecordsResult.value.maximumPage);
+      setAdjustments(fetchAdjustmentOptionsResult.value);
       setIsLoading(false);
     } else {
       setIsError(true);
@@ -58,6 +71,10 @@ const RecordTable = ({ recordBatchId }: Props) => {
       )}
       {!isLoading && !isError && (
         <>
+          <AddRecordModal
+            show={showAddRecordModal}
+            adjustments={adjustments}
+          ></AddRecordModal>
           <div className="d-flex">
             <div className="w-100 me-3">
               <Search
@@ -67,10 +84,10 @@ const RecordTable = ({ recordBatchId }: Props) => {
               ></Search>
             </div>
             <div>
-              <Button variant="primary">Add</Button>
+              <Button variant="primary" onClick={() => setShowAddRecordModal(true)}>Add</Button>
             </div>
           </div>
-          <Table columns={columns} keyField="id" data={data}></Table>
+          <Table columns={columns} keyField="id" data={recordsData}></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               maximumPageSize={maximumPage}

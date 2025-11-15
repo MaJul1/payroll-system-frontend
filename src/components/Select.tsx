@@ -1,9 +1,5 @@
 import { Form } from "react-bootstrap";
-
-export type SelectOption = {
-  value: string;
-  label: string;
-};
+import type { SelectOption } from "./type";
 
 interface Props {
   options?: SelectOption[];
