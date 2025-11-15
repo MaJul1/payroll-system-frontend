@@ -56,7 +56,6 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
   
   return (
     <>
-    <Modal>
       <Modal show={show} backdrop="static">
         <Modal.Header>
           <div className="fw-bold fs-4">Edit Record Batch Information</div>
@@ -102,7 +101,6 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
           </Button>
         </Modal.Footer>
       </Modal>
-    </Modal>
     </>
   );
 };
