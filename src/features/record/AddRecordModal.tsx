@@ -16,20 +16,53 @@ const AddRecordModal = ({
   show,
   onSuccessfulSave,
   onClose,
-  adjustments: adjustmentOptions,
+  adjustments,
 }: Props) => {
-  const options: SelectOption[] =
-    adjustmentOptions?.map((e) => ({
-      value: e.id,
-      label: e.name,
-    })) ?? [];
+  const [isLoading, setIsLoading] = useState(false);
+  const handleSave = () => {
+    if (isLoading) return;
+    setIsLoading(true);
+  };
 
-  const [selectedAdjustments, setSelectedAdjustments] = useState<string[]>([]);
-  const handleItemClickedAdjustments = (e: string) => {
-    if (selectedAdjustments.includes(e)) {
-      setSelectedAdjustments(prevItems => prevItems.filter(item => item !== e));
+  const additionalsOption: SelectOption[] =
+    adjustments
+      ?.filter((e) => e.type === "additional")
+      .map((e) => ({
+        value: e.id,
+        label: e.name,
+      })) ?? [];
+
+  const deductionOptions: SelectOption[] =
+    adjustments
+      ?.filter((e) => e.type === "deduction")
+      .map((e) => ({
+        value: e.id,
+        label: e.name,
+      })) ?? [];
+
+  const [additionalAdjustments, setAdditionalAdjustments] = useState<string[]>(
+    []
+  );
+  const handleItemClickedAdditionalAdjustments = (e: string) => {
+    if (additionalAdjustments.includes(e)) {
+      setAdditionalAdjustments((prevItems) =>
+        prevItems.filter((item) => item !== e)
+      );
     } else {
-      setSelectedAdjustments(prev => [...prev, e]);
+      setAdditionalAdjustments((prev) => [...prev, e]);
+    }
+  };
+
+  const [deductionAdjustments, setDeductionAdjustments] = useState<string[]>(
+    []
+  );
+  const handleItemClickedDeductionAdjusments = (e: string) => {
+    if (deductionAdjustments.includes(e)) {
+      setDeductionAdjustments((prevItems) =>
+        prevItems.filter((item) => item !== e)
+      );
+    } else {
+      setDeductionAdjustments((prev) => [...prev, e]);
     }
   };
 
@@ -64,15 +97,25 @@ const AddRecordModal = ({
             <Form.Label>Late</Form.Label>
             <Form.Control type="number" placeholder=""></Form.Control>
           </Form.Group>
-          <MultiSelectDropdown
-            buttonLabel={"Set Additionals"}
-            options={options}
-            values={selectedAdjustments}
-            onItemClicked={handleItemClickedAdjustments}
-          ></MultiSelectDropdown>
+          <div className="d-flex gap-2">
+            <MultiSelectDropdown
+              buttonLabel={"Set Additionals"}
+              options={additionalsOption}
+              values={additionalAdjustments}
+              onItemClicked={handleItemClickedAdditionalAdjustments}
+            ></MultiSelectDropdown>
+            <MultiSelectDropdown
+              buttonLabel={"Set Deductions"}
+              options={deductionOptions}
+              values={deductionAdjustments}
+              onItemClicked={handleItemClickedDeductionAdjusments}
+            ></MultiSelectDropdown>
+          </div>
         </Modal.Body>
         <Modal.Footer>
-          <LoadingButton>Save</LoadingButton>
+          <LoadingButton isLoading={isLoading} onClick={handleSave}>
+            Save
+          </LoadingButton>
           <Button variant="primary">Cancel</Button>
         </Modal.Footer>
       </Modal>
