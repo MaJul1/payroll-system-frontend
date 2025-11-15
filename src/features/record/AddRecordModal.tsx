@@ -25,8 +25,12 @@ const AddRecordModal = ({
     })) ?? [];
 
   const [selectedAdjustments, setSelectedAdjustments] = useState<string[]>([]);
-  const addSelectdAdjustments = (e: string) => {
-    setSelectedAdjustments((prev) => [...prev, e]);
+  const handleItemClickedAdjustments = (e: string) => {
+    if (selectedAdjustments.includes(e)) {
+      setSelectedAdjustments(prevItems => prevItems.filter(item => item !== e));
+    } else {
+      setSelectedAdjustments(prev => [...prev, e]);
+    }
   };
 
   return (
@@ -64,7 +68,7 @@ const AddRecordModal = ({
             buttonLabel={"Set Additionals"}
             options={options}
             values={selectedAdjustments}
-            onItemClicked={addSelectdAdjustments}
+            onItemClicked={handleItemClickedAdjustments}
           ></MultiSelectDropdown>
         </Modal.Body>
         <Modal.Footer>
