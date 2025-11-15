@@ -53,6 +53,14 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
       showAlert('There is something wrong.')
     };
   }
+
+  const handleClose = () => {
+    setName(data.name);
+    setStartDate(data.startDate);
+    setEndDate(data.endDate);
+
+    if(onClose) onClose();
+  }
   
   return (
     <>
@@ -96,8 +104,8 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
           <LoadingButton isLoading={isLoading} onClick={handleSave}>
             Save
           </LoadingButton>
-          <Button variant="secondary" onClick={onClose}>
-            Close
+          <Button variant="secondary" onClick={handleClose}>
+            Cancel
           </Button>
         </Modal.Footer>
       </Modal>
