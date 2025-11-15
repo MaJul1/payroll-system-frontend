@@ -48,6 +48,13 @@ const Table = ({
           </tr>
         </thead>
         <tbody>
+          {data.length == 0 && (
+            <tr>
+              <td colSpan={columns.length} className="text-center">
+                No data found
+              </td>
+            </tr>
+          )}
           {data.map((row) => (
             <tr key={row[keyField]} onClick={() => onRowClick?.(row)}>
               {columns.map((col) => (

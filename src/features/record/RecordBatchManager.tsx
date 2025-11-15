@@ -6,6 +6,7 @@ import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage"
 import RecordBatchInfo from "./RecordBatchInfo";
 import { Button } from "react-bootstrap";
 import EditRechordBatchModal from "./EditRechordBatchModal";
+import RecordTable from "./RecordTable";
 
 interface Props {
   recordBatchId: string;
@@ -50,17 +51,23 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
       )}
       {!isLoading && !isError && (
         <>
-          <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <EditRechordBatchModal
             data={recordBatch}
             show={showEditModal}
             onSuccessfulSave={handleEditSuccessModal}
             onClose={() => setShowEditModal(false)}
           ></EditRechordBatchModal>
+          <h4>Record Batch Information</h4>
+          <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <div className="d-flex mt-3 justify-content-end">
             <Button variant="primary" onClick={() => setShowEditModal(true)}>
               Edit Information
             </Button>
+          </div>
+          <hr />
+          <h4>Records</h4>
+          <div className="mt-3">
+            <RecordTable recordBatchId={id}></RecordTable>
           </div>
         </>
       )}

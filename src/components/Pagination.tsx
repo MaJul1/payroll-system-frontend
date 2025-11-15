@@ -7,7 +7,7 @@ interface Props {
 }
 
 const Pagination = ({ pageNumber, maximumPageSize, onChangeNumber }: Props) => {
-  if (maximumPageSize == 1) return;
+  if (maximumPageSize <= 1 ) return;
 
   const minimumPage = Math.max(pageNumber - 3, 1);
   const maximumPage = Math.min(pageNumber + 3, maximumPageSize);

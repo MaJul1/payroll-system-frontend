@@ -45,7 +45,7 @@ const RecordBatchInfo = ({ data }: Props) => {
         <div className="col-lg">
           <Form.Group className="mb-3" controlId="createdDate">
             <Form.Label>Date Created</Form.Label>
-            <Form.Control type="text" value={formatDateString(data.startDate)} disabled />
+            <Form.Control type="text" value={formatDateString(data.dateCreated)} disabled />
           </Form.Group>
         </div>
       </div>
