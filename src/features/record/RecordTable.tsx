@@ -14,7 +14,12 @@ interface Props {
 const RecordTable = ({ recordBatchId }: Props) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-  
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [maximumPage, setMaximumPage] = useState(1);
+
+  const [searchText, setSearchText] = useState("");
+
   const [data, setData] = useState<Record[]>([]);
 
   const columns: ColumnType[] = [
@@ -28,20 +33,23 @@ const RecordTable = ({ recordBatchId }: Props) => {
   ];
 
   const fetchData = async () => {
-  
+    setIsLoading(true);
+    setIsError(false);
+
     const result = await fetchRecordsByRecordBatchId(recordBatchId);
 
     if (result.isSuccessful) {
       setData(result.value.record);
+      setMaximumPage(result.value.maximumPage);
       setIsLoading(false);
     } else {
       setIsError(true);
-    };
+    }
   };
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [currentPage, searchText]);
 
   return (
     <>
@@ -52,7 +60,11 @@ const RecordTable = ({ recordBatchId }: Props) => {
         <>
           <div className="d-flex">
             <div className="w-100 me-3">
-              <Search></Search>
+              <Search
+                value={searchText}
+                onSearch={(e) => setSearchText(e)}
+                placeholder="Search id, employee name, or employee id here."
+              ></Search>
             </div>
             <div>
               <Button variant="primary">Add</Button>
@@ -60,7 +72,11 @@ const RecordTable = ({ recordBatchId }: Props) => {
           </div>
           <Table columns={columns} keyField="id" data={data}></Table>
           <div className="d-flex justify-content-end">
-            <Pagination maximumPageSize={0} pageNumber={0}></Pagination>
+            <Pagination
+              maximumPageSize={maximumPage}
+              pageNumber={currentPage}
+              onChangeNumber={(e) => setCurrentPage(e)}
+            ></Pagination>
           </div>
         </>
       )}
