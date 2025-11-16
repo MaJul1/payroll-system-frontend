@@ -2,8 +2,7 @@ import {
   Button,
   Form,
   InputGroup,
-  Modal,
-  type FormControlProps,
+  Modal
 } from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
 import type { Adjustment } from "../../types/adjustment/adjustment";
@@ -28,8 +27,7 @@ const defaultData: Record = {
   overtime: 0,
   late: 0,
   hourlyRate: 0,
-  additionalsId: [],
-  deductionsId: [],
+  adjustmentId: [],
 };
 
 const WriteRecordModal = ({
@@ -39,31 +37,20 @@ const WriteRecordModal = ({
   adjustments,
   toModifyRecord,
 }: Props) => {
-  const [inputData, setInputData] = useState<Record>(
-    toModifyRecord ?? defaultData
-  );
+  const [inputData, setInputData] = useState<Record>( toModifyRecord ?? defaultData);
   const [isLoading, setIsLoading] = useState(false);
+  
   const handleSave = () => {
     if (isLoading) return;
     setIsLoading(true);
   };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value, type } = e.target;
-
-    if (type === "number") {
-      const cleaned = value.replace(/^0+(?=\d)/, "");
-
-      setInputData((prev) => ({
-        ...prev,
-        [name]: cleaned === "" ? null : Number(cleaned),
-      }));
-
-      return;
-    }
-
+    const {name, value, type} = e.target
+    
     setInputData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: value
     }));
   };
 
@@ -86,7 +73,6 @@ const WriteRecordModal = ({
   const [additionalAdjustments, setAdditionalAdjustments] = useState<string[]>(
     []
   );
-
   const handleItemClickedAdditionalAdjustments = (e: string) => {
     if (additionalAdjustments.includes(e)) {
       setAdditionalAdjustments((prevItems) =>
@@ -97,9 +83,7 @@ const WriteRecordModal = ({
     }
   };
 
-  const [deductionAdjustments, setDeductionAdjustments] = useState<string[]>(
-    []
-  );
+  const [deductionAdjustments, setDeductionAdjustments] = useState<string[]>([]);
   const handleItemClickedDeductionAdjusments = (e: string) => {
     if (deductionAdjustments.includes(e)) {
       setDeductionAdjustments((prevItems) =>
@@ -151,7 +135,7 @@ const WriteRecordModal = ({
                   type="number"
                   placeholder=""
                   name="hoursGarnered"
-                  value={inputData.hoursGarnered ?? ""}
+                  value={inputData.hoursGarnered}
                   onChange={handleChange}
                 ></Form.Control>
               </Form.Group>
