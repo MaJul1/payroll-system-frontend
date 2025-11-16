@@ -9,7 +9,7 @@ import Pagination from "../../components/Pagination";
 import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsByRecortBatchId";
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
-import AddRecordModal from "./AddRecordModal";
+import WriteRecordModal from "./AddRecordModal";
 interface Props {
   recordBatchId: string;
 }
@@ -71,10 +71,10 @@ const RecordTable = ({ recordBatchId }: Props) => {
       )}
       {!isLoading && !isError && (
         <>
-          <AddRecordModal
+          <WriteRecordModal
             show={showAddRecordModal}
             adjustments={adjustments}
-          ></AddRecordModal>
+          ></WriteRecordModal>
           <div className="d-flex">
             <div className="w-100 me-3">
               <Search
