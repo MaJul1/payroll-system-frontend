@@ -6,6 +6,7 @@ import AdjustmentDropdowns from "./AdjustmentDropdowns";
 import { Button, Form, InputGroup, Modal } from "react-bootstrap";
 import { createRecord } from "../../services/record/createRecord";
 import { useAlert } from "../../hook/useAlert";
+import { editRecord } from "../../services/record/editRecord";
 
 interface Props {
   show?: boolean;
@@ -33,56 +34,62 @@ const WriteRecordModal = ({
   adjustments,
   toModifyRecord,
 }: Props) => {
-  const [inputData, setInputData] = useState<Record>( toModifyRecord ?? defaultData);
+  const [inputData, setInputData] = useState<Record>(
+    toModifyRecord ?? defaultData
+  );
   const [isLoading, setIsLoading] = useState(false);
-  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(toModifyRecord?.adjustmentsId ?? []);
-  const {showAlert} = useAlert();
+  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(
+    toModifyRecord?.adjustmentsId ?? []
+  );
+  const { showAlert } = useAlert();
 
   const addAdjustmentId = (e: string) => {
     if (adjustmentsId.includes(e)) {
-      setAdjustmentsId(adjustmentsId.filter(i => i !==e));
+      setAdjustmentsId(adjustmentsId.filter((i) => i !== e));
     } else {
       setAdjustmentsId([...adjustmentsId, e]);
     }
-  }
-  
+  };
+
   const handleSave = async () => {
     if (isLoading) return;
     setIsLoading(true);
 
-    const newRecord = {...inputData, adjustmentsId: adjustmentsId};
+    const newRecord = { ...inputData, adjustmentsId: adjustmentsId };
 
-    const result = await createRecord(newRecord);
+    const result = toModifyRecord
+      ? await createRecord(newRecord)
+      : await editRecord(newRecord);
 
     if (result.isSuccessful) {
       handleClose();
       setIsLoading(false);
-      if(onSuccessfulSave) onSuccessfulSave();
+      if (onSuccessfulSave) onSuccessfulSave();
     } else {
-      showAlert('Unable to create new record.');
+      showAlert("Unable to create new record.");
       setIsLoading(false);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const {name, value} = e.target
-    
+    const { name, value } = e.target;
+
     setInputData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleClose = () => {
     setInputData(defaultData);
     if (onClose) onClose();
-  }
+  };
 
   return (
     <>
       <Modal show={show} size="lg" onHide={handleClose} backdrop="static">
         <Modal.Header>
-          <h4>{toModifyRecord ? 'Edit Record' : 'Add New Record'}</h4>
+          <h4>{toModifyRecord ? "Edit Record" : "Add New Record"}</h4>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
@@ -163,17 +170,19 @@ const WriteRecordModal = ({
               </Form.Group>
             </div>
           </div>
-          <AdjustmentDropdowns 
-          adjustments={adjustments ?? []} 
-          values={adjustmentsId} 
-          handleItemClickedAdjustment={addAdjustmentId}
+          <AdjustmentDropdowns
+            adjustments={adjustments ?? []}
+            values={adjustmentsId}
+            handleItemClickedAdjustment={addAdjustmentId}
           ></AdjustmentDropdowns>
         </Modal.Body>
         <Modal.Footer>
           <LoadingButton isLoading={isLoading} onClick={handleSave}>
             Save
           </LoadingButton>
-          <Button variant="secondary" onClick={handleClose}>Cancel</Button>
+          <Button variant="secondary" onClick={handleClose}>
+            Cancel
+          </Button>
         </Modal.Footer>
       </Modal>
     </>
