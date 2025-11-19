@@ -1,6 +1,6 @@
 import LoadingButton from "../../components/LoadingButton";
 import type { Adjustment } from "../../types/adjustment/adjustment";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Record } from "../../types/record/record";
 import AdjustmentDropdowns from "./AdjustmentDropdowns";
 import { Button, Form, InputGroup, Modal } from "react-bootstrap";
@@ -34,13 +34,9 @@ const WriteRecordModal = ({
   adjustments,
   toModifyRecord,
 }: Props) => {
-  const [inputData, setInputData] = useState<Record>(
-    toModifyRecord ?? defaultData
-  );
+  const [inputData, setInputData] = useState<Record>({} as Record);
   const [isLoading, setIsLoading] = useState(false);
-  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(
-    toModifyRecord?.adjustmentsId ?? []
-  );
+  const [adjustmentsId, setAdjustmentsId] = useState<string[]>([]);
   const { showAlert } = useAlert();
 
   const addAdjustmentId = (e: string) => {
@@ -58,8 +54,8 @@ const WriteRecordModal = ({
     const newRecord = { ...inputData, adjustmentsId: adjustmentsId };
 
     const result = toModifyRecord
-      ? await createRecord(newRecord)
-      : await editRecord(newRecord);
+      ? await editRecord(newRecord)
+      : await createRecord(newRecord);
 
     if (result.isSuccessful) {
       handleClose();
@@ -81,9 +77,14 @@ const WriteRecordModal = ({
   };
 
   const handleClose = () => {
-    setInputData(defaultData);
+    setInputData(toModifyRecord ?? defaultData);
     if (onClose) onClose();
   };
+
+  useEffect(() => {
+    setInputData(toModifyRecord ?? defaultData);
+    setAdjustmentsId(toModifyRecord?.adjustmentsId ?? [] );
+  }, [toModifyRecord])
 
   return (
     <>

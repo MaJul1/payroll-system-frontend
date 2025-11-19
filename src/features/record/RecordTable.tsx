@@ -26,6 +26,13 @@ const RecordTable = ({ recordBatchId }: Props) => {
 
   const [adjustments, setAdjustments] = useState<Adjustment[]>();
   const [showAddRecordModal, setShowAddRecordModal] = useState(false);
+  
+  const [showEditRecordModal, setShowEditRecordModal] = useState(false);
+  const [toEditRecord, setToEditRecord] = useState<Record>();
+  const handleEditClick = (e: Record) => {
+    setToEditRecord(e);
+    setShowEditRecordModal(true);
+  }
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -72,6 +79,13 @@ const RecordTable = ({ recordBatchId }: Props) => {
       {!isLoading && !isError && (
         <>
           <WriteRecordModal
+            show={showEditRecordModal}
+            adjustments={adjustments}
+            onClose={() => setShowEditRecordModal(false)}
+            onSuccessfulSave={() => fetchApi()}
+            toModifyRecord={toEditRecord}
+          ></WriteRecordModal>
+          <WriteRecordModal
             show={showAddRecordModal}
             adjustments={adjustments}
             onClose={() => setShowAddRecordModal(false)}
@@ -89,7 +103,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
               <Button variant="primary" onClick={() => setShowAddRecordModal(true)}>Add</Button>
             </div>
           </div>
-          <Table columns={columns} keyField="id" data={recordsData}></Table>
+          <Table columns={columns} keyField="id" data={recordsData} onRowEdit={handleEditClick}></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               maximumPageSize={maximumPage}

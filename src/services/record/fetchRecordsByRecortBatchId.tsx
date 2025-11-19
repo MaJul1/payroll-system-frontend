@@ -7,63 +7,59 @@ type ReturnType = {
   record: Record[];
 }
 
-const records: Record[] = [
+export const records: Record[] = [
   {
-    id: "rec1a8f2",
-    employeeId: "EMP-101",
+    id: "rec-001",
+    employeeId: "emp-101",
     employeeFullName: "Juan Dela Cruz",
     hoursGarnered: 160,
     overtime: 12,
     late: 3,
     hourlyRate: 120,
-    additionalsId: ["a7f9d3b1", "f81bc42e"],   // example links
-    deductionsId: ["c29e84fa"],
+    adjustmentsId: ["b3f72d9a", "f83a95c1", "a16c92be"]
   },
   {
-    id: "rec2c4e9",
-    employeeId: "EMP-102",
+    id: "rec-002",
+    employeeId: "emp-102",
     employeeFullName: "Maria Santos",
-    hoursGarnered: 152,
+    hoursGarnered: 155,
     overtime: 8,
     late: 1,
-    hourlyRate: 115,
-    additionalsId: ["e4c72a9f"],
-    deductionsId: ["9da3b71c"],
+    hourlyRate: 140,
+    adjustmentsId: ["c91e47fb", "dc84f27b"]
   },
   {
-    id: "rec3d7b4",
-    employeeId: "EMP-103",
-    employeeFullName: "Pedro Reyes",
-    hoursGarnered: 168,
+    id: "rec-003",
+    employeeId: "emp-103",
+    employeeFullName: "Jose Ramirez",
+    hoursGarnered: 170,
     overtime: 15,
-    late: 2,
+    late: 0,
     hourlyRate: 130,
-    additionalsId: ["f81bc42e", "e4c72a9f"],
-    deductionsId: [],
+    adjustmentsId: ["e72c14ad", "8a4d21ef", "9cb7f13d"]
   },
   {
-    id: "rec4a9d1",
-    employeeId: "EMP-104",
-    employeeFullName: "Ana Cruz",
-    hoursGarnered: 140,
+    id: "rec-004",
+    employeeId: "emp-104",
+    employeeFullName: "Ana Mariano",
+    hoursGarnered: 150,
     overtime: 5,
     late: 4,
     hourlyRate: 110,
-    additionalsId: [],
-    deductionsId: ["c29e84fa"],
+    adjustmentsId: ["7de58ab3", "c91e47fb"]
   },
   {
-    id: "rec5b3f7",
-    employeeId: "EMP-105",
+    id: "rec-005",
+    employeeId: "emp-105",
     employeeFullName: "Mark Villanueva",
-    hoursGarnered: 175,
-    overtime: 20,
-    late: 0,
-    hourlyRate: 125,
-    additionalsId: ["a7f9d3b1"],
-    deductionsId: [],
-  },
+    hoursGarnered: 165,
+    overtime: 10,
+    late: 2,
+    hourlyRate: 135,
+    adjustmentsId: ["f83a95c1", "ed59b48c", "b3f72d9a"]
+  }
 ];
+
 
 export async function fetchRecordsByRecordBatchId(recordBatchId: string) {
   await new Promise(r => setTimeout(r, 450));
