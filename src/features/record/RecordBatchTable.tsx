@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Search from "../../components/Search";
-import Select, { type SelectOption } from "../../components/Select";
+import Select from "../../components/Select";
 import type { RecordBatch } from "../../types/record/recordBatch";
 import { fetchAllRecordBatch } from "../../services/record/fetchAllRecordBatch";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
@@ -12,6 +12,7 @@ import Pagination from "../../components/Pagination";
 import AddRecordBatchModal from "./AddRecordBatchModal";
 import { Button } from "react-bootstrap";
 import { useNavigate } from "react-router";
+import type { SelectOption } from "../../components/type";
 
 const RecordBatchTable = () => {
   const navigate = useNavigate();
@@ -32,7 +33,7 @@ const RecordBatchTable = () => {
   >("create");
 
   const handleSuccessCreate = () => {
-    fetchData();
+    fetchApi();
   };
 
   const handleCreateBatchModalButtonClick = () => {
@@ -53,7 +54,7 @@ const RecordBatchTable = () => {
     { key: "dateCreated", label: "Creation Date" },
   ];
 
-  const fetchData = async () => {
+  const fetchApi = async () => {
     setIsLoading(true);
     setIsError(false);
 
@@ -81,7 +82,7 @@ const RecordBatchTable = () => {
   }
 
   useEffect(() => {
-    fetchData();
+    fetchApi();
   }, [searchText, yearFilter, page]);
 
   return (

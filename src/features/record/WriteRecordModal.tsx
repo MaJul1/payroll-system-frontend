@@ -50,9 +50,9 @@ const WriteRecordModal = ({
     if (isLoading) return;
     setIsLoading(true);
 
-    inputData.adjustmentsId = adjustmentsId;
+    const newRecord = {...inputData, adjustmentsId: adjustmentsId};
 
-    const result = await createRecord(inputData);
+    const result = await createRecord(newRecord);
 
     if (result.isSuccessful) {
       handleClose();
@@ -82,7 +82,7 @@ const WriteRecordModal = ({
     <>
       <Modal show={show} size="lg" onHide={handleClose} backdrop="static">
         <Modal.Header>
-          <h4>Add New Record</h4>
+          <h4>{toModifyRecord ? 'Edit Record' : 'Add New Record'}</h4>
         </Modal.Header>
         <Modal.Body>
           <div className="row">

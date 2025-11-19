@@ -37,7 +37,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
     { key: "hourlyRate", label: "Hourly Rate" },
   ];
 
-  const fetchData = async () => {
+  const fetchApi = async () => {
     setIsLoading(true);
     setIsError(false);
 
@@ -61,7 +61,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
   };
 
   useEffect(() => {
-    fetchData();
+    fetchApi();
   }, [currentPage, searchText]);
 
   return (
@@ -75,6 +75,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
             show={showAddRecordModal}
             adjustments={adjustments}
             onClose={() => setShowAddRecordModal(false)}
+            onSuccessfulSave={() => fetchApi()}
           ></WriteRecordModal>
           <div className="d-flex">
             <div className="w-100 me-3">

@@ -21,9 +21,6 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
   const [isError, setIsError] = useState(false);
 
   const [showEditModal, setShowEditModal] = useState(false);
-  const handleEditSuccessModal = () => {
-    fecthApi();
-  };
 
   const fecthApi = async () => {
     setIsLoading(true);
@@ -54,7 +51,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
           <EditRechordBatchModal
             data={recordBatch}
             show={showEditModal}
-            onSuccessfulSave={handleEditSuccessModal}
+            onSuccessfulSave={() => fecthApi()}
             onClose={() => setShowEditModal(false)}
           ></EditRechordBatchModal>
           <h4>Record Batch Information</h4>
