@@ -1,20 +1,16 @@
-import {
-  Button,
-  Form,
-  InputGroup,
-  Modal
-} from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
 import type { Adjustment } from "../../types/adjustment/adjustment";
-import MultiSelectDropdown from "../../components/MultiSelectDropdown";
-import type { SelectOption } from "../../components/type";
 import { useState } from "react";
 import type { Record } from "../../types/record/record";
+import AdjustmentDropdowns from "./AdjustmentDropdowns";
+import { Button, Form, InputGroup, Modal } from "react-bootstrap";
+import { createRecord } from "../../services/record/createRecord";
+import { useAlert } from "../../hook/useAlert";
 
 interface Props {
   show?: boolean;
-  onSuccessfulSave?: () => {};
-  onClose?: () => {};
+  onSuccessfulSave?: () => void;
+  onClose?: () => void;
   adjustments?: Adjustment[];
   toModifyRecord?: Record;
 }
@@ -27,7 +23,7 @@ const defaultData: Record = {
   overtime: 0,
   late: 0,
   hourlyRate: 0,
-  adjustmentId: [],
+  adjustmentsId: [],
 };
 
 const WriteRecordModal = ({
@@ -39,14 +35,37 @@ const WriteRecordModal = ({
 }: Props) => {
   const [inputData, setInputData] = useState<Record>( toModifyRecord ?? defaultData);
   const [isLoading, setIsLoading] = useState(false);
+  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(toModifyRecord?.adjustmentsId ?? []);
+  const {showAlert} = useAlert();
+
+  const addAdjustmentId = (e: string) => {
+    if (adjustmentsId.includes(e)) {
+      setAdjustmentsId(adjustmentsId.filter(i => i !==e));
+    } else {
+      setAdjustmentsId([...adjustmentsId, e]);
+    }
+  }
   
-  const handleSave = () => {
+  const handleSave = async () => {
     if (isLoading) return;
     setIsLoading(true);
+
+    inputData.adjustmentsId = adjustmentsId;
+
+    const result = await createRecord(inputData);
+
+    if (result.isSuccessful) {
+      handleClose();
+      setIsLoading(false);
+      if(onSuccessfulSave) onSuccessfulSave();
+    } else {
+      showAlert('Unable to create new record.');
+      setIsLoading(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const {name, value, type} = e.target
+    const {name, value} = e.target
     
     setInputData((prev) => ({
       ...prev,
@@ -54,49 +73,14 @@ const WriteRecordModal = ({
     }));
   };
 
-  const additionalsOption: SelectOption[] =
-    adjustments
-      ?.filter((e) => e.type === "additional")
-      .map((e) => ({
-        value: e.id,
-        label: e.name,
-      })) ?? [];
-
-  const deductionOptions: SelectOption[] =
-    adjustments
-      ?.filter((e) => e.type === "deduction")
-      .map((e) => ({
-        value: e.id,
-        label: e.name,
-      })) ?? [];
-
-  const [additionalAdjustments, setAdditionalAdjustments] = useState<string[]>(
-    []
-  );
-  const handleItemClickedAdditionalAdjustments = (e: string) => {
-    if (additionalAdjustments.includes(e)) {
-      setAdditionalAdjustments((prevItems) =>
-        prevItems.filter((item) => item !== e)
-      );
-    } else {
-      setAdditionalAdjustments((prev) => [...prev, e]);
-    }
-  };
-
-  const [deductionAdjustments, setDeductionAdjustments] = useState<string[]>([]);
-  const handleItemClickedDeductionAdjusments = (e: string) => {
-    if (deductionAdjustments.includes(e)) {
-      setDeductionAdjustments((prevItems) =>
-        prevItems.filter((item) => item !== e)
-      );
-    } else {
-      setDeductionAdjustments((prev) => [...prev, e]);
-    }
-  };
+  const handleClose = () => {
+    setInputData(defaultData);
+    if (onClose) onClose();
+  }
 
   return (
     <>
-      <Modal show={show} size="lg">
+      <Modal show={show} size="lg" onHide={handleClose} backdrop="static">
         <Modal.Header>
           <h4>Add New Record</h4>
         </Modal.Header>
@@ -179,26 +163,17 @@ const WriteRecordModal = ({
               </Form.Group>
             </div>
           </div>
-          <div className="d-flex gap-2 mt-3">
-            <MultiSelectDropdown
-              buttonLabel={"Set Additionals"}
-              options={additionalsOption}
-              values={additionalAdjustments}
-              onItemClicked={handleItemClickedAdditionalAdjustments}
-            ></MultiSelectDropdown>
-            <MultiSelectDropdown
-              buttonLabel={"Set Deductions"}
-              options={deductionOptions}
-              values={deductionAdjustments}
-              onItemClicked={handleItemClickedDeductionAdjusments}
-            ></MultiSelectDropdown>
-          </div>
+          <AdjustmentDropdowns 
+          adjustments={adjustments ?? []} 
+          values={adjustmentsId} 
+          handleItemClickedAdjustment={addAdjustmentId}
+          ></AdjustmentDropdowns>
         </Modal.Body>
         <Modal.Footer>
           <LoadingButton isLoading={isLoading} onClick={handleSave}>
             Save
           </LoadingButton>
-          <Button variant="secondary">Cancel</Button>
+          <Button variant="secondary" onClick={handleClose}>Cancel</Button>
         </Modal.Footer>
       </Modal>
     </>
