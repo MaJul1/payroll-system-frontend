@@ -78,6 +78,7 @@ const WriteRecordModal = ({
 
   const handleClose = () => {
     setInputData(toModifyRecord ?? defaultData);
+    setAdjustmentsId(toModifyRecord?.adjustmentsId ?? []);
     if (onClose) onClose();
   };
 
