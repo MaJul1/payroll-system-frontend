@@ -7,6 +7,7 @@ import RecordBatchInfo from "./RecordBatchInfo";
 import { Button } from "react-bootstrap";
 import EditRechordBatchModal from "./EditRechordBatchModal";
 import RecordTable from "./RecordTable";
+import LoadingButton from "../../components/LoadingButton";
 
 interface Props {
   recordBatchId: string;
@@ -56,7 +57,8 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
           ></EditRechordBatchModal>
           <h4>Record Batch Information</h4>
           <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
-          <div className="d-flex mt-3 justify-content-end">
+          <div className="d-flex mt-3 justify-content-end gap-3">
+            <LoadingButton>Import to Ledger</LoadingButton>
             <Button variant="primary" onClick={() => setShowEditModal(true)}>
               Edit Information
             </Button>

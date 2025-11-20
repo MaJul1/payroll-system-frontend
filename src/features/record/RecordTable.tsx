@@ -10,11 +10,14 @@ import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsB
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import WriteRecordModal from "./WriteRecordModal";
+import { deleteRecordById } from "../../services/record/deleteRecordById";
+import { useAlert } from "../../hook/useAlert";
 interface Props {
   recordBatchId: string;
 }
 
 const RecordTable = ({ recordBatchId }: Props) => {
+  const {showAlert} = useAlert();
   const [recordsData, setRecordsData] = useState<Record[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
@@ -26,13 +29,27 @@ const RecordTable = ({ recordBatchId }: Props) => {
 
   const [adjustments, setAdjustments] = useState<Adjustment[]>();
   const [showAddRecordModal, setShowAddRecordModal] = useState(false);
-  
+
   const [showEditRecordModal, setShowEditRecordModal] = useState(false);
   const [toEditRecord, setToEditRecord] = useState<Record>();
-  const handleEditClick = (e: Record) => {
+  const handleEditRecord = (e: Record) => {
     setToEditRecord(e);
     setShowEditRecordModal(true);
-  }
+  };
+
+  const handleDeleteRecord = async (e: Record) => {
+    if (confirm("Are you sure you want to deleted this record?")) {
+      setIsLoading(true);
+      const result = await deleteRecordById(e.id);
+
+      if (result.isSuccessful) {
+        fetchApi();
+      } else {
+       setIsLoading(false); 
+       showAlert('Unable to delete record.')
+      }
+    }
+  };
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -100,10 +117,21 @@ const RecordTable = ({ recordBatchId }: Props) => {
               ></Search>
             </div>
             <div>
-              <Button variant="primary" onClick={() => setShowAddRecordModal(true)}>Add</Button>
+              <Button
+                variant="primary"
+                onClick={() => setShowAddRecordModal(true)}
+              >
+                Add
+              </Button>
             </div>
           </div>
-          <Table columns={columns} keyField="id" data={recordsData} onRowEdit={handleEditClick}></Table>
+          <Table
+            columns={columns}
+            keyField="id"
+            data={recordsData}
+            onRowEdit={handleEditRecord}
+            onRowDelete={handleDeleteRecord}
+          ></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               maximumPageSize={maximumPage}
