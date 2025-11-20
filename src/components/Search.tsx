@@ -16,6 +16,12 @@ const Search = ({ placeholder, onSearch, searchIcon, value }: Props) => {
     "Search"
   );
 
+  const handleOnKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearchButtonClick();
+    }
+  }
+
   const handleSearchButtonClick = () => {
     if (onSearch) onSearch(text);
   };
@@ -28,6 +34,7 @@ const Search = ({ placeholder, onSearch, searchIcon, value }: Props) => {
         aria-describedby="basic-addon2"
         value={text}
         onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleOnKeyDown}
       />
       <Button
         variant="outline-secondary"
