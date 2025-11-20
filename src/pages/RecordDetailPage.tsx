@@ -13,7 +13,7 @@ const RecordDetailPage = () => {
     <>
     <div className="d-flex gap-3">
       <Back></Back>
-      <h3>Record View Page</h3>
+      <h3>Record Details</h3>
     </div>
     <hr />
       <RecordBatchManager recordBatchId={currentId}></RecordBatchManager>

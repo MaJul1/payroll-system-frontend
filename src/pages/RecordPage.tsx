@@ -6,7 +6,7 @@ const RecordPage = () => {
 
   return (
     <>
-      <h3>Record Page</h3>
+      <h3>Records</h3>
       <hr />
       <RecordBatchTable></RecordBatchTable>
     </>
