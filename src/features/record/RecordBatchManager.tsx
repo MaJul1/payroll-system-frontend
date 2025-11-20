@@ -8,6 +8,9 @@ import { Button } from "react-bootstrap";
 import EditRechordBatchModal from "./EditRechordBatchModal";
 import RecordTable from "./RecordTable";
 import LoadingButton from "../../components/LoadingButton";
+import { importRecordBatchToLedger } from "../../services/record/importRecordBatchToLedger";
+import { useNavigate } from "react-router";
+import { useAlert } from "../../hook/useAlert";
 
 interface Props {
   recordBatchId: string;
@@ -17,14 +20,16 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
   const [recordBatch, setRecordBatch] = useState<RecordBatch>(
     {} as RecordBatch
   );
-
+  const navigate = useNavigate();
+  const [isLoadingImport, setIsLoadingImport] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-
   const [showEditModal, setShowEditModal] = useState(false);
+  const {showAlert} = useAlert();
 
   const fecthApi = async () => {
     setIsLoading(true);
+    setIsError(false);
 
     const result = await fetchRecordBatchById(id);
 
@@ -37,6 +42,21 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
       throw console.error(result.error);
     }
   };
+
+  const handleImportToLedgerClick = async () => {
+    if (recordBatch.status !== 'added' && !confirm('This batch is already added to ledger. Are you sure you want to add it again?')) return;
+    if (!confirm('Are you sure you want to add this records to ledger?')) return;
+    setIsLoadingImport(true);
+
+    const result = await importRecordBatchToLedger(recordBatch.id);
+
+    if (result.isSuccessful) {
+      navigate('/ledger');
+    } else {
+      setIsLoadingImport(false);
+      showAlert('Unable to import records to leger.');
+    }
+  }
 
   useEffect(() => {
     fecthApi();
@@ -58,7 +78,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
           <h4>Record Batch Information</h4>
           <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <div className="d-flex mt-3 justify-content-end gap-3">
-            <LoadingButton>Import to Ledger</LoadingButton>
+            <LoadingButton isLoading={isLoadingImport} onClick={handleImportToLedgerClick}>Import to Ledger</LoadingButton>
             <Button variant="primary" onClick={() => setShowEditModal(true)}>
               Edit Information
             </Button>

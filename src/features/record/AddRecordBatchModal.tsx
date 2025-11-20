@@ -3,7 +3,7 @@ import { Button, Form, Modal } from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
 import { toDate } from "../../utility/toDateConverter";
 import { createRecordBatch } from "../../services/record/createRecordBatch";
-import { ImportRecordBatch } from "../../services/record/importRecordBatch";
+import { importRecordBatchFromHR } from "../../services/record/importRecordBatchFromHR";
 import { useAlert } from "../../hook/useAlert";
 
 interface Props {
@@ -56,7 +56,7 @@ const AddRecordBatchModal = ({
     const result =
       type === "create"
         ? await createRecordBatch(parameters)
-        : await ImportRecordBatch(parameters);
+        : await importRecordBatchFromHR(parameters);
 
     if (result.isSuccessful) {
       if (onClose) onClose();
