@@ -1,3 +1,4 @@
+import AdjustmentTable from "../features/ledger/AdjustmentTable";
 import { useSidebar } from "../hook/useSidebar";
 
 const AdjustmentPage = () => {
@@ -7,6 +8,7 @@ const AdjustmentPage = () => {
     <>
       <h3>Adjustments</h3>
       <hr />
+      <AdjustmentTable></AdjustmentTable>
     </>
   )
 };

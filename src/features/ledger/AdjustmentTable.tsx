@@ -1,0 +1,71 @@
+import { useEffect, useState } from "react";
+import { type Adjustment } from "../../types/adjustment/adjustment";
+import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
+import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
+import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
+import type { ColumnType } from "../../components/Table";
+import Table from "../../components/Table";
+import { fetchAllAdjustmentsWithOptions } from "../../services/adjustment/fetchAllAdjustmentWithOption";
+import Search from "../../components/Search";
+
+const AdjustmentTable = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const [data, setData] = useState<Adjustment[]>([]);
+
+  const [searchText, setSearchText] = useState("");
+  const [page, setPage] = useState(1);
+  const [maximumPage, setMaximumPage] = useState(1);
+
+  const Columns: ColumnType[] = [
+    { key: "id", label: "Id" },
+    { key: "name", label: "Name" },
+    { key: "amount", label: "Amount" },
+    { key: "percentageByBasePay", label: "Percentage" },
+    { key: "type", label: "Type" },
+  ];
+
+  const fetchApi = async () => {
+    setIsLoading(true);
+    setIsError(false);
+
+    const result = await fetchAllAdjustmentsWithOptions({
+      search: searchText,
+      page: page,
+    });
+
+    if (result.isSuccessful) {
+      setIsLoading(false);
+      setData(result.value.result);
+      setMaximumPage(result.value.maximumPage);
+    } else {
+      setIsError(true);
+    }
+  };
+
+  useEffect(() => {
+    fetchApi();
+  }, [searchText, page]);
+
+  return (
+    <>
+      {isLoading && !isError && <LoadingFetchingDataMessage />}
+      {!isLoading && !isError && (
+        <>
+          <div className="d-flex">
+            <Search
+              placeholder="Search id or name here."
+              value={searchText}
+              onSearch={(e: string) => setSearchText(e)}
+              searchIcon
+            ></Search>
+          </div>
+          <Table columns={Columns} data={data} keyField="id"></Table>
+        </>
+      )}
+      {isError && <ErrorFetchingDataMessage />}
+    </>
+  );
+};
+
+export default AdjustmentTable;
