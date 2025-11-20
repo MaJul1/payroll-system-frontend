@@ -1,4 +1,4 @@
-import AdjustmentTable from "../features/ledger/AdjustmentTable";
+import AdjustmentTable from "../features/adjustment/AdjustmentTable";
 import { useSidebar } from "../hook/useSidebar";
 
 const AdjustmentPage = () => {

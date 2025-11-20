@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { type Adjustment } from "../../types/adjustment/adjustment";
-import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import type { ColumnType } from "../../components/Table";
 import Table from "../../components/Table";
 import { fetchAllAdjustmentsWithOptions } from "../../services/adjustment/fetchAllAdjustmentWithOption";
 import Search from "../../components/Search";
+import Pagination from "../../components/Pagination";
+import { Button } from "react-bootstrap";
 
 const AdjustmentTable = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -52,15 +53,25 @@ const AdjustmentTable = () => {
       {isLoading && !isError && <LoadingFetchingDataMessage />}
       {!isLoading && !isError && (
         <>
-          <div className="d-flex">
+          <div className="d-flex gap-3">
             <Search
               placeholder="Search id or name here."
               value={searchText}
               onSearch={(e: string) => setSearchText(e)}
               searchIcon
             ></Search>
+            <div>
+              <Button>Add</Button>
+            </div>
           </div>
           <Table columns={Columns} data={data} keyField="id"></Table>
+          <div className="d-flex justify-content-end">
+            <Pagination
+              onChangeNumber={(e: number) => setPage(e)}
+              pageNumber={page}
+              maximumPageSize={maximumPage}
+            ></Pagination>
+          </div>
         </>
       )}
       {isError && <ErrorFetchingDataMessage />}
