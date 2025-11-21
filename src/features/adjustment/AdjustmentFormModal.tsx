@@ -28,9 +28,11 @@ const AdjustmentFormModal = ({
   onSuccessfulSave,
 }: Props) => {
   const isEditMode = existingData != undefined;
-  const [inputData, setInputData] = useState<Adjustment>( existingData ?? defaultData);
+  const [inputData, setInputData] = useState<Adjustment>(
+    existingData ?? defaultData
+  );
   const [isLoading, setIsLoading] = useState(false);
-  const {showAlert} = useAlert();
+  const { showAlert } = useAlert();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputData((prev) => ({
@@ -45,24 +47,27 @@ const AdjustmentFormModal = ({
     const result = isEditMode
       ? await editAdjustment(inputData)
       : await createAdjustment(inputData);
-    
+
     if (result.isSuccessful) {
       setIsLoading(false);
       if (onSuccessfulSave) onSuccessfulSave();
       if (onClose) onClose();
     } else {
-      showAlert('Unable to save adjustment.');
+      showAlert("Unable to save adjustment.");
       setIsLoading(false);
     }
   };
 
-  const handleCancel = () => {};
+  const handleCancel = () => {
+    setInputData(existingData ?? defaultData);
+    if (onClose) onClose();
+  };
 
   return (
     <>
       <Modal show={show}>
         <Modal.Header>
-          {isEditMode ? "Edit Adjustment" : "Add Adjustment"}
+          <h4>{isEditMode ? "Edit Adjustment" : "Add Adjustment"}</h4>
         </Modal.Header>
         <Modal.Body>
           <Form.Group>
@@ -73,6 +78,26 @@ const AdjustmentFormModal = ({
               placeholder="Enter Name Here"
               onChange={handleInputChange}
               value={inputData.name}
+            ></Form.Control>
+          </Form.Group>
+          <Form.Group>
+            <Form.Label>Fix Amount</Form.Label>
+            <Form.Control
+              name="amount"
+              type="number"
+              placeholder="Enter amount here"
+              onChange={handleInputChange}
+              value={inputData.amount}
+            ></Form.Control>
+          </Form.Group>
+          <Form.Group>
+            <Form.Label>Name</Form.Label>
+            <Form.Control
+              name="percentageByBasePay"
+              type="number"
+              placeholder="Enter percentage here"
+              onChange={handleInputChange}
+              value={inputData.percentageByBasePay}
             ></Form.Control>
           </Form.Group>
         </Modal.Body>

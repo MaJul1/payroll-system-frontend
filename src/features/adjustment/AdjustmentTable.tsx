@@ -19,6 +19,8 @@ const AdjustmentTable = () => {
   const [page, setPage] = useState(1);
   const [maximumPage, setMaximumPage] = useState(1);
 
+  const [showAddAdjustmentModal, setShowAddAdjustmentModal] = useState(false);
+
   const Columns: ColumnType[] = [
     { key: "id", label: "Id" },
     { key: "name", label: "Name" },
@@ -54,7 +56,11 @@ const AdjustmentTable = () => {
       {isLoading && !isError && <LoadingFetchingDataMessage />}
       {!isLoading && !isError && (
         <>
-          <AdjustmentFormModal></AdjustmentFormModal>
+          <AdjustmentFormModal
+            show={showAddAdjustmentModal}
+            onClose={() => setShowAddAdjustmentModal(false)}
+            onSuccessfulSave={() => fetchApi()}
+          ></AdjustmentFormModal>
           <div className="d-flex gap-3">
             <Search
               placeholder="Search id or name here."
@@ -63,7 +69,7 @@ const AdjustmentTable = () => {
               searchIcon
             ></Search>
             <div>
-              <Button>Add</Button>
+              <Button onClick={() => setShowAddAdjustmentModal(true)}>Add</Button>
             </div>
           </div>
           <Table columns={Columns} data={data} keyField="id"></Table>
