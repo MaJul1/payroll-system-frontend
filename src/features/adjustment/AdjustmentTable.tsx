@@ -8,6 +8,7 @@ import { fetchAllAdjustmentsWithOptions } from "../../services/adjustment/fetchA
 import Search from "../../components/Search";
 import Pagination from "../../components/Pagination";
 import { Button } from "react-bootstrap";
+import AdjustmentFormModal from "./AdjustmentFormModal";
 
 const AdjustmentTable = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +54,7 @@ const AdjustmentTable = () => {
       {isLoading && !isError && <LoadingFetchingDataMessage />}
       {!isLoading && !isError && (
         <>
+          <AdjustmentFormModal></AdjustmentFormModal>
           <div className="d-flex gap-3">
             <Search
               placeholder="Search id or name here."
