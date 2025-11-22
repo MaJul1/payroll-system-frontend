@@ -4,7 +4,7 @@ export async function fetchAuthenticate() {
   await new Promise (r => setTimeout(r, 1000));
 
   const result: ApiResponse<undefined> = {
-    isSuccessful: false,
+    isSuccessful: true,
     value: undefined
   }
 
