@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { Button, Form, Modal } from "react-bootstrap";
 import LoadingButton from "../../components/LoadingButton";
@@ -62,6 +62,10 @@ const AdjustmentFormModal = ({
     setInputData(existingData ?? defaultData);
     if (onClose) onClose();
   };
+
+  useEffect(() => {
+    setInputData(existingData ?? defaultData);
+  }, [existingData])
 
   return (
     <>

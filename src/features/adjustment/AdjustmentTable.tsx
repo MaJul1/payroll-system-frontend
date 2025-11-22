@@ -19,6 +19,9 @@ const AdjustmentTable = () => {
   const [page, setPage] = useState(1);
   const [maximumPage, setMaximumPage] = useState(1);
 
+  const [toEditAdjustment, setToEditAdjustment] = useState<Adjustment>({} as Adjustment);
+  const [showEditAdjustmentModal, setShowEditAdjustmentModal] = useState(false);
+
   const [showAddAdjustmentModal, setShowAddAdjustmentModal] = useState(false);
 
   const Columns: ColumnType[] = [
@@ -28,6 +31,11 @@ const AdjustmentTable = () => {
     { key: "percentageByBasePay", label: "Percentage" },
     { key: "type", label: "Type" },
   ];
+
+  const handleEditClick = (e: Adjustment) => {
+    setToEditAdjustment(e);
+    setShowEditAdjustmentModal(true);
+  }
 
   const fetchApi = async () => {
     setIsLoading(true);
@@ -57,6 +65,12 @@ const AdjustmentTable = () => {
       {!isLoading && !isError && (
         <>
           <AdjustmentFormModal
+            show={showEditAdjustmentModal}
+            onClose={() => setShowEditAdjustmentModal(false)}
+            onSuccessfulSave={() => fetchApi()}
+            existingData={toEditAdjustment}
+          ></AdjustmentFormModal>
+          <AdjustmentFormModal
             show={showAddAdjustmentModal}
             onClose={() => setShowAddAdjustmentModal(false)}
             onSuccessfulSave={() => fetchApi()}
@@ -72,7 +86,7 @@ const AdjustmentTable = () => {
               <Button onClick={() => setShowAddAdjustmentModal(true)}>Add</Button>
             </div>
           </div>
-          <Table columns={Columns} data={data} keyField="id"></Table>
+          <Table columns={Columns} data={data} keyField="id" onRowEdit={handleEditClick}></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               onChangeNumber={(e: number) => setPage(e)}
