@@ -9,6 +9,8 @@ import Search from "../../components/Search";
 import Pagination from "../../components/Pagination";
 import { Button } from "react-bootstrap";
 import AdjustmentFormModal from "./AdjustmentFormModal";
+import { deleteAdjustment } from "../../services/adjustment/deleteAdjustment";
+import { useAlert } from "../../hook/useAlert";
 
 const AdjustmentTable = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -19,10 +21,12 @@ const AdjustmentTable = () => {
   const [page, setPage] = useState(1);
   const [maximumPage, setMaximumPage] = useState(1);
 
-  const [toEditAdjustment, setToEditAdjustment] = useState<Adjustment>({} as Adjustment);
+  const [toEditAdjustment, setToEditAdjustment] = useState<Adjustment>();
   const [showEditAdjustmentModal, setShowEditAdjustmentModal] = useState(false);
 
   const [showAddAdjustmentModal, setShowAddAdjustmentModal] = useState(false);
+
+  const { showAlert } = useAlert();
 
   const Columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -35,7 +39,21 @@ const AdjustmentTable = () => {
   const handleEditClick = (e: Adjustment) => {
     setToEditAdjustment(e);
     setShowEditAdjustmentModal(true);
-  }
+  };
+
+  const handleDeleteClick = async (e: Adjustment) => {
+    if (!confirm("Are you sure you want to delete this adjustment?")) return;
+
+    setIsLoading(true);
+    const result = await deleteAdjustment(e.id);
+
+    if (result.isSuccessful) {
+      fetchApi();
+    } else {
+      showAlert("Unable to delete adjsutment.");
+      setIsLoading(false);
+    }
+  };
 
   const fetchApi = async () => {
     setIsLoading(true);
@@ -83,10 +101,18 @@ const AdjustmentTable = () => {
               searchIcon
             ></Search>
             <div>
-              <Button onClick={() => setShowAddAdjustmentModal(true)}>Add</Button>
+              <Button onClick={() => setShowAddAdjustmentModal(true)}>
+                Add
+              </Button>
             </div>
           </div>
-          <Table columns={Columns} data={data} keyField="id" onRowEdit={handleEditClick}></Table>
+          <Table
+            columns={Columns}
+            data={data}
+            keyField="id"
+            onRowEdit={handleEditClick}
+            onRowDelete={handleDeleteClick}
+          ></Table>
           <div className="d-flex justify-content-end">
             <Pagination
               onChangeNumber={(e: number) => setPage(e)}
