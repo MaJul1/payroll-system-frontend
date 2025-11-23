@@ -32,7 +32,7 @@ interface Props {
 }
 
 const RecordBatchForm = ({ onSumbit: onSubmit, onCancel, value, disable }: Props) => {
-  const { register, handleSubmit, formState, setValue, control ,setError} = useForm({
+  const { register, handleSubmit, formState, setValue, control} = useForm({
     resolver: yupResolver(FormSchema),
   });
   const { errors } = formState;
