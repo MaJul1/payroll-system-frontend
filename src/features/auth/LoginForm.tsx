@@ -44,7 +44,7 @@ const LoginForm = ({ onSubmit }: Props) => {
             <InputGroup.Text id="login-password">
               <i className="bi bi-key"></i>
             </InputGroup.Text>
-            <Form.Control id="password" {...register("password")} />
+            <Form.Control id="password" {...register("password")} type="password"/>
           </InputGroup>
           <Form.Text className="text-danger">
             {errors.password?.message}

@@ -13,7 +13,6 @@ import RecordDetailPage from "./pages/RecordDetailPage";
 import { AlertContextProvider } from "./context/AlertContext";
 import ProtectedRoute from "./components/route/ProtectedRoute";
 import { AuthContextProvider } from "./context/AuthContext";
-import LoginRoute from "./components/route/LoginRoute";
 
 const App = () => {
   return (
@@ -23,12 +22,7 @@ const App = () => {
           <AuthContextProvider>
             <BrowserRouter>
               <Routes>
-                <Route element={<LoginRoute />}>
-                  <Route
-                    path="/login"
-                    element={<LoginPage></LoginPage>}
-                  ></Route>
-                </Route>
+                <Route path="/login" element={<LoginPage></LoginPage>}></Route>
                 <Route element={<ProtectedRoute />}>
                   <Route element={<MainLayout />}>
                     <Route path="/" element={<HomePage />}></Route>
