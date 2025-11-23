@@ -13,7 +13,7 @@ const AuthContext = createContext<AuthContextType>({
 
 export const useAuth = () => useContext(AuthContext);
 
-export const AuthContextProvicer = ({
+export const AuthContextProvider = ({
   children,
 }: {
   children: React.ReactNode;

@@ -12,7 +12,7 @@ import ArchivedPage from "./pages/ArchivedPage";
 import RecordDetailPage from "./pages/RecordDetailPage";
 import { AlertContextProvider } from "./context/AlertContext";
 import ProtectedRoute from "./components/route/ProtectedRoute";
-import { AuthContextProvicer } from "./context/AuthContext";
+import { AuthContextProvider } from "./context/AuthContext";
 import LoginRoute from "./components/route/LoginRoute";
 
 const App = () => {
@@ -20,7 +20,7 @@ const App = () => {
     <ThemeContextProvider>
       <SidebarContextProvider>
         <AlertContextProvider>
-          <AuthContextProvicer>
+          <AuthContextProvider>
             <BrowserRouter>
               <Routes>
                 <Route element={<LoginRoute />}>
@@ -48,7 +48,7 @@ const App = () => {
                 </Route>
               </Routes>
             </BrowserRouter>
-          </AuthContextProvicer>
+          </AuthContextProvider>
         </AlertContextProvider>
       </SidebarContextProvider>
     </ThemeContextProvider>
