@@ -1,6 +1,6 @@
 import { Modal } from "react-bootstrap";
 import type { RecordBatch } from "../../types/record/recordBatch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toDate } from "../../utility/toDateConverter";
 import { useAlert } from "../../hook/useAlert";
 import { editRecordBatch } from "../../services/record/editRecordBatch";
@@ -32,7 +32,7 @@ const EditRecordBatchModal = ({
       return;
     }
 
-    const newData = data;
+    const newData = {...data};
 
     newData.endDate = e.endDate;
     newData.startDate = e.startDate;

@@ -14,7 +14,8 @@ const FormSchema = yup.object({
   endDate: yup
     .date()
     .max(new Date(), "Future date is not allowed.")
-    .required("End date is required."),
+    .required("End date is required.")
+    .min(yup.ref('startDate'), 'End date must be on or after start date.'),
 });
 
 interface FormValues {
@@ -30,8 +31,8 @@ interface Props {
   disable?: boolean;
 }
 
-const RecordBatchForm = ({ onSumbit, onCancel, value, disable }: Props) => {
-  const { register, handleSubmit, formState, setValue, control } = useForm({
+const RecordBatchForm = ({ onSumbit: onSubmit, onCancel, value, disable }: Props) => {
+  const { register, handleSubmit, formState, setValue, control ,setError} = useForm({
     resolver: yupResolver(FormSchema),
   });
   const { errors } = formState;
@@ -45,7 +46,7 @@ const RecordBatchForm = ({ onSumbit, onCancel, value, disable }: Props) => {
   }, [value]);
 
   return (
-    <Form onSubmit={handleSubmit(onSumbit)}>
+    <Form onSubmit={handleSubmit(onSubmit)}>
       <Form.Group className="mb-3" controlId="name">
         <Form.Label>Name</Form.Label>
         <Form.Control type="text" {...register("name")} disabled={disable} />
