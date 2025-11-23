@@ -6,9 +6,9 @@ const data: RecordBatch = {
   name: "Batch A",
   recordCount: 20,
   status: "processing",
-  startDate: "2025-03-12",
-  endDate: "2025-03-18",
-  dateCreated: "2025-03-10",
+  startDate: new Date("2025-03-12"),
+  endDate: new Date("2025-03-18"),
+  dateCreated: new Date("2025-03-10"),
 };
 
 export async function fetchRecordBatchById(id: string) {

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Button, Form, Modal } from "react-bootstrap";
-import LoadingButton from "../../components/LoadingButton";
+import { Modal } from "react-bootstrap";
 import { toDate } from "../../utility/toDateConverter";
 import { createRecordBatch } from "../../services/record/createRecordBatch";
 import { importRecordBatchFromHR } from "../../services/record/importRecordBatchFromHR";
 import { useAlert } from "../../hook/useAlert";
+import RecordBatchForm from "./RecordBatchForm";
 
 interface Props {
   type: "create" | "import";
@@ -19,39 +19,25 @@ const AddRecordBatchModal = ({
   onClose,
   type,
 }: Props) => {
-  const [name, setName] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const heading = type === "create" ? "Create Records" : "Import Records";
-  const mainButtonLabel = type === "create" ? "Create" : "Import";
   const {showAlert} = useAlert();
 
-  const handleSave = async () => {
+  const handleSave = async (e: any) => {
     if (isLoading === true) return;
     setIsLoading(true);
 
-    if (toDate(startDate) > toDate(endDate)) {
+    if (toDate(e.startDate) > toDate(e.endDate)) {
       showAlert("Start date should be earlier than end date.");
       setIsLoading(false);
       return;
     }
 
     const parameters = {
-      name: name,
-      startDate: toDate(startDate),
-      endDate: toDate(endDate),
+      name: e.name,
+      startDate: e.startDate,
+      endDate: e.endDate,
     };
-
-    if (
-      parameters.name.length == 0 ||
-      isNaN(parameters.startDate.getDate()) ||
-      isNaN(parameters.endDate.getDate())
-    ) {
-      showAlert('Invalid input.')
-      setIsLoading(false);
-      return;
-    }
 
     const result =
       type === "create"
@@ -63,7 +49,7 @@ const AddRecordBatchModal = ({
       if (onSuccessfulSave) onSuccessfulSave();
       setIsLoading(false);
     } else {
-      showAlert('Unable to create record batch.')
+      showAlert('Unable to create record batch.');
       setIsLoading(false);
     }
   };
@@ -75,45 +61,8 @@ const AddRecordBatchModal = ({
           <div className="fw-bold fs-4">{heading}</div>
         </Modal.Header>
         <Modal.Body>
-          <Form.Group className="mb-3" controlId="name">
-            <Form.Label>Name</Form.Label>
-            <Form.Control
-              required
-              type="text"
-              placeholder="Input name here."
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </Form.Group>
-          <Form.Group className="mb-3" controlId="startDate">
-            <Form.Label>Start Date Cycle</Form.Label>
-            <Form.Control
-              required
-              type="date"
-              placeholder="Input name here."
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-            />
-          </Form.Group>
-          <Form.Group className="mb-3" controlId="endDate">
-            <Form.Label>End Date Cycle</Form.Label>
-            <Form.Control
-              required
-              type="date"
-              placeholder="Input name here."
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-            />
-          </Form.Group>
+          <RecordBatchForm onSumbit={handleSave} onCancel={onClose} disable={isLoading}></RecordBatchForm>
         </Modal.Body>
-        <Modal.Footer>
-          <LoadingButton isLoading={isLoading} onClick={handleSave}>
-            {mainButtonLabel}
-          </LoadingButton>
-          <Button variant="secondary" onClick={onClose}>
-            Close
-          </Button>
-        </Modal.Footer>
       </Modal>
     </>
   );

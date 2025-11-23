@@ -5,7 +5,7 @@ import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMess
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import RecordBatchInfo from "../record/RecordBatchInfo";
 import { Button } from "react-bootstrap";
-import EditRechordBatchModal from "./EditRechordBatchModal";
+import EditRecordBatchModal from "./EditRecordBatch";
 import RecordTable from "../record/RecordTable";
 import LoadingButton from "../../components/LoadingButton";
 import { importRecordBatchToLedger } from "../../services/record/importRecordBatchToLedger";
@@ -69,12 +69,12 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
       )}
       {!isLoading && !isError && (
         <>
-          <EditRechordBatchModal
+          <EditRecordBatchModal
             data={recordBatch}
             show={showEditModal}
             onSuccessfulSave={() => fecthApi()}
             onClose={() => setShowEditModal(false)}
-          ></EditRechordBatchModal>
+          ></EditRecordBatchModal>
           <h4>Record Batch Information</h4>
           <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <div className="d-flex mt-3 justify-content-end gap-3">

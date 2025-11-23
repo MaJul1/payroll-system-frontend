@@ -3,7 +3,7 @@ export interface RecordBatch {
   name: string;
   status: 'processing' | 'added'
   recordCount: number;
-  startDate: string;
-  endDate: string;
-  dateCreated: string;
+  startDate: Date;
+  endDate: Date;
+  dateCreated: Date;
 }
