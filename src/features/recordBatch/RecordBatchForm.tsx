@@ -6,7 +6,7 @@ import type { RecordBatch } from "../../types/record/recordBatch";
 import { useEffect } from "react";
 
 const FormSchema = yup.object({
-  name: yup.string().required("Name is required"),
+  name: yup.string().min(3, 'Type at least 3 characters.').required("Name is required"),
   startDate: yup
     .date()
     .max(new Date(), "Future date is not allowed.")
