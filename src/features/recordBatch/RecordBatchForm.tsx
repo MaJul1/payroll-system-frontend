@@ -1,6 +1,6 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Form } from "react-bootstrap";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
 import type { RecordBatch } from "../../types/record/recordBatch";
 import { useEffect } from "react";
@@ -24,25 +24,25 @@ interface FormValues {
 }
 
 interface Props {
-  onSumbit: (e: FormValues) => void
-  onCancel?: () => void
-  value?: RecordBatch
-  disable?: boolean
+  onSumbit: (e: FormValues) => void;
+  onCancel?: () => void;
+  value?: RecordBatch;
+  disable?: boolean;
 }
 
-const RecordBatchForm = ({ onSumbit, onCancel, value, disable}: Props) => {
-  const { register, handleSubmit, formState, setValue} = useForm({
+const RecordBatchForm = ({ onSumbit, onCancel, value, disable }: Props) => {
+  const { register, handleSubmit, formState, setValue, control } = useForm({
     resolver: yupResolver(FormSchema),
   });
   const { errors } = formState;
 
   useEffect(() => {
     if (value) {
-      setValue('name', value.name);
-      setValue('startDate', value.startDate);
-      setValue('endDate', value.endDate);
+      setValue("name", value.name);
+      setValue("startDate", value.startDate);
+      setValue("endDate", value.endDate);
     }
-  }, [value])
+  }, [value]);
 
   return (
     <Form onSubmit={handleSubmit(onSumbit)}>
@@ -53,19 +53,45 @@ const RecordBatchForm = ({ onSumbit, onCancel, value, disable}: Props) => {
       </Form.Group>
       <Form.Group className="mb-3" controlId="startDate">
         <Form.Label>Start Date Cycle</Form.Label>
-        <Form.Control type="date" {...register("startDate")} disabled={disable} />
-        <Form.Text className="text-danger">{errors.startDate?.message}</Form.Text>
+        <Controller
+          name="startDate"
+          control={control}
+          render={({ field }) => (
+            <Form.Control
+              type="date"
+              value={field.value ? field.value.toISOString().split("T")[0] : ""}
+              onChange={(e) => field.onChange(new Date(e.target.value))}
+              disabled={disable}
+            ></Form.Control>
+          )}
+        ></Controller>
+        <Form.Text className="text-danger">
+          {errors.startDate?.message}
+        </Form.Text>
       </Form.Group>
       <Form.Group className="mb-3" controlId="endDate">
         <Form.Label>End Date Cycle</Form.Label>
-        <Form.Control type="date" {...register("endDate")} disabled={disable} />
+        <Controller
+          name="endDate"
+          control={control}
+          render={({ field }) => (
+            <Form.Control
+              type="date"
+              value={field.value ? field.value.toISOString().split("T")[0] : ""}
+              onChange={(e) => field.onChange(new Date(e.target.value))}
+              disabled = {disable}
+            ></Form.Control>
+          )}
+        ></Controller>
         <Form.Text className="text-danger">{errors.endDate?.message}</Form.Text>
       </Form.Group>
       <div className="d-flex justify-content-end gap-3">
         <Button variant="primary" type="submit" disabled={disable}>
           Save
         </Button>
-        <Button variant="secondary" onClick={onCancel} disabled={disable}>Cancel</Button>
+        <Button variant="secondary" onClick={onCancel} disabled={disable}>
+          Cancel
+        </Button>
       </div>
     </Form>
   );
