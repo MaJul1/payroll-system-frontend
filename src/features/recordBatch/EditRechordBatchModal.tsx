@@ -78,6 +78,7 @@ const EditRechordBatchModal = ({ data, show, onClose, onSuccessfulSave}: Props) 
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
+            
           </Form.Group>
           <Form.Group className="mb-3" controlId="startDate">
             <Form.Label>Start Date Cycle</Form.Label>

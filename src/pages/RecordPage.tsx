@@ -1,4 +1,4 @@
-import RecordBatchTable from "../features/record/RecordBatchTable";
+import RecordBatchTable from "../features/recordBatch/RecordBatchTable";
 import { useSidebar } from "../hook/useSidebar";
 
 const RecordPage = () => {

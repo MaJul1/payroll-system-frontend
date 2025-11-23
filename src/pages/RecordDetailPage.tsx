@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { useSidebar } from "../hook/useSidebar"
 import Back from "../components/Back";
-import RecordBatchManager from "../features/record/RecordBatchManager";
+import RecordBatchManager from "../features/recordBatch/RecordBatchManager";
 
 
 const RecordDetailPage = () => {
