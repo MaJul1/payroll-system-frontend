@@ -8,7 +8,7 @@ import { fetchAllAdjustmentsWithOptions } from "../../services/adjustment/fetchA
 import Search from "../../components/Search";
 import Pagination from "../../components/Pagination";
 import { Button } from "react-bootstrap";
-import AdjustmentFormModal from "./AdjustmentFormModal";
+import AdjustmentModal from "./AdjustmentModal";
 import { deleteAdjustment } from "../../services/adjustment/deleteAdjustment";
 import { useAlert } from "../../hook/useAlert";
 
@@ -82,17 +82,17 @@ const AdjustmentTable = () => {
       {isLoading && !isError && <LoadingFetchingDataMessage />}
       {!isLoading && !isError && (
         <>
-          <AdjustmentFormModal
+          <AdjustmentModal
             show={showEditAdjustmentModal}
             onClose={() => setShowEditAdjustmentModal(false)}
             onSuccessfulSave={() => fetchApi()}
             existingData={toEditAdjustment}
-          ></AdjustmentFormModal>
-          <AdjustmentFormModal
+          ></AdjustmentModal>
+          <AdjustmentModal
             show={showAddAdjustmentModal}
             onClose={() => setShowAddAdjustmentModal(false)}
             onSuccessfulSave={() => fetchApi()}
-          ></AdjustmentFormModal>
+          ></AdjustmentModal>
           <div className="d-flex gap-3">
             <Search
               placeholder="Search id or name here."
