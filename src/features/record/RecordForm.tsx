@@ -16,10 +16,10 @@ const FormSchema = yup.object({
     .string()
     .min(5, "Minimum of 5 characters required.")
     .required("Employee name is required."),
-  hoursGarnered: yup.number().positive("Should be positive number.").required(),
-  overtime: yup.number().positive("Should be positive number.").required(),
-  late: yup.number().positive("Should be positive number.").required(),
-  hourlyRate: yup.number().positive("Should be positive number.").required(),
+  hoursGarnered: yup.number().min(0, "Should be positive number.").required(),
+  overtime: yup.number().min(0, "Should be positive number.").required(),
+  late: yup.number().min(0, "Should be positive number.").required(),
+  hourlyRate: yup.number().min(0, "Should be positive number.").required(),
 });
 
 interface FormValues {
@@ -36,15 +36,17 @@ interface Props {
   onCancel?: () => void;
   value?: Record;
   adjustments?: Adjustment[];
+  disable?: boolean
 }
 
-const RecordForm = ({ onSave, onCancel, value, adjustments }: Props) => {
+const RecordForm = ({ onSave, onCancel, value, adjustments, disable}: Props) => {
   const { register, handleSubmit, setValue, formState } = useForm({
     resolver: yupResolver(FormSchema),
   });
   const [adjustmentsId, setAdjustmentsId] = useState<string[]>(
     value?.adjustmentsId ?? []
   );
+  const { errors } = formState;
 
   const addAdjustmentId = (e: string) => {
     if (adjustmentsId.includes(e)) {
@@ -89,22 +91,30 @@ const RecordForm = ({ onSave, onCancel, value, adjustments }: Props) => {
             <Form.Group>
               <Form.Label>Employee Id</Form.Label>
               <Form.Control
+                disabled={disable}
                 type="text"
                 placeholder=""
                 id="employeeId"
                 {...register("employeeId")}
               ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.employeeId?.message}
+              </Form.Text>
             </Form.Group>
           </div>
           <div className="col">
             <Form.Group>
               <Form.Label>Employee Name</Form.Label>
               <Form.Control
+                disabled={disable}
                 type="text"
                 placeholder=""
                 id="employeeFullName"
                 {...register("employeeFullName")}
               ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.employeeFullName?.message}
+              </Form.Text>
             </Form.Group>
           </div>
         </div>
@@ -113,24 +123,32 @@ const RecordForm = ({ onSave, onCancel, value, adjustments }: Props) => {
             <Form.Group>
               <Form.Label>Hours Garnered</Form.Label>
               <Form.Control
+                disabled={disable}
                 type="number"
                 placeholder=""
                 id="hoursGarnered"
                 {...register("hoursGarnered")}
               ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.hoursGarnered?.message}
+              </Form.Text>
             </Form.Group>
           </div>
           <div className="col">
             <Form.Group>
               <Form.Label>Hourly Rate</Form.Label>
-              <InputGroup className="mb-3">
+              <InputGroup>
                 <InputGroup.Text id="basic-addon1">₱</InputGroup.Text>
                 <Form.Control
+                  disabled={disable}
                   type="number"
                   id="hourlyRate"
                   {...register("hourlyRate")}
                 />
               </InputGroup>
+              <Form.Text className="text-danger">
+                {errors.hourlyRate?.message}
+              </Form.Text>
             </Form.Group>
           </div>
         </div>
@@ -139,22 +157,30 @@ const RecordForm = ({ onSave, onCancel, value, adjustments }: Props) => {
             <Form.Group>
               <Form.Label>Overtime</Form.Label>
               <Form.Control
+                disabled={disable}
                 type="number"
                 placeholder=""
                 id="overtime"
                 {...register("overtime")}
               ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.overtime?.message}
+              </Form.Text>
             </Form.Group>
           </div>
           <div className="col">
             <Form.Group>
               <Form.Label>Late</Form.Label>
               <Form.Control
+                disabled={disable}
                 type="number"
                 placeholder=""
                 id="late"
                 {...register("late")}
               ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.late?.message}
+              </Form.Text>
             </Form.Group>
           </div>
         </div>

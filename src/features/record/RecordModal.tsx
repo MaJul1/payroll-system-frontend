@@ -40,9 +40,7 @@ const RecordModal = ({
     if (isLoading) return;
     setIsLoading(true);
 
-    const result = toModifyRecord
-      ? await editRecord(e)
-      : await createRecord(e);
+    const result = toModifyRecord ? await editRecord(e) : await createRecord(e);
 
     if (result.isSuccessful) {
       setIsLoading(false);
@@ -61,7 +59,13 @@ const RecordModal = ({
           <h4>{toModifyRecord ? "Edit Record" : "Add New Record"}</h4>
         </Modal.Header>
         <Modal.Body>
-          <RecordForm onSave={handleSave} onCancel={onClose} adjustments={adjustments} value={toModifyRecord ?? defaultData}></RecordForm>
+          <RecordForm
+            onSave={handleSave}
+            onCancel={onClose}
+            adjustments={adjustments}
+            value={toModifyRecord ?? defaultData}
+            disable={isLoading}
+          ></RecordForm>
         </Modal.Body>
       </Modal>
     </>
