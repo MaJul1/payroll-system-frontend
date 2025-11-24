@@ -16,10 +16,42 @@ const FormSchema = yup.object({
     .string()
     .min(5, "Minimum of 5 characters required.")
     .required("Employee name is required."),
-  hoursGarnered: yup.number().min(0, "Should be positive number.").required(),
-  overtime: yup.number().min(0, "Should be positive number.").required(),
-  late: yup.number().min(0, "Should be positive number.").required(),
-  hourlyRate: yup.number().min(0, "Should be positive number.").required(),
+  hoursGarnered: yup
+    .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
+    .typeError("Hourly rate must be a number.")
+    .min(0, "Must be >= 0")
+    .required("Hourly rate required"),
+  overtime: yup
+    .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
+    .typeError("Overtiem is required.")
+    .min(0, "Should be positive number.")
+    .required('Overtime is required'),
+  late: yup
+    .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
+    .typeError("Late is reuquired.")
+    .min(0, "Should be positive number.")
+    .required('Late is required.'),
+  hourlyRate: yup
+    .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
+    .typeError("Hourly rate is required.")
+    .min(0, "Should be positive number.")
+    .required("Hourly rate is required"),
 });
 
 interface FormValues {
@@ -36,10 +68,16 @@ interface Props {
   onCancel?: () => void;
   value?: Record;
   adjustments?: Adjustment[];
-  disable?: boolean
+  disable?: boolean;
 }
 
-const RecordForm = ({ onSave, onCancel, value, adjustments, disable}: Props) => {
+const RecordForm = ({
+  onSave,
+  onCancel,
+  value,
+  adjustments,
+  disable,
+}: Props) => {
   const { register, handleSubmit, setValue, formState } = useForm({
     resolver: yupResolver(FormSchema),
   });
@@ -141,7 +179,7 @@ const RecordForm = ({ onSave, onCancel, value, adjustments, disable}: Props) => 
                 <InputGroup.Text id="basic-addon1">₱</InputGroup.Text>
                 <Form.Control
                   disabled={disable}
-                  type="number"
+                  type="decimal"
                   id="hourlyRate"
                   {...register("hourlyRate")}
                 />
