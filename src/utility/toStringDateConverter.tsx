@@ -1,4 +1,4 @@
-export function formatDateString(dateString: string): string {
+export function formatDateString(dateString: Date): string {
   const date = new Date(dateString);
 
   if (isNaN(date.getTime())) {

@@ -27,7 +27,7 @@ const defaultData: Record = {
   adjustmentsId: [],
 };
 
-const WriteRecordModal = ({
+const RecordModal = ({
   show,
   onSuccessfulSave,
   onClose,
@@ -191,4 +191,4 @@ const WriteRecordModal = ({
   );
 };
 
-export default WriteRecordModal;
+export default RecordModal;

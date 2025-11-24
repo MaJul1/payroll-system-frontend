@@ -3,7 +3,7 @@ import type { RecordBatch } from "../../types/record/recordBatch";
 import { fetchRecordBatchById } from "../../services/record/fetchRecordBatchById";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
-import RecordBatchInfo from "../record/RecordBatchInfo";
+import RecordBatchInfo from "./RecordBatchInfo";
 import { Button } from "react-bootstrap";
 import EditRecordBatchModal from "./EditRecordBatch";
 import RecordTable from "../record/RecordTable";
