@@ -1,10 +1,11 @@
 import * as yup from "yup";
 import type { Record } from "../../types/record/record";
-import { Form, InputGroup } from "react-bootstrap";
+import { Button, Form, InputGroup } from "react-bootstrap";
 import AdjustmentDropdowns from "./AdjustmentDropdowns";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { Adjustment } from "../../types/adjustment/adjustment";
 
 const FormSchema = yup.object({
   employeeId: yup
@@ -28,20 +29,22 @@ interface FormValues {
   overtime: number;
   late: number;
   hourlyRate: number;
-  adjustmentsId: string[];
 }
 
 interface Props {
-  onSave: (e: FormValues) => void;
-  onCancel: () => void;
+  onSave?: (e: Record) => void;
+  onCancel?: () => void;
   value?: Record;
+  adjustments?: Adjustment[];
 }
 
-const RecordForm = ({onSave, onCancel, value}: Props) => {
-  const { register, handleSubmit } = useForm({
+const RecordForm = ({ onSave, onCancel, value, adjustments }: Props) => {
+  const { register, handleSubmit, setValue, formState } = useForm({
     resolver: yupResolver(FormSchema),
   });
-  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(value?.adjustmentsId ?? []);
+  const [adjustmentsId, setAdjustmentsId] = useState<string[]>(
+    value?.adjustmentsId ?? []
+  );
 
   const addAdjustmentId = (e: string) => {
     if (adjustmentsId.includes(e)) {
@@ -51,9 +54,36 @@ const RecordForm = ({onSave, onCancel, value}: Props) => {
     }
   };
 
+  const onSubmit = (e: FormValues) => {
+    const record: Record = {
+      id: value?.id ?? "",
+      employeeId: e.employeeId,
+      employeeFullName: e.employeeFullName,
+      hoursGarnered: e.hoursGarnered,
+      overtime: e.overtime,
+      late: e.late,
+      hourlyRate: e.hourlyRate,
+      adjustmentsId: adjustmentsId,
+    };
+
+    if (onSave) onSave(record);
+  };
+
+  useEffect(() => {
+    if (value) {
+      setValue("employeeFullName", value.employeeFullName);
+      setValue("employeeId", value.employeeId);
+      setValue("hourlyRate", value.hourlyRate);
+      setValue("hoursGarnered", value.hoursGarnered);
+      setValue("late", value.late);
+      setValue("overtime", value.overtime);
+      setAdjustmentsId(value.adjustmentsId);
+    }
+  }, [value]);
+
   return (
     <>
-      <Form>
+      <Form onSubmit={handleSubmit(onSubmit)}>
         <div className="row">
           <div className="col">
             <Form.Group>
@@ -103,6 +133,8 @@ const RecordForm = ({onSave, onCancel, value}: Props) => {
               </InputGroup>
             </Form.Group>
           </div>
+        </div>
+        <div className="row">
           <div className="col">
             <Form.Group>
               <Form.Label>Overtime</Form.Label>
@@ -126,12 +158,22 @@ const RecordForm = ({onSave, onCancel, value}: Props) => {
             </Form.Group>
           </div>
         </div>
+        <div className="d-flex justify-content-between mt-3">
+          <AdjustmentDropdowns
+            adjustments={adjustments ?? []}
+            values={adjustmentsId}
+            handleItemClickedAdjustment={addAdjustmentId}
+          ></AdjustmentDropdowns>
+          <div className="d-flex gap-1">
+            <Button variant="primary" type="submit">
+              Save
+            </Button>
+            <Button variant="secondary" onClick={onCancel}>
+              Cancel
+            </Button>
+          </div>
+        </div>
       </Form>
-      <AdjustmentDropdowns
-        adjustments={adjustments ?? []}
-        values={adjustmentsId}
-        handleItemClickedAdjustment={addAdjustmentId}
-      ></AdjustmentDropdowns>
     </>
   );
 };

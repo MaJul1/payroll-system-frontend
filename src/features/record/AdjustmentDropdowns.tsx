@@ -27,7 +27,7 @@ const AdjustmentDropdowns = ({ adjustments, values, handleItemClickedAdjustment}
 
 
   return (
-    <div className="d-flex gap-3">
+    <div className="d-flex gap-1">
       <MultiSelectDropdown
         buttonLabel={"Set Additionals"}
         options={additionalsOption}
