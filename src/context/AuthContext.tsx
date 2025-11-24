@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { fetchAuthenticate } from "../services/authentication/fetchAuthenticate";
+import { fetchAuthenticate } from "../services/auth/fetchAuthenticate";
 
 interface AuthContextType {
   loading: boolean;

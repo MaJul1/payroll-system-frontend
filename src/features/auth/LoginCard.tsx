@@ -3,7 +3,7 @@ import ThemeTogglerButton from "../../components/theme/ThemeTogglerButton";
 import LoginForm from "./LoginForm";
 import { useState } from "react";
 import LoadingModal from "../../components/LoadingModal";
-import { requestLogin } from "../../services/authentication/requestLogin";
+import { requestLogin } from "../../services/auth/requestLogin";
 import { useNavigate } from "react-router";
 import { useAlert } from "../../hook/useAlert";
 
