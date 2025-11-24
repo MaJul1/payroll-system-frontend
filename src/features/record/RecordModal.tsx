@@ -47,7 +47,7 @@ const RecordModal = ({
       if (onClose) onClose();
       if (onSuccessfulSave) onSuccessfulSave();
     } else {
-      showAlert("Unable to create new record.");
+      showAlert("Unable to save record.");
       setIsLoading(false);
     }
   };

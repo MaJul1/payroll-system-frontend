@@ -6,9 +6,10 @@ interface Props {
   adjustments: Adjustment[];
   values: string[];
   handleItemClickedAdjustment: (e: string) => void
+  disable?: boolean;
 }
 
-const AdjustmentDropdowns = ({ adjustments, values, handleItemClickedAdjustment}: Props) => {
+const AdjustmentDropdowns = ({ adjustments, values, handleItemClickedAdjustment, disable}: Props) => {
   const additionalsOption: SelectOption[] =
     adjustments
       ?.filter((e) => e.type === "additional")
@@ -33,12 +34,14 @@ const AdjustmentDropdowns = ({ adjustments, values, handleItemClickedAdjustment}
         options={additionalsOption}
         values={values}
         onItemClicked={handleItemClickedAdjustment}
+        disable={disable}
       ></MultiSelectDropdown>
       <MultiSelectDropdown
         buttonLabel={"Set Deductions"}
         options={deductionOptions}
         values={values}
         onItemClicked={handleItemClickedAdjustment}
+        disable={disable}
       ></MultiSelectDropdown>
     </div>
   );

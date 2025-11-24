@@ -6,6 +6,7 @@ interface Props {
   options: SelectOption[];
   values: string[];
   onItemClicked: (e: string) => void;
+  disable?: boolean
 }
 
 const MultiSelectDropdown = ({
@@ -13,11 +14,12 @@ const MultiSelectDropdown = ({
   options,
   values,
   onItemClicked,
+  disable
 }: Props) => {
   return (
     <>
       <Dropdown autoClose={"outside"}>
-        <Dropdown.Toggle variant="primary" id="dropdown-basic">
+        <Dropdown.Toggle variant="primary" id="dropdown-basic" disabled={disable}>
           {buttonLabel}
         </Dropdown.Toggle>
 
