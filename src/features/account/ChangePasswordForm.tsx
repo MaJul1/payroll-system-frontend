@@ -1,68 +1,76 @@
-import { useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Form } from "react-bootstrap";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+
+const FormSchema = yup.object({
+  newPassword: yup.string().min(8, 'New Password must be atleast 8 characters.').max(64,'New password must be at most 64 characters.').required("New password is required."),
+  currentPassword: yup.string().required("Current password is required."),
+});
+
+interface FormValue {
+  newPassword: string;
+  currentPassword: string;
+}
 
 interface Props {
-  onSave?: (e: string) => void;
+  onSave?: (newPassowrd: string, currentPassword: string) => void;
   onCancel?: () => void;
   disable?: boolean;
 }
 
 const ChangePasswordForm = ({ onSave, onCancel, disable }: Props) => {
-  const [newPassword, setNewPassword] = useState("");
-  const [error, setError] = useState("");
+  const { register, handleSubmit, formState } = useForm({
+    resolver: yupResolver(FormSchema),
+  });
 
-  const handleSave = () => {
-    if (newPassword.length === 0) {
-      setError("Password is required.");
-      return;
-    }
+  const { errors } = formState;
 
-    if (newPassword.length < 8) {
-      setError("Password length should be at least 8 characters long.");
-      return;
-    }
-
-    if (newPassword.length > 64) {
-      setError(
-        "Password length should not be greater than 64 characters long."
-      );
-      return;
-    }
-
-    if (onSave) onSave(newPassword);
+  const handleSave = (e: FormValue) => {
+    if (onSave) onSave(e.newPassword, e.currentPassword);
   };
 
   const handleCancel = () => {
-    setNewPassword("");
-    setError("");
     if (onCancel) onCancel();
   };
 
   return (
     <>
-      <Form.Group className="mb-3">
-        <Form.Label>New Password</Form.Label>
-        <Form.Control
-          type="text"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
+      <Form onSubmit={handleSubmit(handleSave)}>
+        <Form.Group className="mb-3">
+          <Form.Label>Current Password</Form.Label>
+          <Form.Control
+            type="text"
+            {...register("currentPassword")}
+            disabled={disable}
+          ></Form.Control>
+          <Form.Text className="text-danger">
+            {errors.currentPassword?.message}
+          </Form.Text>
+        </Form.Group>
+        <Form.Group className="mb-3">
+          <Form.Label>New Password</Form.Label>
+          <Form.Control
+            type="text"
+            {...register("newPassword")}
+            disabled={disable}
+          ></Form.Control>
+          <Form.Text className="text-danger">
+            {errors.newPassword?.message}
+          </Form.Text>
+        </Form.Group>
+        <Button
+          variant="primary"
+          type="submit"
           disabled={disable}
-        ></Form.Control>
-        <Form.Text className="text-danger">
-          {!(error === "" || error === null) && error}
-        </Form.Text>
-      </Form.Group>
-      <Button
-        variant="primary"
-        onClick={handleSave}
-        disabled={disable}
-        className="me-1"
-      >
-        Save
-      </Button>
-      <Button variant="secondary" onClick={handleCancel} disabled={disable}>
-        Cancel
-      </Button>
+          className="me-1"
+        >
+          Save
+        </Button>
+        <Button variant="secondary" onClick={handleCancel} disabled={disable}>
+          Cancel
+        </Button>
+      </Form>
     </>
   );
 };
