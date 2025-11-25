@@ -1,5 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button, Form } from "react-bootstrap";
+import { Button, Form, InputGroup } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import type { Adjustment } from "../../types/adjustment/adjustment";
@@ -13,6 +13,10 @@ const FormSchema = yup.object({
     .required("Name is required."),
   amount: yup
     .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
     .min(0, "Should be a positive number")
     .required("Amount is required."),
   percentageByBasePay: yup
@@ -60,16 +64,16 @@ const AdjustmentForm = ({ onSave, onCancel, value, disable }: Props) => {
 
   useEffect(() => {
     if (value) {
-      setValue('amount', value.amount);
-      setValue('name', value.name);
-      setValue('percentageByBasePay', value.percentageByBasePay);
-      setValue('type', value.type);
+      setValue("amount", value.amount);
+      setValue("name", value.name);
+      setValue("percentageByBasePay", value.percentageByBasePay);
+      setValue("type", value.type);
     }
-  }, [value])
+  }, [value]);
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <Form.Group>
+      <Form.Group className="mb-2">
         <Form.Label>Name</Form.Label>
         <Form.Control
           id="name"
@@ -80,7 +84,15 @@ const AdjustmentForm = ({ onSave, onCancel, value, disable }: Props) => {
         ></Form.Control>
         <Form.Text className="text-danger">{errors.name?.message}</Form.Text>
       </Form.Group>
-      <Form.Group>
+      <Form.Group className="mb-2">
+        <Form.Label>Type</Form.Label>
+        <Form.Select {...register("type")} disabled={disable}>
+          <option value="additional">Additional</option>
+          <option value="deduction">Deduction</option>
+        </Form.Select>
+        <Form.Text className="text-danger">{errors.type?.message}</Form.Text>
+      </Form.Group>
+      <Form.Group className="mb-2">
         <Form.Label>Fix Amount</Form.Label>
         <Form.Control
           id="amount"
@@ -88,29 +100,27 @@ const AdjustmentForm = ({ onSave, onCancel, value, disable }: Props) => {
           placeholder="Enter amount here"
           {...register("amount")}
           disabled={disable}
+          min={0}
         ></Form.Control>
         <Form.Text className="text-danger">{errors.amount?.message}</Form.Text>
       </Form.Group>
-      <Form.Group>
+      <Form.Group className="mb-2">
         <Form.Label>Precentage</Form.Label>
-        <Form.Control
-          id="percentageByBasePay"
-          type="number"
-          placeholder="Enter percentage here"
-          {...register("percentageByBasePay")}
-          disabled={disable}
-        ></Form.Control>
+        <InputGroup>
+          <InputGroup.Text>%</InputGroup.Text>
+          <Form.Control
+            id="percentageByBasePay"
+            type="decimal"
+            placeholder="Enter percentage here"
+            {...register("percentageByBasePay")}
+            disabled={disable}
+            max={100}
+            min={0}
+          ></Form.Control>
+        </InputGroup>
         <Form.Text className="text-danger">
           {errors.percentageByBasePay?.message}
         </Form.Text>
-      </Form.Group>
-      <Form.Group>
-        <Form.Label>Type</Form.Label>
-        <Form.Select {...register("type")} disabled={disable}>
-          <option value="additional">Additional</option>
-          <option value="deduction">Deduction</option>
-        </Form.Select>
-        <Form.Text className="text-danger">{errors.type?.message}</Form.Text>
       </Form.Group>
       <div className="d-flex mt-3 gap-1">
         <Button variant="primary" type="submit" disabled={disable}>
