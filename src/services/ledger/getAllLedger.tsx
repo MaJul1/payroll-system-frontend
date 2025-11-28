@@ -20,7 +20,8 @@ type GetLedgerReturn = {
 export async function GetLedger(options: GetLedgerOptions = {}) {
   const url = new URL(baseUrl + 'api/private/ledger/get-all-ledgers');
   url.searchParams.set('Search', options.search ?? '');
-  url.searchParams.set('Page', options.page?.toString() ?? '1')
+  url.searchParams.set('Page', options.page?.toString() ?? '1');
+  url.searchParams.set('IsArchived', options.archived ? 'true' : 'false');
 
   const urlString = url.toString();
   const token = localStorage.getItem('JwtKey');
@@ -44,12 +45,6 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
   }).catch(error => {
     result.error = error;
   });
-
-  return result;
-
-
-
-  await new Promise((r) => setTimeout(r, 400));
 
   return result;
 }
