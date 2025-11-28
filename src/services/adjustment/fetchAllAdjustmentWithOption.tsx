@@ -40,7 +40,6 @@ export async function fetchAllAdjustmentsWithOptions(
       },
     })
     .then((response) => {
-      console.log(response.data);
       result.isSuccessful = true;
       (result.value.page = option.page ?? 1),
         (result.value.maximumPage = response.data.totalPage),
