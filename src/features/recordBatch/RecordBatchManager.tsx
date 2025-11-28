@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RecordBatch } from "../../types/record/recordBatch";
-import { fetchRecordBatchById } from "../../services/record/fetchRecordBatchById";
+import { fetchRecordBatchById } from "../../services/recordBatch/fetchRecordBatchById";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import RecordBatchInfo from "./RecordBatchInfo";
@@ -8,7 +8,7 @@ import { Button } from "react-bootstrap";
 import EditRecordBatchModal from "./EditRecordBatch";
 import RecordTable from "../record/RecordTable";
 import LoadingButton from "../../components/LoadingButton";
-import { importRecordBatchToLedger } from "../../services/record/importRecordBatchToLedger";
+import { importRecordBatchToLedger } from "../../services/recordBatch/importRecordBatchToLedger";
 import { useNavigate } from "react-router";
 import { useAlert } from "../../hook/useAlert";
 

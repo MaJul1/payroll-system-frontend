@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Modal } from "react-bootstrap";
 import { toDate } from "../../utility/toDateConverter";
-import { createRecordBatch } from "../../services/record/createRecordBatch";
-import { importRecordBatchFromHR } from "../../services/record/importRecordBatchFromHR";
+import { createRecordBatch } from "../../services/recordBatch/createRecordBatch";
+import { importRecordBatchFromHR } from "../../services/recordBatch/importRecordBatchFromHR";
 import { useAlert } from "../../hook/useAlert";
 import RecordBatchForm from "./RecordBatchForm";
 

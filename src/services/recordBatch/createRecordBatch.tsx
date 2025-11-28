@@ -1,5 +1,5 @@
 import type { ApiResponse } from "../../types/api/apiResponse";
-import type { AddRecordBatchOption } from "./type";
+import type { AddRecordBatchOption } from "../record/type";
 
 export async function createRecordBatch(option: AddRecordBatchOption){
   console.log('Creating record batch.')

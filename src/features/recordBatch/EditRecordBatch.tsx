@@ -3,7 +3,7 @@ import type { RecordBatch } from "../../types/record/recordBatch";
 import { useState } from "react";
 import { toDate } from "../../utility/toDateConverter";
 import { useAlert } from "../../hook/useAlert";
-import { editRecordBatch } from "../../services/record/editRecordBatch";
+import { editRecordBatch } from "../../services/recordBatch/editRecordBatch";
 import RecordBatchForm from "./RecordBatchForm";
 
 interface Props {
