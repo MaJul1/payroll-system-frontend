@@ -3,8 +3,8 @@ export interface Ledger {
   employeeId: string;
   fullName: string;
   grossPay: number;
-  additional: number;
-  deduction: number;
+  additions: number;
+  deductions: number;
   netPay: number;
   startDate: string;
   endDate: string;

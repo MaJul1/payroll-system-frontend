@@ -75,11 +75,11 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
           <div className="row">
             <Form.Group className="mb-3 col">
               <Form.Label>Additional</Form.Label>
-              <Form.Control value={data.additional} disabled />
+              <Form.Control value={data.additions} disabled />
             </Form.Group>
             <Form.Group className="mb-3 col">
               <Form.Label>Deduction</Form.Label>
-              <Form.Control value={data.deduction} disabled />
+              <Form.Control value={data.deductions} disabled />
             </Form.Group>
           </div>
           <div className="row">
