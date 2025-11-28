@@ -4,13 +4,11 @@ import LoginForm from "./LoginForm";
 import { useState } from "react";
 import LoadingModal from "../../components/LoadingModal";
 import { requestLogin } from "../../services/auth/requestLogin";
-import { useNavigate } from "react-router";
 import { useAlert } from "../../hook/useAlert";
 
 const LoginCard = () => {
   const [isLoading, setIsLoading] = useState(false);
   const {showAlert} = useAlert();
-  const navigate = useNavigate();
 
   const handleSubmit = async (e: any) => {
     setIsLoading(true);
@@ -19,7 +17,7 @@ const LoginCard = () => {
 
     if (result.isSuccessful) {
       setIsLoading(false);
-      navigate('/');
+      window.location.href = '/';
     } else {
       setIsLoading(false);
       showAlert('Unable to log in.');
