@@ -6,7 +6,7 @@ import type { Record } from "../../types/record/record";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import Pagination from "../../components/Pagination";
-import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsByRecortBatchId";
+import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordByBatchId";
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import RecordModal from "./RecordModal";
@@ -65,9 +65,15 @@ const RecordTable = ({ recordBatchId }: Props) => {
     setIsLoading(true);
     setIsError(false);
 
+    const paramenter = {
+      page: currentPage,
+      search: searchText,
+      batchId: recordBatchId
+    }
+
     const [fetchRecordsResult, fetchAdjustmentOptionsResult] =
       await Promise.all([
-        fetchRecordsByRecordBatchId(recordBatchId),
+        fetchRecordsByRecordBatchId(paramenter),
         fetchAllAdjustments(),
       ]);
 

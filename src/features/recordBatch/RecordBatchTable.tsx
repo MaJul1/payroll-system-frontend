@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Search from "../../components/Search";
 import Select from "../../components/Select";
 import type { RecordBatch } from "../../types/record/recordBatch";
-import { fetchAllRecordBatch } from "../../services/record/fetchAllRecordBatch";
+import { fetchAllRecordBatch } from "../../services/recordBatch/fetchAllRecordBatch";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import type { ColumnType } from "../../components/Table";

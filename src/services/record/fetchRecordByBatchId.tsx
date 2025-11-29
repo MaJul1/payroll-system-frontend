@@ -7,6 +7,12 @@ type ReturnType = {
   record: Record[];
 }
 
+type Parameter = {
+  page: number;
+  search: string;
+  batchId: string;
+}
+
 export const records: Record[] = [
   {
     id: "rec-001",
@@ -61,7 +67,7 @@ export const records: Record[] = [
 ];
 
 
-export async function fetchRecordsByRecordBatchId(recordBatchId: string) {
+export async function fetchRecordsByRecordBatchId(options: Parameter) {
   await new Promise(r => setTimeout(r, 450));
 
   const result: ApiResponse<ReturnType> = {
