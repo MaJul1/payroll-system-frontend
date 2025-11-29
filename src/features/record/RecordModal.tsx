@@ -13,6 +13,7 @@ interface Props {
   onClose?: () => void;
   adjustments?: Adjustment[];
   toModifyRecord?: Record;
+  batchId: string;
 }
 
 const defaultData: Record = {
@@ -32,6 +33,7 @@ const RecordModal = ({
   onClose,
   adjustments,
   toModifyRecord,
+  batchId
 }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const { showAlert } = useAlert();
@@ -40,7 +42,10 @@ const RecordModal = ({
     if (isLoading) return;
     setIsLoading(true);
 
-    const result = toModifyRecord ? await editRecord(e) : await createRecord(e);
+    const result = toModifyRecord ? await editRecord(e) : await createRecord({
+      batchId: batchId,
+      record: e
+    });
 
     if (result.isSuccessful) {
       setIsLoading(false);

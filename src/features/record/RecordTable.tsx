@@ -17,7 +17,7 @@ interface Props {
 }
 
 const RecordTable = ({ recordBatchId }: Props) => {
-  const {showAlert} = useAlert();
+  const { showAlert } = useAlert();
   const [recordsData, setRecordsData] = useState<Record[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
@@ -45,8 +45,8 @@ const RecordTable = ({ recordBatchId }: Props) => {
       if (result.isSuccessful) {
         fetchApi();
       } else {
-       setIsLoading(false); 
-       showAlert('Unable to delete record.')
+        setIsLoading(false);
+        showAlert("Unable to delete record.");
       }
     }
   };
@@ -68,8 +68,8 @@ const RecordTable = ({ recordBatchId }: Props) => {
     const paramenter = {
       page: currentPage,
       search: searchText,
-      batchId: recordBatchId
-    }
+      batchId: recordBatchId,
+    };
 
     const [fetchRecordsResult, fetchAdjustmentOptionsResult] =
       await Promise.all([
@@ -102,6 +102,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
       {!isLoading && !isError && (
         <>
           <RecordModal
+            batchId={recordBatchId}
             show={showEditRecordModal}
             adjustments={adjustments}
             onClose={() => setShowEditRecordModal(false)}
@@ -109,6 +110,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
             toModifyRecord={toEditRecord}
           ></RecordModal>
           <RecordModal
+            batchId={recordBatchId}
             show={showAddRecordModal}
             adjustments={adjustments}
             onClose={() => setShowAddRecordModal(false)}

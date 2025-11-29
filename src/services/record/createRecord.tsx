@@ -1,9 +1,14 @@
 import type { ApiResponse } from "../../types/api/apiResponse";
 import type { Record } from "../../types/record/record";
 
-export async  function createRecord(record: Record) {
+type Parameter = {
+  batchId: string;
+  record: Record;
+}
+
+export async  function createRecord(option: Parameter) {
   console.log('Creating new record');
-  console.log(record);
+  console.log(option);
   
   await new Promise(r => setTimeout(r, 2000));
 
