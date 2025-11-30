@@ -1,7 +1,7 @@
 export interface Record {
   id: string;
   employeeId: string;
-  employeeFullName: string;
+  fullName: string;
   hoursGarnered: number;
   overtime: number;
   late: number;

@@ -10,6 +10,7 @@ type Parameter = {
 };
 
 export async function createRecord(option: Parameter) {
+  console.log(option.batchId);
   const url = baseUrl + "api/private/record/create-record";
   let result: ApiResponse<undefined> = {
     isSuccessful: false,
@@ -18,12 +19,13 @@ export async function createRecord(option: Parameter) {
 
   await axios.post(url, {
     employeeId: option.record.employeeId,
-    fullName: option.record.employeeFullName,
+    fullName: option.record.fullName,
     hoursGarnered: option.record.hoursGarnered,
     late: option.record.late,
     overtime: option.record.overtime,
     hourlyRate: option.record.hourlyRate,
-    recordBatchId: option.batchId
+    recordBatchId: option.batchId,
+    adjustmentId: option.record.adjustmentsId
   }, {
     headers: {
       Authorization: 'Bearer ' + getJwtToken(),
@@ -31,6 +33,7 @@ export async function createRecord(option: Parameter) {
   }).then(() => {
     result.isSuccessful = true;
   }).catch(error => {
+    console.error(error);
     result.error = error;
   });
 

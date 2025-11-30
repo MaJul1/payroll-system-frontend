@@ -98,7 +98,7 @@ const RecordForm = ({
     const record: Record = {
       id: value?.id ?? "",
       employeeId: e.employeeId,
-      employeeFullName: e.employeeFullName,
+      fullName: e.employeeFullName,
       hoursGarnered: e.hoursGarnered,
       overtime: e.overtime,
       late: e.late,
@@ -111,7 +111,7 @@ const RecordForm = ({
 
   useEffect(() => {
     if (value) {
-      setValue("employeeFullName", value.employeeFullName);
+      setValue("employeeFullName", value.fullName);
       setValue("employeeId", value.employeeId);
       setValue("hourlyRate", value.hourlyRate);
       setValue("hoursGarnered", value.hoursGarnered);

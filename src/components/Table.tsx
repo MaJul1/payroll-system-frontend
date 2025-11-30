@@ -48,7 +48,7 @@ const Table = ({
           </tr>
         </thead>
         <tbody>
-          {data.length == 0 && (
+          {data == undefined || data.length == 0 && (
             <tr>
               <td colSpan={columns.length} className="text-center">
                 No data found

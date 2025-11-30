@@ -19,7 +19,7 @@ interface Props {
 const defaultData: Record = {
   id: "",
   employeeId: "",
-  employeeFullName: "",
+  fullName: "",
   hoursGarnered: 0,
   overtime: 0,
   late: 0,

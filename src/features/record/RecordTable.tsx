@@ -6,7 +6,7 @@ import type { Record } from "../../types/record/record";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import Pagination from "../../components/Pagination";
-import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordByBatchId";
+import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsByBatchId";
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import RecordModal from "./RecordModal";
@@ -54,7 +54,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
     { key: "employeeId", label: "Employee Id" },
-    { key: "employeeFullName", label: "Full Name" },
+    { key: "fullName", label: "Full Name" },
     { key: "hoursGarnered", label: "Hours Garnered" },
     { key: "overtime", label: "Overtime" },
     { key: "late", label: "Late" },

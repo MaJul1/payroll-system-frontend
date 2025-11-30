@@ -41,15 +41,13 @@ export async function fetchRecodBatchById(id: string) {
     .then((response) => {
       result.isSuccessful = true;
       result.value = {
-        ...result.value,
-        id: response.data.dto.id,
-        name: response.data.dto.name,
-        startDate: response.data.dto.startDate,
-        endDate: response.data.dto.endDate,
-        dateCreated: response.data.dto.dateCreated, // double-check if this is really correct
-        status: response.data.dto.status === 1 ? 'added' : 'processing',
-        recordCount: response.data.recordCount
+        ...response.data,
+        status: response.data.status == 1 ? 'added' : 'processing'
       };
     })
-    .catch();
+    .catch(error => {
+      result.error = error;
+    });
+
+    return result;
 }
