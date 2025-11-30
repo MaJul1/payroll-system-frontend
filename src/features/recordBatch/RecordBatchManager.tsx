@@ -45,7 +45,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
 
   const handleImportToLedgerClick = async () => {
     if (
-      recordBatch.status !== "added" &&
+      recordBatch.status !== 'processing' &&
       !confirm(
         "This batch is already added to ledger. Are you sure you want to add it again?"
       )
