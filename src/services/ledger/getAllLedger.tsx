@@ -2,6 +2,7 @@ import axios from "axios";
 import type { ApiResponse } from "../../types/api/apiResponse";
 import type { Ledger } from "../../types/ledger/ledgerType";
 import { baseUrl } from "../baseUrl";
+import { getJwtToken } from "../getJwtToken";
 
 interface GetLedgerOptions {
   page?: number;
@@ -24,7 +25,7 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
   url.searchParams.set('IsArchived', options.archived ? 'true' : 'false');
 
   const urlString = url.toString();
-  const token = localStorage.getItem('JwtKey');
+  const token = localStorage.getItem('JwtToken');
 
 
   let result: ApiResponse<GetLedgerReturn> = {
@@ -34,7 +35,7 @@ export async function GetLedger(options: GetLedgerOptions = {}) {
 
   await axios.get(urlString, {
     headers: {
-      Authorization: `Bearer ${token}`
+      Authorization: 'Bearer ' + getJwtToken()
     }
   }).then(response => {
     console.log(response);
