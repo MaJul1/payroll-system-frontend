@@ -11,7 +11,7 @@ const data: RecordBatch = {
   dateCreated: new Date("2025-03-10"),
 };
 
-export async function fetchRecordBatchById(id: string) {
+export async function fetchRecodBatchById(id: string) {
   await new Promise(r => setTimeout(r, 400));
 
   const result: ApiResponse<RecordBatch> = {

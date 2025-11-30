@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RecordBatch } from "../../types/record/recordBatch";
-import { fetchRecordBatchById } from "../../services/recordBatch/fetchRecordBatchById";
+import { fetchRecodBatchById } from "../../services/recordBatch/fetchRecordBatchById";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import RecordBatchInfo from "./RecordBatchInfo";
@@ -31,7 +31,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
     setIsLoading(true);
     setIsError(false);
 
-    const result = await fetchRecordBatchById(id);
+    const result = await fetchRecodBatchById(id);
 
     if (result.isSuccessful) {
       setRecordBatch(result.value);
