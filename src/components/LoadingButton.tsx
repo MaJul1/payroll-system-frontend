@@ -4,9 +4,10 @@ interface Props {
   children?: React.ReactNode;
   isLoading?: boolean;
   onClick?: () => void;
+  variant?: 'primary' | 'danger'
 }
 
-const LoadingButton = ({ children, isLoading, onClick }: Props) => {
+const LoadingButton = ({ children, isLoading, onClick, variant }: Props) => {
   const content = isLoading ? (
     <Spinner animation="border" role="status" size="sm" />
   ) : (
@@ -14,7 +15,7 @@ const LoadingButton = ({ children, isLoading, onClick }: Props) => {
   );
 
   return (
-    <Button variant="primary" onClick={onClick}>
+    <Button variant={variant ?? 'primary'} onClick={onClick}>
       {content}
     </Button>
   );
