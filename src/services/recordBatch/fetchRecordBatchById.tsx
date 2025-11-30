@@ -15,34 +15,41 @@ const data: RecordBatch = {
 };
 
 export async function fetchRecodBatchById(id: string) {
-    // "dto": {
-    // "id": 0,
-    // "name": "string",
-    // "startDate": "2025-11-30",
-    // "endDate": "2025-11-30",
-    // "dateCreated": "2025-11-30"
+  // "dto": {
+  // "id": 0,
+  // "name": "string",
+  // "startDate": "2025-11-30",
+  // "endDate": "2025-11-30",
+  // "dateCreated": "2025-11-30"
 
-  const url = new URL(baseUrl + 'api/private/record-batch/get-record-batch-by-id');
-  url.searchParams.set('RecordBatchId', id);
+  const url = new URL(
+    baseUrl + "api/private/record-batch/get-record-batch-by-id"
+  );
+  url.searchParams.set("RecordBatchId", id);  
 
   let result: ApiResponse<RecordBatch> = {
     isSuccessful: false,
-    value: {} as RecordBatch
-  }
+    value: {} as RecordBatch,
+  };
 
-  await axios.get(url.toString(), {
-    headers: {
-      Authorization: 'Bearer ' + getJwtToken(),
-    }
-  }).then(
-    response => {
+  await axios
+    .get(url.toString(), {
+      headers: {
+        Authorization: "Bearer " + getJwtToken(),
+      },
+    })
+    .then((response) => {
       result.isSuccessful = true;
-      result.value.id = response.data.dto.id;
-      result.value.name = response.data.dto.name;
-      result.value.startDate = response.data.dto.startDate;
-      result.value.endDate = response.data.dto.endDate;
-      result.value.dateCreated = response.data.dto.startDate;
-      result.value.recordCount = response.data.recordCount;
-    }
-  ).catch();
+      result.value = {
+        ...result.value,
+        id: response.data.dto.id,
+        name: response.data.dto.name,
+        startDate: response.data.dto.startDate,
+        endDate: response.data.dto.endDate,
+        dateCreated: response.data.dto.dateCreated, // double-check if this is really correct
+        status: response.data.dto.status === 1 ? 'added' : 'processing',
+        recordCount: response.data.recordCount
+      };
+    })
+    .catch();
 }

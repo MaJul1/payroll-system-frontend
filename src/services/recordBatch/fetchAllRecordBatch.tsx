@@ -35,8 +35,12 @@ export async function fetchAllRecordBatch(option: GetRecordBatchOption = {}) {
     }
   }).then(
     response => {
+      console.log(result);
       result.isSuccessful = true;
-      result.value = response.data;
+      result.value = {
+        ...response.data,
+        record: response.data.record.map(mapRecordBatch),
+      }
     }
   ).catch( error => {
     result.error = error;
@@ -44,3 +48,8 @@ export async function fetchAllRecordBatch(option: GetRecordBatchOption = {}) {
 
   return result;
 }
+
+const mapRecordBatch = (rb: any): RecordBatch => ({
+  ...rb,
+  status: rb.status === 1 ? 'added' : 'processing'
+});
