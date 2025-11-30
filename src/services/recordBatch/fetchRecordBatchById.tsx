@@ -1,5 +1,8 @@
+import axios from "axios";
 import type { ApiResponse } from "../../types/api/apiResponse";
 import type { RecordBatch } from "../../types/record/recordBatch";
+import { baseUrl } from "../baseUrl";
+import { getJwtToken } from "../getJwtToken";
 
 const data: RecordBatch = {
   id: "a9d3f1b2",
@@ -12,12 +15,34 @@ const data: RecordBatch = {
 };
 
 export async function fetchRecodBatchById(id: string) {
-  await new Promise(r => setTimeout(r, 400));
+    // "dto": {
+    // "id": 0,
+    // "name": "string",
+    // "startDate": "2025-11-30",
+    // "endDate": "2025-11-30",
+    // "dateCreated": "2025-11-30"
 
-  const result: ApiResponse<RecordBatch> = {
-    isSuccessful: true,
-    value: data
+  const url = new URL(baseUrl + 'api/private/record-batch/get-record-batch-by-id');
+  url.searchParams.set('RecordBatchId', id);
+
+  let result: ApiResponse<RecordBatch> = {
+    isSuccessful: false,
+    value: {} as RecordBatch
   }
 
-  return result;
+  await axios.get(url.toString(), {
+    headers: {
+      Authorization: 'Bearer ' + getJwtToken(),
+    }
+  }).then(
+    response => {
+      result.isSuccessful = true;
+      result.value.id = response.data.dto.id;
+      result.value.name = response.data.dto.name;
+      result.value.startDate = response.data.dto.startDate;
+      result.value.endDate = response.data.dto.endDate;
+      result.value.dateCreated = response.data.dto.startDate;
+      result.value.recordCount = response.data.recordCount;
+    }
+  ).catch();
 }
