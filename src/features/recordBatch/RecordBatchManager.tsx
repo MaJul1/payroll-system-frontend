@@ -5,7 +5,6 @@ import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMess
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import RecordBatchInfo from "./RecordBatchInfo";
 import { Button } from "react-bootstrap";
-import EditRecordBatchModal from "./EditRecordBatch";
 import RecordTable from "../record/RecordTable";
 import LoadingButton from "../../components/LoadingButton";
 import { importRecordBatchToLedger } from "../../services/recordBatch/importRecordBatchToLedger";
@@ -24,7 +23,6 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
   const [isLoadingImport, setIsLoadingImport] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-  const [showEditModal, setShowEditModal] = useState(false);
   const {showAlert} = useAlert();
 
   const fecthApi = async () => {
@@ -69,19 +67,10 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
       )}
       {!isLoading && !isError && (
         <>
-          <EditRecordBatchModal
-            data={recordBatch}
-            show={showEditModal}
-            onSuccessfulSave={() => fecthApi()}
-            onClose={() => setShowEditModal(false)}
-          ></EditRecordBatchModal>
           <h4>Record Batch Information</h4>
           <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <div className="d-flex mt-3 justify-content-end gap-3">
             <LoadingButton isLoading={isLoadingImport} onClick={handleImportToLedgerClick}>Import to Ledger</LoadingButton>
-            <Button variant="primary" onClick={() => setShowEditModal(true)}>
-              Edit Information
-            </Button>
           </div>
           <hr />
           <h4>Records</h4>

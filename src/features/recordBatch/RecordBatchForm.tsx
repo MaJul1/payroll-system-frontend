@@ -6,7 +6,10 @@ import type { RecordBatch } from "../../types/record/recordBatch";
 import { useEffect } from "react";
 
 const FormSchema = yup.object({
-  name: yup.string().min(3, 'Type at least 3 characters.').required("Name is required"),
+  name: yup
+    .string()
+    .min(3, "Type at least 3 characters.")
+    .required("Name is required"),
   startDate: yup
     .date()
     .max(new Date(), "Future date is not allowed.")
@@ -15,7 +18,7 @@ const FormSchema = yup.object({
     .date()
     .max(new Date(), "Future date is not allowed.")
     .required("End date is required.")
-    .min(yup.ref('startDate'), 'End date must be on or after start date.'),
+    .min(yup.ref("startDate"), "End date must be on or after start date."),
 });
 
 interface FormValues {
@@ -27,23 +30,18 @@ interface FormValues {
 interface Props {
   onSumbit: (e: FormValues) => void;
   onCancel?: () => void;
-  value?: RecordBatch;
   disable?: boolean;
 }
 
-const RecordBatchForm = ({ onSumbit: onSubmit, onCancel, value, disable }: Props) => {
-  const { register, handleSubmit, formState, setValue, control} = useForm({
+const RecordBatchForm = ({
+  onSumbit: onSubmit,
+  onCancel,
+  disable,
+}: Props) => {
+  const { register, handleSubmit, formState, control } = useForm({
     resolver: yupResolver(FormSchema),
   });
   const { errors } = formState;
-
-  useEffect(() => {
-    if (value) {
-      setValue("name", value.name);
-      setValue("startDate", value.startDate);
-      setValue("endDate", value.endDate);
-    }
-  }, [value]);
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
@@ -80,7 +78,7 @@ const RecordBatchForm = ({ onSumbit: onSubmit, onCancel, value, disable }: Props
               type="date"
               value={field.value ? field.value.toISOString().split("T")[0] : ""}
               onChange={(e) => field.onChange(new Date(e.target.value))}
-              disabled = {disable}
+              disabled={disable}
             ></Form.Control>
           )}
         ></Controller>

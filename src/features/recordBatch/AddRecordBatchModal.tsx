@@ -39,6 +39,8 @@ const AddRecordBatchModal = ({
       endDate: e.endDate,
     };
 
+    console.log('Creating Record Batch' + parameters);
+
     const result =
       type === "create"
         ? await createRecordBatch(parameters)

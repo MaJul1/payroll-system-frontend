@@ -22,6 +22,7 @@ export async function fetchRecodBatchById(id: string) {
       },
     })
     .then((response) => {
+      console.log(response);
       result.isSuccessful = true;
       result.value = {
         ...response.data,
