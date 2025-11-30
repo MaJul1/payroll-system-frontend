@@ -71,6 +71,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
           <RecordBatchInfo data={recordBatch}></RecordBatchInfo>
           <div className="d-flex mt-3 justify-content-end gap-3">
             <LoadingButton isLoading={isLoadingImport} onClick={handleImportToLedgerClick}>Import to Ledger</LoadingButton>
+            <Button variant="danger">Delete Record Batch</Button>
           </div>
           <hr />
           <h4>Records</h4>

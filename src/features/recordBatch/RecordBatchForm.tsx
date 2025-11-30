@@ -2,8 +2,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Form } from "react-bootstrap";
 import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
-import type { RecordBatch } from "../../types/record/recordBatch";
-import { useEffect } from "react";
 
 const FormSchema = yup.object({
   name: yup
