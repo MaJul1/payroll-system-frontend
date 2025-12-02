@@ -32,13 +32,13 @@ const RecordBatchInfo = ({ data }: Props) => {
       <div className="row">
         <div className="col-lg">
           <Form.Group className="mb-3" controlId="startDate">
-            <Form.Label>Start Date Cycle</Form.Label>
+            <Form.Label>Start Date Cutoff</Form.Label>
             <Form.Control type="text" value={formatDateString(data.startDate)} disabled />
           </Form.Group>
         </div>
         <div className="col-lg">
           <Form.Group className="mb-3" controlId="endDate">
-            <Form.Label>End Date Cycle</Form.Label>
+            <Form.Label>End Date Cutoff</Form.Label>
             <Form.Control type="text" value={formatDateString(data.endDate)} disabled />
           </Form.Group>
         </div>

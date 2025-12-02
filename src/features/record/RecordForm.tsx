@@ -227,13 +227,12 @@ const RecordForm = ({
             adjustments={adjustments ?? []}
             values={adjustmentsId}
             handleItemClickedAdjustment={addAdjustmentId}
-            disable={disable}
           ></AdjustmentDropdowns>
           <div className="d-flex gap-1">
-            <Button variant="primary" type="submit" disabled={disable}>
+            <Button variant="primary" type="submit">
               Save
             </Button>
-            <Button variant="secondary" onClick={onCancel} disabled={disable}>
+            <Button variant="secondary" onClick={onCancel}>
               Cancel
             </Button>
           </div>

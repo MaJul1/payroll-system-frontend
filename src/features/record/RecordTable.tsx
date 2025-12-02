@@ -10,14 +10,11 @@ import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsB
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import RecordModal from "./RecordModal";
-import { deleteRecordById } from "../../services/record/deleteRecordById";
-import { useAlert } from "../../hook/useAlert";
 interface Props {
   recordBatchId: string;
 }
 
 const RecordTable = ({ recordBatchId }: Props) => {
-  const { showAlert } = useAlert();
   const [recordsData, setRecordsData] = useState<Record[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
@@ -37,28 +34,15 @@ const RecordTable = ({ recordBatchId }: Props) => {
     setShowEditRecordModal(true);
   };
 
-  const handleDeleteRecord = async (e: Record) => {
-    if (confirm("Are you sure you want to deleted this record?")) {
-      setIsLoading(true);
-      const result = await deleteRecordById(e.id);
-
-      if (result.isSuccessful) {
-        fetchApi();
-      } else {
-        setIsLoading(false);
-        showAlert("Unable to delete record.");
-      }
-    }
-  };
-
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
     { key: "employeeId", label: "Employee Id" },
     { key: "fullName", label: "Full Name" },
-    { key: "hoursGarnered", label: "Hours Garnered" },
+    { key: "hoursGarnered", label: "Accumulated Hours" },
     { key: "overtime", label: "Overtime" },
     { key: "late", label: "Late" },
-    { key: "hourlyRate", label: "Hourly Rate" },
+    { key: "hourlyRate", label: "Rate" },    
+    { key: "holiday", label: "Holiday" },
   ];
 
   const fetchApi = async () => {
@@ -138,7 +122,6 @@ const RecordTable = ({ recordBatchId }: Props) => {
             keyField="id"
             data={recordsData}
             onRowEdit={handleEditRecord}
-            onRowDelete={handleDeleteRecord}
           ></Table>
           <div className="d-flex justify-content-end">
             <Pagination

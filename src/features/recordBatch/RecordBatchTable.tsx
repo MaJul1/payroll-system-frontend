@@ -50,8 +50,7 @@ const RecordBatchTable = () => {
     { key: "id", label: "Id" },
     { key: "name", label: "Name" },
     { key: "recordCount", label: "Record Count" },
-    { key: "status", label: "Status" },
-    { key: "dateCreated", label: "Creation Date" },
+    { key: "status", label: "Status" }
   ];
 
   const fetchApi = async () => {

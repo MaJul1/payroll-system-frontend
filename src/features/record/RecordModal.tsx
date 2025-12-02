@@ -69,7 +69,7 @@ const RecordModal = ({
             onCancel={onClose}
             adjustments={adjustments}
             value={toModifyRecord ?? defaultData}
-            disable={isLoading}
+            disable={true}
           ></RecordForm>
         </Modal.Body>
       </Modal>
