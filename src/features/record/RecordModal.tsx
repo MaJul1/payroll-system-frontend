@@ -23,6 +23,7 @@ const defaultData: Record = {
   hoursGarnered: 0,
   overtime: 0,
   late: 0,
+  holiday: 0,
   hourlyRate: 0,
   adjustmentsId: [],
 };
@@ -69,7 +70,7 @@ const RecordModal = ({
             onCancel={onClose}
             adjustments={adjustments}
             value={toModifyRecord ?? defaultData}
-            disable={true}
+            disable={isLoading}
           ></RecordForm>
         </Modal.Body>
       </Modal>

@@ -33,7 +33,7 @@ const FormSchema = yup.object({
     })
     .typeError("Overtiem is required.")
     .min(0, "Should be positive number.")
-    .required('Overtime is required'),
+    .required("Overtime is required"),
   late: yup
     .number()
     .transform((v, ov) => {
@@ -42,7 +42,7 @@ const FormSchema = yup.object({
     })
     .typeError("Late is reuquired.")
     .min(0, "Should be positive number.")
-    .required('Late is required.'),
+    .required("Late is required."),
   hourlyRate: yup
     .number()
     .transform((v, ov) => {
@@ -52,6 +52,15 @@ const FormSchema = yup.object({
     .typeError("Hourly rate is required.")
     .min(0, "Should be positive number.")
     .required("Hourly rate is required"),
+  holiday: yup
+    .number()
+    .transform((v, ov) => {
+      if (ov === "" || ov === null) return undefined;
+      return Number.isNaN(v) ? undefined : v;
+    })
+    .typeError("Late is reuquired.")
+    .min(0, "Should be positive number.")
+    .required("Late is required."),
 });
 
 interface FormValues {
@@ -60,6 +69,7 @@ interface FormValues {
   hoursGarnered: number;
   overtime: number;
   late: number;
+  holiday: number;
   hourlyRate: number;
 }
 
@@ -103,6 +113,7 @@ const RecordForm = ({
       overtime: e.overtime,
       late: e.late,
       hourlyRate: e.hourlyRate,
+      holiday: e.holiday,
       adjustmentsId: adjustmentsId,
     };
 
@@ -117,6 +128,7 @@ const RecordForm = ({
       setValue("hoursGarnered", value.hoursGarnered);
       setValue("late", value.late);
       setValue("overtime", value.overtime);
+      setValue("holiday", value.holiday);
       setAdjustmentsId(value.adjustmentsId);
     }
   }, [value]);
@@ -129,7 +141,7 @@ const RecordForm = ({
             <Form.Group>
               <Form.Label>Employee Id</Form.Label>
               <Form.Control
-                disabled={disable}
+                disabled={true}
                 type="text"
                 placeholder=""
                 id="employeeId"
@@ -144,7 +156,7 @@ const RecordForm = ({
             <Form.Group>
               <Form.Label>Employee Name</Form.Label>
               <Form.Control
-                disabled={disable}
+                disabled={true}
                 type="text"
                 placeholder=""
                 id="employeeFullName"
@@ -161,7 +173,7 @@ const RecordForm = ({
             <Form.Group>
               <Form.Label>Hours Garnered</Form.Label>
               <Form.Control
-                disabled={disable}
+                disabled={true}
                 type="number"
                 placeholder=""
                 id="hoursGarnered"
@@ -178,7 +190,7 @@ const RecordForm = ({
               <InputGroup>
                 <InputGroup.Text id="basic-addon1">₱</InputGroup.Text>
                 <Form.Control
-                  disabled={disable}
+                  disabled={true}
                   type="decimal"
                   id="hourlyRate"
                   {...register("hourlyRate")}
@@ -195,7 +207,7 @@ const RecordForm = ({
             <Form.Group>
               <Form.Label>Overtime</Form.Label>
               <Form.Control
-                disabled={disable}
+                disabled={true}
                 type="number"
                 placeholder=""
                 id="overtime"
@@ -210,7 +222,7 @@ const RecordForm = ({
             <Form.Group>
               <Form.Label>Late</Form.Label>
               <Form.Control
-                disabled={disable}
+                disabled={true}
                 type="number"
                 placeholder=""
                 id="late"
@@ -221,18 +233,34 @@ const RecordForm = ({
               </Form.Text>
             </Form.Group>
           </div>
+          <div className="col">
+            <Form.Group>
+              <Form.Label>Holiday</Form.Label>
+              <Form.Control
+                disabled={true}
+                type="number"
+                placeholder=""
+                id="holiday"
+                {...register("holiday")}
+              ></Form.Control>
+              <Form.Text className="text-danger">
+                {errors.holiday?.message}
+              </Form.Text>
+            </Form.Group>
+          </div>
         </div>
         <div className="d-flex justify-content-between mt-3">
           <AdjustmentDropdowns
+            disable={disable}
             adjustments={adjustments ?? []}
             values={adjustmentsId}
             handleItemClickedAdjustment={addAdjustmentId}
           ></AdjustmentDropdowns>
           <div className="d-flex gap-1">
-            <Button variant="primary" type="submit">
+            <Button variant="primary" type="submit" disabled={disable}>
               Save
             </Button>
-            <Button variant="secondary" onClick={onCancel}>
+            <Button variant="secondary" onClick={onCancel} disabled={disable}>
               Cancel
             </Button>
           </div>

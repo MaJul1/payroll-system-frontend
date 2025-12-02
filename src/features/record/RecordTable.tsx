@@ -29,7 +29,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
 
   const [showEditRecordModal, setShowEditRecordModal] = useState(false);
   const [toEditRecord, setToEditRecord] = useState<Record>();
-  const handleEditRecord = (e: Record) => {
+  const handleRowClick = (e: Record) => {
     setToEditRecord(e);
     setShowEditRecordModal(true);
   };
@@ -108,20 +108,12 @@ const RecordTable = ({ recordBatchId }: Props) => {
                 placeholder="Search id, employee name, or employee id here."
               ></Search>
             </div>
-            <div>
-              <Button
-                variant="primary"
-                onClick={() => setShowAddRecordModal(true)}
-              >
-                Add
-              </Button>
-            </div>
           </div>
           <Table
             columns={columns}
             keyField="id"
             data={recordsData}
-            onRowEdit={handleEditRecord}
+            onRowClick={handleRowClick}
           ></Table>
           <div className="d-flex justify-content-end">
             <Pagination

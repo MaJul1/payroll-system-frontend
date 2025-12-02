@@ -99,7 +99,7 @@ const RecordInfo = ({ recordBatchId: id }: Props) => {
               isLoading={isLoadingImport}
               onClick={handleImportToLedgerClick}
             >
-              Import to Ledger
+              Process and Add to Ledger
             </LoadingButton>
             <LoadingButton
               isLoading={isLoadingDelete}

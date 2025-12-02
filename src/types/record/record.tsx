@@ -6,5 +6,6 @@ export interface Record {
   overtime: number;
   late: number;
   hourlyRate: number;
+  holiday: number;
   adjustmentsId: string[];
 };
