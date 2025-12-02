@@ -97,8 +97,8 @@ const LedgerTable = ({ archived = false }: Props) => {
             data={mapAndFormatToPeso(data, [
               "grossPay",
               "netPay",
-              "additions",
-              "deductions",
+              "totalAdditions",
+              "totalDeductions",
             ])}
             keyField={"id"}
             onRowClick={handleOnView}

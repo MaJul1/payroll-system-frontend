@@ -1,10 +1,12 @@
-import { Button, Form, Modal } from "react-bootstrap";
+import { Button, Form, Modal, Table } from "react-bootstrap";
 import type { Ledger } from "../../types/ledger/ledgerType";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
 import { requestArchiveLedgerById } from "../../services/ledger/requestArchiveLedgerById";
 import { requestUnarchiveLedgerById } from "../../services/ledger/requestUnarchiveLedgerById";
 import { useAlert } from "../../hook/useAlert";
+import { formatDateString } from "../../utility/toStringDateConverter";
+import type { ImmutableAdjustments } from "../../types/adjustment/immutableAdjustments";
 
 interface Props {
   data: Ledger;
@@ -15,7 +17,7 @@ interface Props {
 
 const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
-  const {showAlert} = useAlert();
+  const { showAlert } = useAlert();
 
   const handleArchive = async () => {
     if (isLoading) return;
@@ -25,7 +27,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     const result = await requestArchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
-      showAlert('Unable to archive ledger.')
+      showAlert("Unable to archive ledger.");
       return;
     }
 
@@ -42,7 +44,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     const result = await requestUnarchiveLedgerById(data.id);
 
     if (!result.isSuccessful) {
-      showAlert('Unable to unarchive ledger.');
+      showAlert("Unable to unarchive ledger.");
       return;
     }
 
@@ -50,6 +52,15 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
     if (onClose) onClose();
     setIsLoading(false);
   };
+
+  let additionalAdjustments: ImmutableAdjustments[] =
+    data.adjustments === undefined
+      ? []
+      : data.adjustments.filter((i) => i.type == "additional");
+  let deductionAdjustments: ImmutableAdjustments[] =
+    data.adjustments === undefined
+      ? []
+      : data.adjustments.filter((i) => i.type == "deduction");
 
   return (
     <>
@@ -74,38 +85,65 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
           </div>
           <div className="row">
             <Form.Group className="mb-3 col">
-              <Form.Label>Additional</Form.Label>
-              <Form.Control value={data.additions} disabled />
+              <Form.Label>Start Date Cutoff</Form.Label>
+              <Form.Control
+                value={formatDateString(new Date(data.startDate))}
+                disabled
+              />
             </Form.Group>
             <Form.Group className="mb-3 col">
-              <Form.Label>Deduction</Form.Label>
-              <Form.Control value={data.deductions} disabled />
-            </Form.Group>
-          </div>
-          <div className="row">
-            <Form.Group className="mb-3 col">
-              <Form.Label>Gross Pay</Form.Label>
-              <Form.Control value={data.grossPay} disabled />
-            </Form.Group>
-            <Form.Group className="mb-3 col">
-              <Form.Label>Net Pay</Form.Label>
-              <Form.Control value={data.netPay} disabled />
-            </Form.Group>
-          </div>
-          <div className="row">
-            <Form.Group className="mb-3 col">
-              <Form.Label>Start Date Cycle</Form.Label>
-              <Form.Control value={data.startDate} disabled />
-            </Form.Group>
-            <Form.Group className="mb-3 col">
-              <Form.Label>End Date Cycle</Form.Label>
-              <Form.Control value={data.endDate} disabled />
+              <Form.Label>End Date Cutoff</Form.Label>
+              <Form.Control
+                value={formatDateString(new Date(data.endDate))}
+                disabled
+              />
             </Form.Group>
             <Form.Group className="mb-3 col">
               <Form.Label>Date Added</Form.Label>
-              <Form.Control value={data.creationDate} disabled />
+              <Form.Control
+                value={formatDateString(new Date(data.creationDate))}
+                disabled
+              />
             </Form.Group>
           </div>
+          <Table className="mt-5" bordered>
+            <tbody>
+              <tr>
+                <th>Base Pay</th>
+                <th>{data.basePay}</th>
+              </tr>
+              <tr>
+                <th colSpan={2} className="text-center">
+                  Commisions and Bonuses
+                </th>
+              </tr>
+              {additionalAdjustments.map((a) => (
+                <tr>
+                  <td>{a.name}</td>
+                  <td>{a.amount}</td>
+                </tr>
+              ))}
+              <tr>
+                <th>Total Gross Pay</th>
+                <th>{data.grossPay}</th>
+              </tr>
+              <tr>
+                <th colSpan={2} className="text-center">
+                  Deductions
+                </th>
+              </tr>
+              {deductionAdjustments.map((a) => (
+                <tr>
+                  <td>{a.name}</td>
+                  <td>{a.amount}</td>
+                </tr>
+              ))}
+              <tr>
+                <th>Total Net Pay</th>
+                <th>{data.netPay}</th>
+              </tr>
+            </tbody>
+          </Table>
         </Modal.Body>
         <Modal.Footer>
           {data.isArchived && (
