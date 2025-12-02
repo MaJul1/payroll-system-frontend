@@ -1,4 +1,3 @@
-import { Button } from "react-bootstrap";
 import Search from "../../components/Search";
 import Table, { type ColumnType } from "../../components/Table";
 import { useEffect, useState } from "react";

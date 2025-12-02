@@ -101,11 +101,8 @@ const RecordBatchTable = () => {
             <div className="d-flex col-md-10 col-sm-7">
               <div>
                 <div className="me-2 d-flex gap-2">
-                  <Button onClick={handleCreateBatchModalButtonClick}>
-                    Add
-                  </Button>
                   <Button onClick={handleImportBatchModalButtonClick}>
-                    Import
+                    Create
                   </Button>
                 </div>
               </div>

@@ -4,7 +4,6 @@ import { fetchRecodBatchById as fetchRecordBatchById } from "../../services/reco
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import RecordBatchInfo from "./RecordBatchInfo";
-import { Button } from "react-bootstrap";
 import RecordTable from "../record/RecordTable";
 import LoadingButton from "../../components/LoadingButton";
 import { importRecordBatchToLedger } from "../../services/recordBatch/importRecordBatchToLedger";
