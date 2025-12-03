@@ -22,3 +22,32 @@ export interface Employee {
   supervisorId: string | null;
   supervisorName: string | null;
 }
+
+export const defaultEmployee: Employee = {
+  id: "",
+  tinNumber: "",
+  gender: "",
+  contactNumber: "",
+  createdAt: {
+    seconds: Date.now() / 1000,
+    nanoseconds: 0
+  },
+  email: "",
+  employeeType: "",
+  firstName: "",
+  hireDate: {
+    seconds: Date.now() / 1000,
+    nanoseconds: 0
+  },
+  hourlyRate: 0,
+  lastName: "",
+  monthlySalary: 0,
+  pagIbigNumber: "",
+  philHealthNumber: "",
+  phoneNumber: "",
+  position: "",
+  sssNumber: "",
+  status: "",
+  supervisorId: null,
+  supervisorName: null
+};
