@@ -21,6 +21,7 @@ export async function getAttendanceByEmployeeId(employeeId: string): Promise<Api
 
     const records: Attendance[] = snapshot.docs.map(doc => {
       const data = doc.data();
+      console.log(data);
 
       return {
         id: data.id,

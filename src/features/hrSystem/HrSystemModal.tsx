@@ -53,7 +53,6 @@ const HrSystemModal = ({ value, show, onClose }: Props) => {
             <Table bordered>
               <thead>
                 <tr>
-                  <th>Id</th>
                   <th>Date</th>
                   <th>Accumulated Hours</th>
                   <th>Overtime</th>
@@ -62,7 +61,6 @@ const HrSystemModal = ({ value, show, onClose }: Props) => {
               </thead>
               <tbody>
                 {attendance.map((e, indx) => (<tr key={indx}>
-                  <td>{e.id}</td>
                   <td>{formatDateString(firestoreTimestampToDate(e.date))}</td>
                   <td>{Math.round(e.hoursWorked)}</td>
                   <td>{Math.round(e.overtimeHours)}</td>
