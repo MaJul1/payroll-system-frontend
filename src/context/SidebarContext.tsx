@@ -6,7 +6,8 @@ export type SidebarItemTypes =
   | "adjustment"
   | "account"
   | "record"
-  | "archive";
+  | "archive"
+  | "hrsystem";
 
 type SidebarContextType = {
   active?: SidebarItemTypes;

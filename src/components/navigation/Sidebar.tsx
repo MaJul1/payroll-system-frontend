@@ -38,6 +38,10 @@ const Sidebar = ({ show, onClose }: Props) => {
     navigate("/archive");
     if (onClose) onClose();
   };
+  const handleHrSystemClick = () => {
+    navigate("/hr-system");
+    if (onClose) onClose();
+  };
 
   return (
     <>
@@ -66,6 +70,13 @@ const Sidebar = ({ show, onClose }: Props) => {
             text="Ledger"
             active={active === "ledger"}
             onClick={handleLedgerClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="people-fill"
+            text="Human Resource"
+            active={active === "hrsystem"}
+            onClick={handleHrSystemClick}
           ></SidebarItem>
           <SidebarItem
             className="mb-1"

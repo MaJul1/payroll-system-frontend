@@ -13,6 +13,7 @@ import RecordDetailPage from "./pages/RecordDetailPage";
 import { AlertContextProvider } from "./context/AlertContext";
 import ProtectedRoute from "./components/route/ProtectedRoute";
 import { AuthContextProvider } from "./context/AuthContext";
+import HrSystemPage from "./pages/HrSystemPage";
 
 const App = () => {
   return (
@@ -29,6 +30,7 @@ const App = () => {
                     <Route path="/ledger" element={<LedgerPage />}></Route>
                     <Route path="/archive" element={<ArchivedPage />}></Route>
                     <Route path="/record" element={<RecordPage />}></Route>
+                    <Route path="/hr-system" element={<HrSystemPage />}></Route>
                     <Route
                       path="/adjustment"
                       element={<AdjustmentPage />}

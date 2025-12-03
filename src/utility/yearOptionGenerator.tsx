@@ -1,4 +1,4 @@
-import type { SelectOption } from "../components/Select";
+import type { SelectOption } from "../components/type";
 
 export function generateYearOption(earliestYear: number, oldestYear: number) {
   const yearOption : SelectOption[] = [];

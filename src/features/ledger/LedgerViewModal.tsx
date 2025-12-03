@@ -7,6 +7,7 @@ import { requestUnarchiveLedgerById } from "../../services/ledger/requestUnarchi
 import { useAlert } from "../../hook/useAlert";
 import { formatDateString } from "../../utility/toStringDateConverter";
 import type { ImmutableAdjustments } from "../../types/adjustment/immutableAdjustments";
+import { parsePeso, toPeso } from "../../utility/currencyFormatHelper";
 
 interface Props {
   data: Ledger;
@@ -110,7 +111,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
             <tbody>
               <tr>
                 <th>Base Pay</th>
-                <th>{data.basePay}</th>
+                <th>{toPeso(data.basePay)}</th>
               </tr>
               <tr>
                 <th colSpan={2} className="text-center">
@@ -120,7 +121,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
               {additionalAdjustments.map((a) => (
                 <tr>
                   <td>{a.name}</td>
-                  <td>{a.amount}</td>
+                  <td>{toPeso(a.amount)}</td>
                 </tr>
               ))}
               <tr>
@@ -135,7 +136,7 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
               {deductionAdjustments.map((a) => (
                 <tr>
                   <td>{a.name}</td>
-                  <td>{a.amount}</td>
+                  <td>{toPeso(a.amount)}</td>
                 </tr>
               ))}
               <tr>

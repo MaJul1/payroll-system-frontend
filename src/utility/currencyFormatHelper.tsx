@@ -29,3 +29,7 @@ export function parsePeso(value: string): number {
 
   return isNaN(result) ? 0 : result;
 }
+
+export function toPeso(e: number): string {
+  return `₱${Number(e).toFixed(2)}`;
+}
