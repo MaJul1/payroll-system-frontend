@@ -30,6 +30,9 @@ const RecordTable = () => {
   const [showEditRecordModal, setShowEditRecordModal] = useState(false);
   const [toEditRecord, setToEditRecord] = useState<Record>();
 
+  const [isButtonLoading, setIsButtonLoading] = useState(false);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+
   const { showAlert } = useAlert();
 
   const handleRowClick = (e: Record) => {
@@ -38,8 +41,6 @@ const RecordTable = () => {
   };
 
   const navigate = useNavigate();
-
-  const [isButtonLoading, setIsButtonLoading] = useState(false);
 
   const handleClick = async () => {
     if (isButtonLoading) return;
@@ -86,6 +87,7 @@ const RecordTable = () => {
       setRecordsData(fetchRecordsResult.value.record);
       setMaximumPage(fetchRecordsResult.value.maximumPage);
       setAdjustments(fetchAdjustmentOptionsResult.value);
+      setIsButtonDisabled(fetchRecordsResult.value.record.length == 0);
       setIsLoading(false);
     } else {
       setIsError(true);
@@ -125,7 +127,7 @@ const RecordTable = () => {
               ></Search>
             </div>
             <div>
-              <LoadingButton isLoading={isButtonLoading} variant="primary" onClick={handleClick}>
+              <LoadingButton isLoading={isButtonLoading} variant="primary" onClick={handleClick} disable={isButtonDisabled}>
                 Process and Add to Ledger
               </LoadingButton>
             </div>

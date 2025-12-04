@@ -1,3 +1,4 @@
+import NotFound from "./pages/NotFound";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import SidebarContextProvider from "./context/SidebarContext";
 import ThemeContextProvider from "./context/ThemeContext";
@@ -14,6 +15,7 @@ import { AlertContextProvider } from "./context/AlertContext";
 import ProtectedRoute from "./components/route/ProtectedRoute";
 import { AuthContextProvider } from "./context/AuthContext";
 import HrSystemPage from "./pages/HrSystemPage";
+import HrSystemDetailedPage from "./pages/HrSystemDetailedPage";
 
 const App = () => {
   return (
@@ -32,6 +34,10 @@ const App = () => {
                     <Route path="/record" element={<RecordPage />}></Route>
                     <Route path="/hr-system" element={<HrSystemPage />}></Route>
                     <Route
+                      path="/hr-system/:id"
+                      element={<HrSystemDetailedPage />}
+                    ></Route>
+                    <Route
                       path="/adjustment"
                       element={<AdjustmentPage />}
                     ></Route>
@@ -42,6 +48,7 @@ const App = () => {
                     ></Route>
                   </Route>
                 </Route>
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>
           </AuthContextProvider>

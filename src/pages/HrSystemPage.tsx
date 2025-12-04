@@ -2,24 +2,26 @@ import { useEffect, useState } from 'react'
 import { useSidebar } from '../hook/useSidebar'
 import { getAllEmployees } from '../services/integration/employee/getAllEmployee';
 import { Table } from 'react-bootstrap';
-import { defaultEmployee, type Employee } from '../services/integration/types/employees';
+import { type Employee } from '../services/integration/types/employees';
 import LoadingFetchingDataMessage from '../components/LoadingFetchingDataMessage';
 import ErrorFetchingDataMessage from '../components/ErrorFetchingDataMessage';
 import { toPeso } from '../utility/currencyFormatHelper';
-import HrSystemModal from '../features/hrSystem/HrSystemModal';
+import Search from '../components/Search';
+import { useNavigate } from 'react-router';
 
 const HrSystemPage = () => {
   useSidebar('hrsystem');
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const [employee, setEmployee] = useState<Employee[]>([]);
-  const [modalInEmployee, setModalInEmployee] = useState<Employee>(defaultEmployee);
-  const [showModal, setShowModal] = useState(false);
+  const [search, setSearch] = useState('');
+
+  const navigate = useNavigate();
   
   const fetchData = async () => {
     setIsLoading(true);
 
-    const result = await getAllEmployees();
+    const result = await getAllEmployees(search);
 
     if (result.isSuccessful)
     {
@@ -30,23 +32,18 @@ const HrSystemPage = () => {
     }
   }
 
-  const handleRowClick = (e: Employee) => {
-    setModalInEmployee(e);
-    setShowModal(true);
-  } ;
-
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [search]);
 
   return (
     <>
-      <HrSystemModal show={showModal} value={modalInEmployee} onClose={() => setShowModal(false)}></HrSystemModal>
       <h3>Human Resource System Integration</h3>
       <hr />
       <h4>Employees</h4>
       {(isLoading && !isError) && <LoadingFetchingDataMessage></LoadingFetchingDataMessage>}
       {(!isLoading && !isError && <>
+        <Search onSearch={(e) => setSearch(e)} placeholder='Search Id or Employee Name' value={search}></Search>
         <Table bordered hover>
         <thead>
           <tr>
@@ -57,7 +54,8 @@ const HrSystemPage = () => {
           </tr>
         </thead>
         <tbody>
-          {employee.map(e => <tr key={e.id} onClick={() => handleRowClick(e)}>
+          {employee.length === 0 && <tr><td colSpan={4} className='text-center'>No record found.</td></tr>}
+          {employee.map(e => <tr key={e.id} onClick={() => navigate(`/hr-system/${e.id}`)}>
             <td>{e.id}</td>
             <td>{e.firstName + " " + e.lastName}</td>
             <td>{toPeso(e.hourlyRate)}</td>

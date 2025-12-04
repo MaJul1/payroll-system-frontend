@@ -2,8 +2,13 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../hrSystemDb";
 import type { Attendance } from "../types/attendance";
 import type { ApiResponse } from "../../../types/api/apiResponse";
+import { firestoreTimestampToDate } from "../../../utility/firestampFormatConverter";
 
-export async function getAttendanceByEmployeeId(employeeId: string): Promise<ApiResponse<Attendance[]>> {
+export async function getAttendanceByEmployeeId(
+  employeeId: string,
+  startDate?: Date,
+  endDate?: Date
+): Promise<ApiResponse<Attendance[]>> {
   let result: ApiResponse<Attendance[]> = {
     isSuccessful: false,
     value: []
@@ -12,10 +17,7 @@ export async function getAttendanceByEmployeeId(employeeId: string): Promise<Api
   try {
     const attendanceCollection = collection(db, "attendance");
 
-    const q = query(
-      attendanceCollection,
-      where("employeeId", "==", employeeId)
-    );
+    const q = query(attendanceCollection, where("employeeId", "==", employeeId));
 
     const snapshot = await getDocs(q);
 
@@ -39,8 +41,21 @@ export async function getAttendanceByEmployeeId(employeeId: string): Promise<Api
       };
     });
 
+    if (startDate || endDate) {
+      const startTs = startDate ? startDate.getTime() : undefined;
+      const endTs = endDate ? endDate.getTime() : undefined;
+      result.value = records.filter(r => {
+        const d = r.date instanceof Date ? r.date.getTime() : new Date(firestoreTimestampToDate(r.date)).getTime();
+        const afterStart = startTs === undefined || d >= startTs;
+        const beforeEnd = endTs === undefined || d <= endTs;
+        return afterStart && beforeEnd;
+      });
+    }
+
     result.isSuccessful = true;
-    result.value = records;
+    if (!(startDate || endDate)) {
+      result.value = records;
+    }
   } catch (error) {
     console.error("Error fetching attendance by employeeId:", error);
   }
