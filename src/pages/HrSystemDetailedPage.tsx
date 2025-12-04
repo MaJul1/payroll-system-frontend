@@ -9,13 +9,15 @@ import { type Attendance } from "../services/integration/types/attendance";
 import { Button, Form, Modal, Table } from "react-bootstrap";
 import { formatDateString } from "../utility/toStringDateConverter";
 import { firestoreTimestampToDate } from "../utility/firestampFormatConverter";
+import LoadingButton from "../components/LoadingButton";
+import { addRecord } from "../services/record/addRecord";
 
 const HrSystemDetailedPage = () => {
   useSidebar("hrsystem");
 
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-  const [employee, setEmployee] = useState<Employee | null>({} as Employee);
+  const [employee, setEmployee] = useState<Employee>({} as Employee);
 
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [startDate, setStartDate] = useState('');
@@ -25,6 +27,8 @@ const HrSystemDetailedPage = () => {
   const { id } = useParams<{ id: string }>();
   const currentId = id ?? "";
   const navigate = useNavigate();
+
+  const [isAddToRecordLoading, setIsAddToRecordLoading] = useState(false);
 
   const fetchApi = async () => {
     setIsLoading(true);
@@ -43,7 +47,7 @@ const HrSystemDetailedPage = () => {
     );
 
     if (attendanceResponse.isSuccessful) {
-      setEmployee(employeeResponse.value);
+      setEmployee(employeeResponse.value!);
       setAttendance(attendanceResponse.value);
       setIsLoading(false);
     } else {
@@ -71,6 +75,27 @@ const HrSystemDetailedPage = () => {
     }
 
     fetchApi();
+  }
+
+  const hanldeAddToRecord = async () => {
+    if (isAddToRecordLoading) return;
+
+    if (attendance.length == 0) {
+      alert('Atleast one attendance required');
+      setShowFilterModal(false);
+      return;
+    }
+    
+    setIsAddToRecordLoading(true);
+
+    const result = await addRecord(employee, attendance);
+
+    if (result.isSuccessful) {
+      navigate("/record");
+    } else {
+      setIsAddToRecordLoading(false);
+      alert('Unable to add to record.');
+    }
   }
 
   useEffect(() => {
@@ -160,10 +185,10 @@ const HrSystemDetailedPage = () => {
           <div>
             <div className="d-flex mb-3">
               <h3 className="me-auto">Attendance</h3>
-              <Button className="me-2">
+              <LoadingButton onClick={hanldeAddToRecord} isLoading={isAddToRecordLoading}>
                 Add Filtered Attendance to Record
-              </Button>
-              <Button>
+              </LoadingButton>
+              <Button className="ms-3">
                 <i className="bi bi-archive" onClick={() => setShowFilterModal(true)}></i>
               </Button>
             </div>

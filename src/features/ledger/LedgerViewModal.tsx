@@ -1,13 +1,13 @@
 import { Button, Form, Modal, Table } from "react-bootstrap";
 import type { Ledger } from "../../types/ledger/ledgerType";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import LoadingButton from "../../components/LoadingButton";
 import { requestArchiveLedgerById } from "../../services/ledger/requestArchiveLedgerById";
 import { requestUnarchiveLedgerById } from "../../services/ledger/requestUnarchiveLedgerById";
 import { useAlert } from "../../hook/useAlert";
 import { formatDateString } from "../../utility/toStringDateConverter";
 import type { ImmutableAdjustments } from "../../types/adjustment/immutableAdjustments";
-import { parsePeso, toPeso } from "../../utility/currencyFormatHelper";
+import { toPeso } from "../../utility/currencyFormatHelper";
 
 interface Props {
   data: Ledger;
@@ -79,28 +79,14 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
               <Form.Label>Employee ID</Form.Label>
               <Form.Control value={data.employeeId} disabled />
             </Form.Group>
+          </div>
+          <div className="row">
             <Form.Group className="mb-3 col">
               <Form.Label>Employee Name</Form.Label>
               <Form.Control value={data.fullName} disabled />
             </Form.Group>
-          </div>
-          <div className="row">
             <Form.Group className="mb-3 col">
-              <Form.Label>Start Date Cutoff</Form.Label>
-              <Form.Control
-                value={formatDateString(new Date(data.startDate))}
-                disabled
-              />
-            </Form.Group>
-            <Form.Group className="mb-3 col">
-              <Form.Label>End Date Cutoff</Form.Label>
-              <Form.Control
-                value={formatDateString(new Date(data.endDate))}
-                disabled
-              />
-            </Form.Group>
-            <Form.Group className="mb-3 col">
-              <Form.Label>Date Added</Form.Label>
+              <Form.Label>Pay Date</Form.Label>
               <Form.Control
                 value={formatDateString(new Date(data.creationDate))}
                 disabled
