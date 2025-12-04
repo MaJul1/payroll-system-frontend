@@ -35,7 +35,7 @@ const LedgerTable = ({ archived = false }: Props) => {
     { key: "fullName", label: "Full Name" },
     { key: "grossPay", label: "Gross Pay" },
     { key: "netPay", label: "Net Pay" },
-    { key: "creationDate", label: "Date Created" },
+    { key: "creationDate", label: "Pay Date" },
   ];
 
   const fetchApi = async () => {
