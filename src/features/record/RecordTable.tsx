@@ -5,15 +5,16 @@ import type { Record } from "../../types/record/record";
 import LoadingFetchingDataMessage from "../../components/LoadingFetchingDataMessage";
 import ErrorFetchingDataMessage from "../../components/ErrorFetchingDataMessage";
 import Pagination from "../../components/Pagination";
-import { fetchRecordsByRecordBatchId } from "../../services/record/fetchRecordsByBatchId";
 import type { Adjustment } from "../../types/adjustment/adjustment";
 import { fetchAllAdjustments } from "../../services/adjustment/fetchAllAdjustments";
 import RecordModal from "./RecordModal";
-interface Props {
-  recordBatchId: string;
-}
+import { fetchAllRecords } from "../../services/record/fetchAllRecords";
+import LoadingButton from "../../components/LoadingButton";
+import { processAllRecords } from "../../services/record/processRecord";
+import { useNavigate } from "react-router";
+import { useAlert } from "../../hook/useAlert";
 
-const RecordTable = ({ recordBatchId }: Props) => {
+const RecordTable = () => {
   const [recordsData, setRecordsData] = useState<Record[]>([]);
 
   const [isLoading, setIsLoading] = useState(true);
@@ -28,9 +29,31 @@ const RecordTable = ({ recordBatchId }: Props) => {
 
   const [showEditRecordModal, setShowEditRecordModal] = useState(false);
   const [toEditRecord, setToEditRecord] = useState<Record>();
+
+  const { showAlert } = useAlert();
+
   const handleRowClick = (e: Record) => {
     setToEditRecord(e);
     setShowEditRecordModal(true);
+  };
+
+  const navigate = useNavigate();
+
+  const [isButtonLoading, setIsButtonLoading] = useState(false);
+
+  const handleClick = async () => {
+    if (isButtonLoading) return;
+    setIsButtonLoading(true);
+
+    const result = await processAllRecords();
+
+    if (result.isSuccessful) {
+      setIsButtonLoading(false);
+      navigate("/ledger");
+    } else {
+      setIsButtonLoading(false);
+      showAlert("Unable to process records.");
+    }
   };
 
   const columns: ColumnType[] = [
@@ -40,7 +63,7 @@ const RecordTable = ({ recordBatchId }: Props) => {
     { key: "hoursGarnered", label: "Accumulated Hours" },
     { key: "overtime", label: "Overtime" },
     { key: "late", label: "Late" },
-    { key: "hourlyRate", label: "Rate" },    
+    { key: "hourlyRate", label: "Rate" },
     { key: "holiday", label: "Holiday" },
   ];
 
@@ -48,17 +71,13 @@ const RecordTable = ({ recordBatchId }: Props) => {
     setIsLoading(true);
     setIsError(false);
 
-    const paramenter = {
+    const parameter = {
       page: currentPage,
       search: searchText,
-      batchId: recordBatchId,
     };
 
     const [fetchRecordsResult, fetchAdjustmentOptionsResult] =
-      await Promise.all([
-        fetchRecordsByRecordBatchId(paramenter),
-        fetchAllAdjustments(),
-      ]);
+      await Promise.all([fetchAllRecords(parameter), fetchAllAdjustments()]);
 
     if (
       fetchRecordsResult.isSuccessful &&
@@ -85,7 +104,6 @@ const RecordTable = ({ recordBatchId }: Props) => {
       {!isLoading && !isError && (
         <>
           <RecordModal
-            batchId={recordBatchId}
             show={showEditRecordModal}
             adjustments={adjustments}
             onClose={() => setShowEditRecordModal(false)}
@@ -93,19 +111,23 @@ const RecordTable = ({ recordBatchId }: Props) => {
             toModifyRecord={toEditRecord}
           ></RecordModal>
           <RecordModal
-            batchId={recordBatchId}
             show={showAddRecordModal}
             adjustments={adjustments}
             onClose={() => setShowAddRecordModal(false)}
             onSuccessfulSave={() => fetchApi()}
           ></RecordModal>
           <div className="d-flex">
-            <div className="w-100 me-3">
+            <div className="w-75 me-auto">
               <Search
                 value={searchText}
                 onSearch={(e) => setSearchText(e)}
                 placeholder="Search id, employee name, or employee id here."
               ></Search>
+            </div>
+            <div>
+              <LoadingButton isLoading={isButtonLoading} variant="primary" onClick={handleClick}>
+                Process and Add to Ledger
+              </LoadingButton>
             </div>
           </div>
           <Table

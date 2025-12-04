@@ -13,12 +13,10 @@ type ReturnType = {
 type Parameter = {
   page: number;
   search: string;
-  batchId: string;
 }
 
-export async function fetchRecordsByRecordBatchId(options: Parameter) {
-  const url = new URL(baseUrl + 'api/private/record/get-records-by-batch-id');
-  url.searchParams.set('BatchId', options.batchId);
+export async function fetchAllRecords(options: Parameter) {
+  const url = new URL(baseUrl + 'api/private/record/get-all-records');
   url.searchParams.set('PageNumber', options.page.toString());
   url.searchParams.set('Search', options.search);
 

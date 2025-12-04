@@ -2,7 +2,6 @@ import type { Adjustment } from "../../types/adjustment/adjustment";
 import { useState } from "react";
 import type { Record } from "../../types/record/record";
 import { Modal } from "react-bootstrap";
-import { createRecord } from "../../services/record/createRecord";
 import { useAlert } from "../../hook/useAlert";
 import { editRecord } from "../../services/record/editRecord";
 import RecordForm from "./RecordForm";
@@ -13,7 +12,6 @@ interface Props {
   onClose?: () => void;
   adjustments?: Adjustment[];
   toModifyRecord?: Record;
-  batchId: string;
 }
 
 const defaultData: Record = {
@@ -34,7 +32,6 @@ const RecordModal = ({
   onClose,
   adjustments,
   toModifyRecord,
-  batchId
 }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
   const { showAlert } = useAlert();
@@ -43,10 +40,7 @@ const RecordModal = ({
     if (isLoading) return;
     setIsLoading(true);
 
-    const result = toModifyRecord ? await editRecord(e) : await createRecord({
-      batchId: batchId,
-      record: e
-    });
+    const result = await editRecord(e);
 
     if (result.isSuccessful) {
       setIsLoading(false);

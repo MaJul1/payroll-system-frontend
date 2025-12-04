@@ -118,8 +118,8 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
                   Commisions and Bonuses
                 </th>
               </tr>
-              {additionalAdjustments.map((a) => (
-                <tr>
+              {additionalAdjustments.map((a, indx) => (
+                <tr key={indx}>
                   <td>{a.name}</td>
                   <td>{toPeso(a.amount)}</td>
                 </tr>
@@ -133,8 +133,8 @@ const LedgerViewModal = ({ data, show, onClose, onTrigger }: Props) => {
                   Deductions
                 </th>
               </tr>
-              {deductionAdjustments.map((a) => (
-                <tr>
+              {deductionAdjustments.map((a, indx) => (
+                <tr key={indx}>
                   <td>{a.name}</td>
                   <td>{toPeso(a.amount)}</td>
                 </tr>

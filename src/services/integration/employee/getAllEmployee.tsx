@@ -2,22 +2,22 @@ import { collection, getDocs } from "firebase/firestore";
 import type { Employee } from "../types/employees";
 import { db } from "../hrSystemDb";
 import type { ApiResponse } from "../../../types/api/apiResponse";
-export async function getAllEmployees() {
+
+export async function getAllEmployees(searchText?: string): Promise<ApiResponse<Employee[]>> {
   let result: ApiResponse<Employee[]> = {
     isSuccessful: false,
     value: []
-  }
+  };
   
   try {
-    const employeesCollection = collection(db, "employees"); // collection name
+    const employeesCollection = collection(db, "employees");
     const snapshot = await getDocs(employeesCollection);
 
     const employees: Employee[] = snapshot.docs.map(doc => {
-      const data = doc.data();
+      const data = doc.data() as any;
 
-      // Map Firestore data to Employee type
       return {
-        id: data.id,
+        id: data.id ?? doc.id,
         tinNumber: data.tinNumber,
         gender: data.gender,
         contactNumber: data.contactNumber,
@@ -40,8 +40,18 @@ export async function getAllEmployees() {
       };
     });
 
+    const q = (searchText ?? "").trim().toLowerCase();
+
+    const filtered = q
+      ? employees.filter(e => {
+          const fullName = `${e.firstName ?? ""} ${e.lastName ?? ""}`.trim().toLowerCase();
+          const idStr = (e.id ?? "").toString().toLowerCase();
+          return idStr.includes(q) || fullName.includes(q);
+        })
+      : employees;
+
     result.isSuccessful = true;
-    result.value = employees;
+    result.value = filtered;
     return result;
 
   } catch (error) {
