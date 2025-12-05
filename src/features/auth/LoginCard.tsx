@@ -30,7 +30,7 @@ const LoginCard = () => {
       <Card className="shadow-sm mt-5 w-25">
         <Card.Header>
           <div className="d-flex">
-            <div className="fw-bold fs-4 me-auto">Payroll System LogIn</div>
+            <div className="fw-bold fs-4 me-auto">Payroll System Login</div>
             <ThemeTogglerButton></ThemeTogglerButton>
           </div>
         </Card.Header>
