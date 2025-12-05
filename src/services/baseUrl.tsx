@@ -1,1 +1,1 @@
-export const baseUrl = 'https://payroll-system-web-app-dpeudqgff6awhgek.southeastasia-01.azurewebsites.net/';
+export const baseUrl = 'http://localhost:5272/';
