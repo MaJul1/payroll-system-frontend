@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useSidebar } from "../hook/useSidebar";
 import type { Ledger } from "../types/ledger/ledgerType";
 import { GetLedger } from "../services/ledger/getAllLedger";
+import { type Employee } from "../services/integration/types/employees";
+import { getAllEmployees } from "../services/integration/employee/getAllEmployee";
 
 const currency = new Intl.NumberFormat("en-PH", {
   style: "currency",
@@ -19,16 +21,19 @@ const HomePage = () => {
 
   const [state, setState] = useState(initialLoading);
   const [ledgers, setLedgers] = useState<Ledger[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>([]);
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       try {
         const res = await GetLedger({ page: 1, archived: false });
+        const emp = await getAllEmployees();
         if (!mounted) return; 
-        if (res.isSuccessful) {
+        if (res.isSuccessful && emp.isSuccessful) {
           const firstThree = (res.value.record ?? []).slice(0, 20);
           setLedgers(firstThree);
+          setEmployees(emp.value);
           setState({ loading: false, error: "" });
         } else {
           setState({ loading: false, error: "Failed to load ledgers" });
@@ -48,8 +53,7 @@ const HomePage = () => {
   const totalNet = ledgers.reduce((s, l) => s + l.netPay, 0);
   const totalDeductions = ledgers.reduce((s, l) => s + l.totalDeductions, 0);
   const avgBase = totalLedgers ? ledgers.reduce((s, l) => s + l.basePay, 0) / totalLedgers : 0;
-  const periodStart = ledgers[0]?.startDate ?? "-";
-  const periodEnd = ledgers[0]?.endDate ?? "-";
+  const totalNumberOfEmployee = employees.length;
 
   return (
     <div className="container py-4">
@@ -143,11 +147,11 @@ const HomePage = () => {
           <div className="card text-bg-dark h-100">
             <div className="card-body">
               <div className="d-flex align-items-center">
-                <i className="bi bi-calendar-event fs-2 me-3" />
+                <i className="bi bi-people fs-2 me-3" />
                 <div>
-                  <div className="fw-semibold">Period</div>
+                  <div className="fw-semibold">Total Employees</div>
                   <div className="fs-6">
-                    {periodStart} to {periodEnd}
+                    <div className="fs-4">{totalNumberOfEmployee}</div>
                   </div>
                 </div>
               </div>
