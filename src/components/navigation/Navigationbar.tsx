@@ -25,7 +25,7 @@ const Navigationbar = ({ onHamburgerClick }: Props) => {
               href="#"
               onClick={handleHomeClickButton}
             >
-              PAYROLL MANAGEMENT SYSTEM
+              SM PAYROLL MANAGEMENT SYSTEM
             </a>
             <a
               className="fw-bold fs-5 ms-3 text-decoration-none text-body d-block d-sm-none"

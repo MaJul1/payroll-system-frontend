@@ -52,8 +52,8 @@ const Sidebar = ({ show, onClose }: Props) => {
             className="d-flex align-items-center text-decoration-none text-body mb-0"
             onClick={handleHomeClick}
           >
-            <LogoPlaceholder></LogoPlaceholder>
-            <div className="fw-bold fs-5 ms-3">PAYROLL MANAGEMENT SYSTEM</div>
+            <img src="/logo.svg" style={{width: '55px'}} alt="" />
+            <div className="fw-bold fs-5 ms-3">SM PAYROLL MANAGEMENT SYSTEM</div>
           </a>
         </Offcanvas.Header>
         <Offcanvas.Body>
