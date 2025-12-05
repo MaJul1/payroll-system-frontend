@@ -1,35 +1,61 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import NotFound from "./pages/NotFound";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import SidebarContextProvider from "./context/SidebarContext";
+import ThemeContextProvider from "./context/ThemeContext";
+import MainLayout from "./layout/MainLayout";
+import LoginPage from "./pages/LoginPage";
+import HomePage from "./pages/HomePage";
+import LedgerPage from "./pages/LedgerPage";
+import RecordPage from "./pages/RecordPage";
+import AdjustmentPage from "./pages/AdjustmentPage";
+import AccountPage from "./pages/AccountPage";
+import ArchivedPage from "./pages/ArchivedPage";
+import RecordDetailPage from "./pages/RecordDetailPage";
+import { AlertContextProvider } from "./context/AlertContext";
+import ProtectedRoute from "./components/route/ProtectedRoute";
+import { AuthContextProvider } from "./context/AuthContext";
+import HrSystemPage from "./pages/HrSystemPage";
+import HrSystemDetailedPage from "./pages/HrSystemDetailedPage";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <ThemeContextProvider>
+      <SidebarContextProvider>
+        <AlertContextProvider>
+          <AuthContextProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route path="/login" element={<LoginPage></LoginPage>}></Route>
+                <Route element={<ProtectedRoute />}>
+                  <Route element={<MainLayout />}>
+                    <Route path="/" element={<HomePage />}></Route>
+                    <Route path="/ledger" element={<LedgerPage />}></Route>
+                    <Route path="/archive" element={<ArchivedPage />}></Route>
+                    <Route path="/record" element={<RecordPage />}></Route>
+                    <Route path="/hr-system" element={<HrSystemPage />}></Route>
+                    <Route
+                      path="/hr-system/:id"
+                      element={<HrSystemDetailedPage />}
+                    ></Route>
+                    <Route
+                      path="/adjustment"
+                      element={<AdjustmentPage />}
+                    ></Route>
+                    <Route path="/account" element={<AccountPage />}></Route>
+                    <Route
+                      path="/record/:id"
+                      element={<RecordDetailPage />}
+                    ></Route>
+                  </Route>
+                </Route>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </BrowserRouter>
+          </AuthContextProvider>
+        </AlertContextProvider>
+      </SidebarContextProvider>
+    </ThemeContextProvider>
+  );
+};
 
-export default App
+export default App;

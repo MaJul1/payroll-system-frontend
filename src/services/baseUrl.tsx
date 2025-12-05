@@ -1,0 +1,1 @@
+export const baseUrl = 'https://payroll-system-web-app-dpeudqgff6awhgek.southeastasia-01.azurewebsites.net/';
