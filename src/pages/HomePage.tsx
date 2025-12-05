@@ -27,7 +27,7 @@ const HomePage = () => {
         const res = await GetLedger({ page: 1, archived: false });
         if (!mounted) return; 
         if (res.isSuccessful) {
-          const firstThree = (res.value.record ?? []).slice(0, 3);
+          const firstThree = (res.value.record ?? []).slice(0, 20);
           setLedgers(firstThree);
           setState({ loading: false, error: "" });
         } else {
@@ -43,20 +43,17 @@ const HomePage = () => {
     };
   }, []);
 
-  const totalEmployees = ledgers.length;
+  const totalLedgers = ledgers.length;
   const totalGross = ledgers.reduce((s, l) => s + l.grossPay, 0);
   const totalNet = ledgers.reduce((s, l) => s + l.netPay, 0);
   const totalDeductions = ledgers.reduce((s, l) => s + l.totalDeductions, 0);
-  const avgBase = totalEmployees ? ledgers.reduce((s, l) => s + l.basePay, 0) / totalEmployees : 0;
+  const avgBase = totalLedgers ? ledgers.reduce((s, l) => s + l.basePay, 0) / totalLedgers : 0;
   const periodStart = ledgers[0]?.startDate ?? "-";
   const periodEnd = ledgers[0]?.endDate ?? "-";
 
   return (
     <div className="container py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="mb-0">Payroll Analytics</h2>
-        <span className="text-body-secondary">Static snapshot</span>
-      </div>
+      <h3 className="mb-4">Welcome to Payroll Management System</h3>
 
       {state.loading && (
         <div className="d-flex align-items-center mb-3">
@@ -78,8 +75,8 @@ const HomePage = () => {
               <div className="d-flex align-items-center">
                 <i className="bi bi-people fs-2 me-3" />
                 <div>
-                  <div className="fw-semibold">Total Employees</div>
-                  <div className="fs-4">{totalEmployees}</div>
+                  <div className="fw-semibold">Total Ledgers</div>
+                  <div className="fs-4">{totalLedgers}</div>
                 </div>
               </div>
             </div>

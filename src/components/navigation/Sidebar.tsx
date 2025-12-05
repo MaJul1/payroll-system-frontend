@@ -53,7 +53,7 @@ const Sidebar = ({ show, onClose }: Props) => {
             onClick={handleHomeClick}
           >
             <LogoPlaceholder></LogoPlaceholder>
-            <div className="fw-bold fs-4 ms-3">PAYROLL SYSTEM</div>
+            <div className="fw-bold fs-5 ms-3">PAYROLL MANAGEMENT SYSTEM</div>
           </a>
         </Offcanvas.Header>
         <Offcanvas.Body>
@@ -73,17 +73,17 @@ const Sidebar = ({ show, onClose }: Props) => {
           ></SidebarItem>
           <SidebarItem
             className="mb-1"
-            iconName="people-fill"
-            text="Human Resource"
-            active={active === "hrsystem"}
-            onClick={handleHrSystemClick}
-          ></SidebarItem>
-          <SidebarItem
-            className="mb-1"
             iconName="clock-history"
             text="Record"
             active={active === "record"}
             onClick={handleRecordClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="people-fill"
+            text="Human Resource"
+            active={active === "hrsystem"}
+            onClick={handleHrSystemClick}
           ></SidebarItem>
           <SidebarItem
             className="mb-1"
@@ -94,17 +94,17 @@ const Sidebar = ({ show, onClose }: Props) => {
           ></SidebarItem>
           <SidebarItem
             className="mb-1"
-            iconName="person"
-            text="Account"
-            active={active === "account"}
-            onClick={handleAccountClick}
-          ></SidebarItem>
-          <SidebarItem
-            className="mb-1"
             iconName="archive"
             text="Archived"
             active={active === "archive"}
             onClick={handleArchiveClick}
+          ></SidebarItem>
+          <SidebarItem
+            className="mb-1"
+            iconName="person"
+            text="Account"
+            active={active === "account"}
+            onClick={handleAccountClick}
           ></SidebarItem>
           <ThemeTogglerSidebarItem></ThemeTogglerSidebarItem>
         </Offcanvas.Body>

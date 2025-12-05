@@ -12,6 +12,7 @@ import { firestoreTimestampToDate } from "../utility/firestampFormatConverter";
 import LoadingButton from "../components/LoadingButton";
 import { addRecord } from "../services/record/addRecord";
 import { toPeso } from "../utility/currencyFormatHelper";
+import Back from "../components/Back";
 
 const HrSystemDetailedPage = () => {
   useSidebar("hrsystem");
@@ -127,7 +128,10 @@ const HrSystemDetailedPage = () => {
       )}
       {!isLoading && !isError && (
         <>
+        <div className="d-flex gap-3">
+          <Back></Back>
           <h3>{employee?.firstName + "'s Information"}</h3>
+        </div>
           <hr />
           <div className="mb-3">
             <div className="row mb-3">
