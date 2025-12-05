@@ -22,7 +22,6 @@ const AccountPage = () => {
       <h3>Account</h3>
       <hr />
       <div className="d-flex flex-column gap-1 align-items-center">
-          <Button variant="primary" className="w-25" onClick={() => setShow(true)}>Change Password</Button>
           <Button variant="danger" className="w-25" onClick={handleLogout}>Log Out</Button>
       </div>
     </>

@@ -11,6 +11,7 @@ import { formatDateString } from "../utility/toStringDateConverter";
 import { firestoreTimestampToDate } from "../utility/firestampFormatConverter";
 import LoadingButton from "../components/LoadingButton";
 import { addRecord } from "../services/record/addRecord";
+import { toPeso } from "../utility/currencyFormatHelper";
 
 const HrSystemDetailedPage = () => {
   useSidebar("hrsystem");
@@ -158,9 +159,9 @@ const HrSystemDetailedPage = () => {
             <div className="row">
               <div className="col">
                 <Form.Group>
-                  <Form.Label>Position</Form.Label>
+                  <Form.Label>hourlyRate</Form.Label>
                   <Form.Control
-                    value={employee?.position}
+                    value={toPeso(employee.hourlyRate)}
                     disabled
                   ></Form.Control>
                 </Form.Group>

@@ -27,6 +27,11 @@ const Table = ({
   onRowEdit,
 }: Props) => {
   const style = onRowClick && { cursor: "pointer" };
+  const isButtonAvailable = 
+    onRowClick !== undefined || 
+    onRowDelete !== undefined || 
+    onRowArchive !== undefined || 
+    onRowView !== undefined;
 
   return (
     <>
@@ -50,7 +55,7 @@ const Table = ({
         <tbody>
           {data == undefined || data.length == 0 && (
             <tr>
-              <td colSpan={columns.length} className="text-center">
+              <td colSpan={isButtonAvailable ? columns.length + 1 : columns.length} className="text-center">
                 No data found
               </td>
             </tr>

@@ -13,6 +13,7 @@ import LoadingButton from "../../components/LoadingButton";
 import { processAllRecords } from "../../services/record/processRecord";
 import { useNavigate } from "react-router";
 import { useAlert } from "../../hook/useAlert";
+import { deleteRecordById } from "../../services/record/deleteRecordById";
 
 const RecordTable = () => {
   const [recordsData, setRecordsData] = useState<Record[]>([]);
@@ -56,6 +57,20 @@ const RecordTable = () => {
       showAlert("Unable to process records.");
     }
   };
+
+  const handleDelete = async (e: Record) => {
+    if (!confirm("Are you sure you want to delete this record?")) return;
+    setIsLoading(true);
+
+    const result = await deleteRecordById(e.id);
+
+    if (result.isSuccessful) {
+      fetchApi();
+    } else {
+      setIsLoading(false);
+      showAlert('Unable to delete record');
+    }
+  }
 
   const columns: ColumnType[] = [
     { key: "id", label: "Id" },
@@ -136,7 +151,8 @@ const RecordTable = () => {
             columns={columns}
             keyField="id"
             data={recordsData}
-            onRowClick={handleRowClick}
+            onRowEdit={handleRowClick}
+            onRowDelete={handleDelete}
           ></Table>
           <div className="d-flex justify-content-end">
             <Pagination
